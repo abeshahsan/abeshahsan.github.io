@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import ExternalMark from "../components/page/ExternalMark";
 import OnThisPage, { type TocItem } from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import { accentLink, body, h2, meta } from "../components/page/styles";
@@ -6,6 +7,8 @@ import experience from "../data/experience.json";
 import pages from "../data/pages.json";
 
 // Experience page: jobs, newest first. Text: src/data/experience.json.
+// Company names link to the company site, with the ↗ mark (picked 2026-12-03:
+// grey alone didn't look clickable).
 // The current job lists its project pages (/experience/<slug>, from
 // src/data/pages.json "work").
 // "On this page": each job by company; the current job's projects under it.
@@ -36,6 +39,7 @@ export default function Experience() {
 								className='hover:text-accent-700 dark:hover:text-accent-400'
 							>
 								{job.company}
+								<ExternalMark />
 							</a>
 						</p>
 						<div className={`mt-4 space-y-4 ${body}`}>

@@ -1,6 +1,7 @@
 import { FiArrowUpRight } from "react-icons/fi";
 
-// I2: small ↗ after an in-text link that leaves the site (Live, Code, Verify),
+// I2: small ↗ after an in-text link that leaves the site (Live, Code, Verify,
+// company names on Experience),
 // so it reads differently from links to other pages here. Not used on the
 // icon links in the sidebar, footer or Contact list: the site icon says it.
 export default function ExternalMark() {
