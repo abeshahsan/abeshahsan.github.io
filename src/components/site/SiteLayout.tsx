@@ -75,7 +75,13 @@ export default function SiteLayout() {
 			<div className='mx-auto w-full max-w-5xl flex-1 px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-x-16 xl:max-w-[78rem] xl:grid-cols-[13rem_minmax(0,42rem)_12rem]'>
 				<Sidebar />
 				<main className='max-w-2xl pt-6 pb-20'>
-					<Outlet context={tocSlot} />
+					{/* key: a new wrapper on each page, so the fade-in plays again. */}
+					<div
+						key={pathname}
+						className='animate-page-in'
+					>
+						<Outlet context={tocSlot} />
+					</div>
 				</main>
 				{/* Right column, wide screens only: "On this page" fills it on pages
 				    that have one (components/page/OnThisPage.tsx). Empty elsewhere, so

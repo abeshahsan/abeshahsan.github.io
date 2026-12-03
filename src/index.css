@@ -54,6 +54,15 @@
 			transform: none;
 		}
 	}
+
+	/* Page change: the new page fades in and rises a little (SiteLayout). */
+	--animate-page-in: page-in 220ms ease-out;
+	@keyframes page-in {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+	}
 }
 
 :root {
@@ -149,6 +158,20 @@ body {
 		background-color: var(--color-accent-900);
 		color: white;
 	}
+}
+
+/* Theme switch: the new theme spreads in a circle from the button (Navbar,
+   View Transitions API). The browser's default cross-fade is turned off, and
+   other transitions pause meanwhile so nothing fades on its own. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+	transition: none !important;
 }
 
 /* T7: no motion at all if the visitor's system asks for reduced motion. */

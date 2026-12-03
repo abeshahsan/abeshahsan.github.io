@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useOutletContext } from "react-router-dom";
 
@@ -11,7 +11,7 @@ const OFFSET = 88;
 // "On this page" (picked 2026-12-03): the sections of the current page, in the
 // right column on wide screens (xl, 1280px+). SiteLayout owns the column and
 // passes it down as the Outlet context; this fills it. The current section has
-// an accent row. Clicking jumps there with a smooth scroll (instant with
+// an accent row; the row slides from item to item (200 ms). Clicking jumps there with a smooth scroll (instant with
 // reduced motion); the URL doesn't change. Phones and tablets: later.
 export default function OnThisPage({ items }: { items: TocItem[] }) {
 	const slot = useOutletContext<HTMLElement | null>();
@@ -19,6 +19,33 @@ export default function OnThisPage({ items }: { items: TocItem[] }) {
 	// While a click's smooth scroll runs, keep the clicked item lit instead of
 	// lighting each section it passes.
 	const jumping = useRef(false);
+	// The sliding accent row: one element behind the list, moved to the current
+	// item. No slide the first time it is placed.
+	const list = useRef<HTMLUListElement>(null);
+	const marker = useRef<HTMLSpanElement>(null);
+	const placed = useRef(false);
+
+	useLayoutEffect(() => {
+		const ul = list.current;
+		const mark = marker.current;
+		if (!ul || !mark) return;
+		const place = () => {
+			const li = ul.querySelector<HTMLElement>("[aria-current]")?.parentElement;
+			if (!li) return;
+			mark.style.transform = `translateY(${li.offsetTop}px)`;
+			mark.style.height = `${li.offsetHeight}px`;
+			mark.style.opacity = "1";
+			if (!placed.current) {
+				placed.current = true;
+				requestAnimationFrame(() => mark.classList.add("transition-[transform,height]"));
+			}
+		};
+		place();
+		// Labels can rewrap (font load, resize): place it again.
+		const observer = new ResizeObserver(place);
+		observer.observe(ul);
+		return () => observer.disconnect();
+	}, [current, slot]);
 
 	useEffect(() => {
 		let timer: number | undefined;
@@ -69,7 +96,15 @@ export default function OnThisPage({ items }: { items: TocItem[] }) {
 	return createPortal(
 		<nav aria-label='On this page'>
 			<p className='mb-3 px-2 text-sm font-medium text-grey-900 dark:text-white'>On this page</p>
-			<ul className='space-y-0.5 text-sm'>
+			<ul
+				ref={list}
+				className='relative space-y-0.5 text-sm'
+			>
+				<span
+					ref={marker}
+					aria-hidden='true'
+					className='absolute inset-x-0 top-0 rounded-md bg-accent-100 opacity-0 duration-200 ease-out dark:bg-accent-950'
+				/>
 				{items.map((item) => {
 					const active = item.id === current;
 					return (
@@ -81,9 +116,9 @@ export default function OnThisPage({ items }: { items: TocItem[] }) {
 									event.preventDefault();
 									jump(item.id);
 								}}
-								className={`block rounded-md py-1 ${item.sub ? "pr-2 pl-5" : "px-2"} ${
+								className={`relative block rounded-md py-1 ${item.sub ? "pr-2 pl-5" : "px-2"} ${
 									active
-										? "bg-accent-100 text-accent-800 dark:bg-accent-950 dark:text-accent-300"
+										? "text-accent-800 dark:text-accent-300"
 										: "text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white"
 								}`}
 							>

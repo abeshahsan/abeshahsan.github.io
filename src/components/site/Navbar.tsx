@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { FiFileText, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme";
@@ -18,6 +19,37 @@ import { cvHref } from "./links";
 // the full name (2026-12-03).
 const monogram =
 	"inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-700 text-xs font-semibold tracking-wide text-white dark:bg-accent-500 dark:text-night";
+
+// Theme switch with a circle reveal: the new theme spreads from the button
+// over the page (View Transitions API, ~450 ms). Without the API, or with
+// reduced motion, it switches at once.
+function switchTheme(button: HTMLElement, current: string, toggle: () => void) {
+	const root = document.documentElement;
+	const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	if (!document.startViewTransition || reduce) {
+		toggle();
+		return;
+	}
+	const next = current === "light" ? "dark" : "light";
+	const box = button.getBoundingClientRect();
+	const x = box.left + box.width / 2;
+	const y = box.top + box.height / 2;
+	const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+	root.classList.add("theme-switching");
+	const transition = document.startViewTransition(() => {
+		// Set the class right away (ThemeProvider does it again after render).
+		root.classList.toggle("dark", next === "dark");
+		root.style.colorScheme = next;
+		flushSync(toggle);
+	});
+	transition.ready.then(() => {
+		root.animate(
+			{ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+			{ duration: 450, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }
+		);
+	});
+	transition.finished.finally(() => root.classList.remove("theme-switching"));
+}
 
 type Props = { menuOpen: boolean; onToggleMenu: () => void };
 
@@ -129,9 +161,9 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 					    sun in dark). Name on hover and for screen readers. */}
 					<button
 						type='button'
-						onClick={() => {
+						onClick={(event) => {
 							setSwapped(true);
-							toggleTheme();
+							switchTheme(event.currentTarget, theme, toggleTheme);
 						}}
 						aria-label={theme === "light" ? "Dark theme" : "Light theme"}
 						title={theme === "light" ? "Dark theme" : "Light theme"}
