@@ -28,13 +28,21 @@ export default function OnThisPage({ items }: { items: TocItem[] }) {
 				timer = window.setTimeout(() => (jumping.current = false), 150);
 				return;
 			}
-			const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+			// The current section is the last one whose top has passed a reading
+			// line. Normally the line sits just under the navbar. Over the last
+			// screenful of scrolling it slides down to the bottom of the screen,
+			// so sections near the end (which can never reach the top) still get
+			// their turn, in order, instead of jumping to the last one.
+			const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+			const span = Math.min(maxScroll, window.innerHeight - OFFSET);
+			const left = maxScroll - window.scrollY;
+			const t = span > 0 ? Math.min(1, Math.max(0, 1 - left / span)) : 0;
+			const line = OFFSET + t * (window.innerHeight - OFFSET);
 			let id = items[0]?.id;
 			for (const item of items) {
 				const el = document.getElementById(item.id);
-				if (el && el.getBoundingClientRect().top - OFFSET <= 1) id = item.id;
+				if (el && el.getBoundingClientRect().top <= line + 1) id = item.id;
 			}
-			if (atBottom) id = items[items.length - 1]?.id;
 			setCurrent(id);
 		};
 		update();
