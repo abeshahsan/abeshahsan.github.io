@@ -1,4 +1,13 @@
 {
+	"sections": [
+		{ "path": "/", "title": "Home", "navbar": true },
+		{ "path": "/experience", "title": "Experience", "navbar": true },
+		{ "path": "/projects", "title": "Projects", "navbar": true },
+		{ "path": "/research", "title": "Research" },
+		{ "path": "/certifications", "title": "Courses & Certifications" },
+		{ "path": "/skills", "title": "Skills" },
+		{ "path": "/contact", "title": "Contact", "navbar": true }
+	],
 	"work": [
 		{
 			"slug": "imageqc",

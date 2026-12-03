@@ -11,14 +11,14 @@ export default function ProjectPage() {
 
 	return (
 		<article>
-			<h1 className='text-3xl font-semibold'>{page.title}</h1>
+			<h1 className='text-2xl font-semibold tracking-tight text-slate-900 dark:text-white'>{page.title}</h1>
 			<p className='mt-4'>{page.summary}</p>
 			<p className='mt-4 flex gap-6'>
 				{page.links.map((link) => (
 					<a
 						key={link.href}
 						href={link.href}
-						className='underline'
+						className='text-emerald-700 hover:underline dark:text-emerald-400'
 					>
 						{link.label}
 					</a>
