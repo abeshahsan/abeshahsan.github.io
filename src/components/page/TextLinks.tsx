@@ -1,4 +1,7 @@
-// A row of plain text links in the accent colour ("Code", "Live", ...).
+import ExternalMark from "./ExternalMark";
+
+// A row of plain text links in the accent colour ("Code", "Live", ...),
+// all leaving the site, so each gets the ↗ mark.
 export default function TextLinks({
 	links,
 	className = "",
@@ -16,6 +19,7 @@ export default function TextLinks({
 					className='font-medium text-accent-700 hover:underline dark:text-accent-400'
 				>
 					{link.label}
+					<ExternalMark />
 				</a>
 			))}
 		</p>

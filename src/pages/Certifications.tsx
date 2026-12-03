@@ -1,3 +1,4 @@
+import ExternalMark from "../components/page/ExternalMark";
 import PageHeading from "../components/page/PageHeading";
 import { accentLink, meta } from "../components/page/styles";
 import certifications from "../data/certifications.json";
@@ -18,6 +19,7 @@ export default function Certifications() {
 								className={accentLink}
 							>
 								Verify
+								<ExternalMark />
 							</a>
 						</p>
 					</li>
