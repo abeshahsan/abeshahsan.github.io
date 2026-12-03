@@ -14,18 +14,18 @@
 			"thesis": "/thesis"
 		},
 		{
-			"degree": "Higher Secondary Certificate (HSC)",
+			"degree": "Higher Secondary Certificate (HSC), Science",
 			"institution": "Thakurgaon Govt College",
 			"location": "Thakurgaon, Bangladesh",
 			"period": "2020",
-			"result": "GPA 5.00 / 5.00 (Science)"
+			"result": "GPA 5.00 / 5.00"
 		},
 		{
-			"degree": "Secondary School Certificate (SSC)",
+			"degree": "Secondary School Certificate (SSC), Science",
 			"institution": "Thakurgaon Govt Boys High School",
 			"location": "Thakurgaon, Bangladesh",
 			"period": "2018",
-			"result": "GPA 5.00 / 5.00 (Science)"
+			"result": "GPA 5.00 / 5.00"
 		}
 	]
 }

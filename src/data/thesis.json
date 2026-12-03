@@ -15,5 +15,5 @@
 		"Iterative mask enhancement to recover fine-grained details in complex regions"
 	],
 	"result": "My method generated segmentation masks with more uniform region coverage, and enhanced preservation of fine details compared to conventional techniques. The final model achieved a mean IoU of 50%, which, while below the SOTA benchmark (mean IoU of 74%), demonstrated significant improvements in local detail sharpness, object boundary accuracy, and spatial coherence across many categories.",
-	"links": [{ "label": "Code", "href": "https://github.com/abeshahsan/CleanWeclip--maybe" }]
+	"links": [{ "label": "Code", "href": "https://github.com/abeshahsan/UniCL-AffSeg" }]
 }
