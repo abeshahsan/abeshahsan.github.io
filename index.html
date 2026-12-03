@@ -17,13 +17,15 @@
 		     src/context/ThemeProvider.tsx (saved pick, else the system setting). -->
 		<script>
 			(function () {
+				// Blocked storage throws: then just follow the system setting.
+				var saved = null;
 				try {
-					var saved = localStorage.getItem("abesh-portfolio-theme");
-					var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-					var root = document.documentElement;
-					root.classList.toggle("dark", dark);
-					root.style.colorScheme = dark ? "dark" : "light";
+					saved = localStorage.getItem("abesh-portfolio-theme");
 				} catch (e) {}
+				var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+				var root = document.documentElement;
+				root.classList.toggle("dark", dark);
+				root.style.colorScheme = dark ? "dark" : "light";
 			})();
 		</script>
 		<meta
