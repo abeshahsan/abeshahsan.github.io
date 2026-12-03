@@ -32,6 +32,16 @@
 		"image": null
 	},
 	{
+		"id": "end-to-end-semantic-segmentation",
+		"title": "End-to-End Semantic Segmentation",
+		"category": "ML",
+		"description": "Crafting a user-friendly web app for instant semantic segmentation: Upload an image, pick a model tier (Fastest: SegFormer; Moderate: DeepLabV3; Most Accurate: Mask2Former), and get masks back—powered by Hugging Face Transformers in a PyTorch backend.\n\nCurrent setup:\n- Frontend: React/TypeScript UI for uploads and tier selection.\n- Backend: API endpoints for inference, with batching and GPU support.\n- Extras: Training notebooks for custom fine-tuning.\n\nLocal run: npm start + python app.py. Sub-5s inference on moderate; deploying to Vercel next for AR/design prototypes.\n\nLearnings:\n- Full-stack ML deployment (React + PyTorch).\n- Model trade-offs: speed vs. precision.\n- Iterative prototyping to production.",
+		"stack": ["React", "TypeScript", "PyTorch", "Transformers", "Flask", "SegFormer", "Mask2Former", "DeepLabV3"],
+		"github": "https://github.com/abeshahsan/end-to-end-semantic-segmentation",
+		"demo": null,
+		"image": null
+	},
+	{
 		"id": "semantic-segmentation-from-scratch",
 		"title": "Semantic Segmentation from Scratch",
 		"category": "ML",
@@ -42,12 +52,22 @@
 		"image": null
 	},
 	{
-		"id": "end-to-end-semantic-segmentation",
-		"title": "End-to-End Semantic Segmentation (WIP)",
+		"id": "sign-tutor-ai",
+		"title": "Sign Tutor AI: Gamified Sign Language Learner",
 		"category": "ML",
-		"description": "Crafting a user-friendly web app for instant semantic segmentation: Upload an image, pick a model tier (Fastest: SegFormer; Moderate: DeepLabV3; Most Accurate: Mask2Former), and get masks back—powered by Hugging Face Transformers in a PyTorch backend.\n\nCurrent setup:\n- Frontend: React/TypeScript UI for uploads and tier selection.\n- Backend: API endpoints for inference, with batching and GPU support.\n- Extras: Training notebooks for custom fine-tuning.\n\nLocal run: npm start + python app.py. Sub-5s inference on moderate; deploying to Vercel next for AR/design prototypes.\n\nLearnings:\n- Full-stack ML deployment (React + PyTorch).\n- Model trade-offs: speed vs. precision.\n- Iterative prototyping to production.",
-		"stack": ["React", "TypeScript", "PyTorch", "Transformers", "Flask", "SegFormer", "Mask2Former", "DeepLabV3"],
-		"github": "https://github.com/abeshahsan/end-to-end-semantic-segmentation",
+		"description": "An AI-powered desktop tutor that makes learning sign language fun and interactive—using YOLOv5 for real-time hand sign detection via webcam, with gamified challenges, scoring, and progress tracking in a sleek PyQt6 interface.\n\nCore features:\n- Real-Time Detection: Captures and analyzes signs on-the-fly, providing instant feedback.\n- Interactive Games: Random sign challenges; practice until 15 correct detections, with hints for tricky ones.\n- Modular Design: Clean architecture with separate threads for video processing, model inference, and UI—ensuring smooth performance.\n- Extensible UI: Custom widgets for branding, progress bars, controls, and video feed overlays.\n\nBuilt for accessibility, it runs locally with minimal setup. Early tests show responsive inference on standard hardware, ideal for self-paced learning.\n\nLearnings:\n- Integrating CV models (YOLOv5/Torch) into desktop apps (PyQt6).\n- Threading for real-time UI without lag.\n- SOLID principles for maintainable ML prototypes.",
+		"stack": ["PyQt6", "PyTorch", "YOLOv5", "OpenCV", "NumPy"],
+		"github": "https://github.com/abeshahsan/Sign-Tutor-AI",
+		"demo": null,
+		"image": null
+	},
+	{
+		"id": "photo-wizard",
+		"title": "Photo Wizard",
+		"category": "Desktop",
+		"description": "Fully-featured desktop image editor built entirely from scratch using **pure NumPy**—no OpenCV or PIL dependencies.\n\nCapabilities:\n- Comprehensive toolkit: crop, resize, blur, sharpen, exposure\n- Advanced controls: brightness, contrast, saturation, warmth\n- Geometric transforms and custom filter creation\n- Demonstrates deep understanding of **image processing algorithms**",
+		"stack": ["NumPy", "PyQt6"],
+		"github": "https://github.com/abeshahsan/Photo-Wizard",
 		"demo": null,
 		"image": null
 	},
@@ -61,7 +81,6 @@
 		"demo": null,
 		"image": null
 	},
-
 	{
 		"id": "ibadah",
 		"title": "Ibadah: Muslim Prayer & Ibadah Tracker",
@@ -71,27 +90,5 @@
 		"github": "https://github.com/Ani445/Ibadah",
 		"demo": null,
 		"image": "/images/ibadah-dashboard.png"
-	},
-
-	{
-		"id": "photo-wizard",
-		"title": "Photo Wizard",
-		"category": "Desktop",
-		"description": "Fully-featured desktop image editor built entirely from scratch using **pure NumPy**—no OpenCV or PIL dependencies.\n\nCapabilities:\n- Comprehensive toolkit: crop, resize, blur, sharpen, exposure\n- Advanced controls: brightness, contrast, saturation, warmth\n- Geometric transforms and custom filter creation\n- Demonstrates deep understanding of **image processing algorithms**",
-		"stack": ["NumPy", "PyQt6"],
-		"github": "https://github.com/abeshahsan/Photo-Wizard",
-		"demo": null,
-		"image": null
-	},
-
-	{
-		"id": "sign-tutor-ai",
-		"title": "Sign Tutor AI: Gamified Sign Language Learner",
-		"category": "ML",
-		"description": "An AI-powered desktop tutor that makes learning sign language fun and interactive—using YOLOv5 for real-time hand sign detection via webcam, with gamified challenges, scoring, and progress tracking in a sleek PyQt6 interface.\n\nCore features:\n- Real-Time Detection: Captures and analyzes signs on-the-fly, providing instant feedback.\n- Interactive Games: Random sign challenges; practice until 15 correct detections, with hints for tricky ones.\n- Modular Design: Clean architecture with separate threads for video processing, model inference, and UI—ensuring smooth performance.\n- Extensible UI: Custom widgets for branding, progress bars, controls, and video feed overlays.\n\nBuilt for accessibility, it runs locally with minimal setup. Early tests show responsive inference on standard hardware, ideal for self-paced learning.\n\nLearnings:\n- Integrating CV models (YOLOv5/Torch) into desktop apps (PyQt6).\n- Threading for real-time UI without lag.\n- SOLID principles for maintainable ML prototypes.",
-		"stack": ["PyQt6", "PyTorch", "YOLOv5", "OpenCV", "NumPy"],
-		"github": "https://github.com/abeshahsan/Sign-Tutor-AI",
-		"demo": null,
-		"image": null
 	}
 ]
