@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import OnThisPage from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import PlainText from "../components/page/PlainText";
 import TextLinks from "../components/page/TextLinks";
@@ -9,15 +10,27 @@ import { projectLinks } from "./projectLinks";
 // Projects page: every personal project, as a plain list.
 // List: src/data/projects.json. Projects with "page": true also get their own
 // page at /projects/<id>.
+
+// "On this page": short names. A project's "shortTitle" if it has one, else
+// its title up to the first ":" or " — ".
+const toc = projects.map((project) => ({
+	id: project.id,
+	label: ("shortTitle" in project && project.shortTitle) || project.title.split(/:| — /)[0],
+}));
+
 export default function Projects() {
 	return (
 		<>
+			<OnThisPage items={toc} />
 			<PageHeading title='Projects' />
 			<ul className='mt-8 space-y-12'>
 				{projects.map((project) => {
 					const hasPage = "page" in project && project.page;
 					return (
-						<li key={project.id}>
+						<li
+							key={project.id}
+							id={project.id}
+						>
 							{/* Thumbnail when the project has an image (D8, picked 2026-12-03). */}
 							{project.image && (
 								<img

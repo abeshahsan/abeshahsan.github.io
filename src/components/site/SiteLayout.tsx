@@ -10,6 +10,8 @@ import Sidebar from "./Sidebar";
 //   Sidebar (left): the overview of me; and the page (right). The sidebar
 //     stays in place under the navbar while the page scrolls; it scrolls on
 //     its own if taller than the screen.
+// Wide screens (xl, 1280px+): a third column on the right for "On this
+//   page" (the current page's sections).
 //   Footer: full width, its own background, at the very bottom. On short
 //     pages the middle part grows so the footer still sits at the bottom of
 //     the screen.
@@ -19,6 +21,7 @@ import Sidebar from "./Sidebar";
 export default function SiteLayout() {
 	const [menuOpen, setMenuOpen] = useState(false);
 	const { pathname } = useLocation();
+	const [tocSlot, setTocSlot] = useState<HTMLElement | null>(null);
 
 	return (
 		<div className='flex min-h-screen flex-col bg-paper text-grey-800 dark:bg-night dark:text-grey-200'>
@@ -68,11 +71,18 @@ export default function SiteLayout() {
 					<Sidebar inMenu />
 				</div>
 			</div>
-			<div className='mx-auto w-full max-w-5xl flex-1 px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-x-16'>
+			<div className='mx-auto w-full max-w-5xl flex-1 px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-x-16 xl:max-w-[78rem] xl:grid-cols-[13rem_minmax(0,42rem)_12rem]'>
 				<Sidebar />
 				<main className='max-w-2xl pt-6 pb-20'>
-					<Outlet />
+					<Outlet context={tocSlot} />
 				</main>
+				{/* Right column, wide screens only: "On this page" fills it on pages
+				    that have one (components/page/OnThisPage.tsx). Empty elsewhere, so
+				    the page stays in the same place on every page. */}
+				<aside
+					ref={setTocSlot}
+					className='hidden pt-6 xl:sticky xl:top-16 xl:block xl:max-h-[calc(100vh-4rem)] xl:self-start xl:overflow-y-auto xl:pb-6'
+				/>
 			</div>
 			<Footer />
 		</div>

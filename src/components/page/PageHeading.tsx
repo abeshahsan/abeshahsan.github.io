@@ -9,14 +9,16 @@ type Props = {
 	shortTitle?: string;
 	// Browser tab title, if it should differ from the heading. "" = name only.
 	tabTitle?: string;
+	// Anchor for "On this page", when the heading is one of its sections.
+	id?: string;
 };
 
 // Heading at the top of every page. Also sets the browser tab title.
-export default function PageHeading({ title, shortTitle, parent, tabTitle }: Props) {
+export default function PageHeading({ title, shortTitle, parent, tabTitle, id }: Props) {
 	usePageTitle(tabTitle ?? shortTitle ?? title);
 
 	return (
-		<header>
+		<header id={id}>
 			{parent && (
 				<p className='mb-2 text-sm text-grey-500 dark:text-grey-400'>
 					<Link

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import OnThisPage from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import { accentLink, body, h2, meta } from "../components/page/styles";
 import home from "../data/home.json";
@@ -8,10 +9,18 @@ import thesis from "../data/thesis.json";
 // Text: src/data/home.json (old site's text for now). Then a short Thesis
 // section (src/data/thesis.json) linking to /thesis. The BSc entry's
 // "thesis" field is kept but not shown.
+const toc = [
+	{ id: "about", label: "About" },
+	{ id: "education", label: "Education" },
+	{ id: "thesis", label: "Thesis" },
+];
+
 export default function Home() {
 	return (
 		<>
+			<OnThisPage items={toc} />
 			<PageHeading
+				id='about'
 				title='About'
 				tabTitle=''
 			/>
@@ -21,10 +30,11 @@ export default function Home() {
 				))}
 			</div>
 
-			<section className='mt-14'>
-				<h2
-					className={h2}
-				>
+			<section
+				id='education'
+				className='mt-14'
+			>
+				<h2 className={h2}>
 					Education
 				</h2>
 				<ul className='timeline mt-6 space-y-6'>
@@ -44,10 +54,11 @@ export default function Home() {
 
 			{/* Thesis: its own small section after Education (picked 2026-12-03);
 			    the full write-up is on /thesis. */}
-			<section className='mt-14'>
-				<h2
-					className={h2}
-				>
+			<section
+				id='thesis'
+				className='mt-14'
+			>
+				<h2 className={h2}>
 					Thesis
 				</h2>
 				<div className='mt-6'>

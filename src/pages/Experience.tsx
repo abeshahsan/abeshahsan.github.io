@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import OnThisPage, { type TocItem } from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import { accentLink, body, h2, meta } from "../components/page/styles";
 import experience from "../data/experience.json";
@@ -7,13 +8,24 @@ import pages from "../data/pages.json";
 // Experience page: jobs, newest first. Text: src/data/experience.json.
 // The current job lists its project pages (/experience/<slug>, from
 // src/data/pages.json "work").
+// "On this page": each job by company; the current job's projects under it.
+const jobId = (company: string) => company.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const toc: TocItem[] = experience.flatMap((job) => [
+	{ id: jobId(job.company), label: job.company },
+	...("projects" in job ? pages.work.map((page) => ({ id: page.slug, label: page.title, sub: true })) : []),
+]);
+
 export default function Experience() {
 	return (
 		<>
+			<OnThisPage items={toc} />
 			<PageHeading title='Experience' />
 			<ul className='timeline mt-8 space-y-14'>
 				{experience.map((job) => (
-					<li key={job.company}>
+					<li
+						key={job.company}
+						id={jobId(job.company)}
+					>
 						<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
 							<h2 className={h2}>{job.role}</h2>
 							<span className={meta}>{job.period}</span>
@@ -34,7 +46,10 @@ export default function Experience() {
 						{"projects" in job && (
 							<ul className='mt-6 space-y-4'>
 								{pages.work.map((page) => (
-									<li key={page.slug}>
+									<li
+										key={page.slug}
+										id={page.slug}
+									>
 										<Link
 											to={`/experience/${page.slug}`}
 											className={`font-medium ${accentLink}`}
