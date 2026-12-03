@@ -59,6 +59,9 @@
 :root {
 	font-family: var(--font-sans);
 	color: var(--color-grey-900);
+	/* Always keep room for the scrollbar, so the page doesn't shift sideways
+	   between long pages (scrollbar) and short ones (none). */
+	scrollbar-gutter: stable;
 }
 
 html {
