@@ -12,13 +12,13 @@
 		{
 			"slug": "imageqc",
 			"title": "ImageQC",
-			"period": "2026 – now",
+			"period": "July 2026 – now",
 			"summary": "Desktop app that finds clouds and shadows in aerial images, using models I trained."
 		},
 		{
 			"slug": "radiometryqc",
 			"title": "RadiometryQC",
-			"period": "May – August 2026",
+			"period": "April – August 2026",
 			"summary": "Desktop app for radiometric quality checks of aerial images: automated histogram checks, map view, operator review and reports."
 		}
 	]
