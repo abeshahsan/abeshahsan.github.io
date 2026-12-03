@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
+import PageError from "../../pages/PageError";
+import ErrorBoundary from "./ErrorBoundary";
 import Footer from "./Footer";
 import { isActive, pageList } from "./isActive";
 import Navbar from "./Navbar";
@@ -75,12 +77,15 @@ export default function SiteLayout() {
 			<div className='mx-auto w-full max-w-5xl flex-1 px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-x-16 xl:max-w-[78rem] xl:grid-cols-[13rem_minmax(0,42rem)_12rem]'>
 				<Sidebar />
 				<main className='max-w-2xl pt-6 pb-20'>
-					{/* key: a new wrapper on each page, so the fade-in plays again. */}
+					{/* key: a new wrapper on each page, so the fade-in plays again
+					    and a page that failed (ErrorBoundary) doesn't stay failed. */}
 					<div
 						key={pathname}
 						className='animate-page-in'
 					>
-						<Outlet context={tocSlot} />
+						<ErrorBoundary fallback={<PageError />}>
+							<Outlet context={tocSlot} />
+						</ErrorBoundary>
 					</div>
 				</main>
 				{/* Right column, wide screens only: "On this page" fills it on pages
