@@ -12,6 +12,20 @@
 			content="width=device-width, initial-scale=1.0"
 		/>
 		<title>Abesh Ahsan</title>
+		<!-- Theme before the first paint: dark visitors get no light flash, and
+		     no light-to-dark fade from the hover transitions. Same rule as
+		     src/context/ThemeProvider.tsx (saved pick, else the system setting). -->
+		<script>
+			(function () {
+				try {
+					var saved = localStorage.getItem("abesh-portfolio-theme");
+					var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+					var root = document.documentElement;
+					root.classList.toggle("dark", dark);
+					root.style.colorScheme = dark ? "dark" : "light";
+				} catch (e) {}
+			})();
+		</script>
 		<meta
 			name="description"
 			content="Abesh Ahsan, Software Engineer on the AI team at HawarIT. Work, projects, thesis and contact."
