@@ -13,7 +13,18 @@ export default function Certifications() {
 					<li
 						key={item.href}
 					>
-						<h2 className='font-medium text-grey-900 dark:text-white'>{item.name}</h2>
+						{/* Course name links to the course page (2026-12-03): text colour,
+						    accent on hover, like other title links; ↗ since it leaves
+						    the site. "Verify" opens the certificate. */}
+						<h2 className='font-medium text-grey-900 dark:text-white'>
+							<a
+								href={item.courseHref}
+								className='hover:text-accent-700 dark:hover:text-accent-400'
+							>
+								{item.name}
+								<ExternalMark />
+							</a>
+						</h2>
 						<p className={`mt-1 ${meta}`}>
 							{item.issuer} · {item.year} ·{" "}
 							<a
