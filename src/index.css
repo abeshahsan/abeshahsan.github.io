@@ -82,6 +82,42 @@ body {
 	display: none;
 }
 
+/* Timeline (D5, picked 2026-12-03): Experience and Education entries on a thin
+   line, a dot per entry; the first (newest) dot filled with the accent. */
+.timeline {
+	border-left: 1px solid var(--color-grey-200);
+	padding-left: 1.75rem;
+}
+.timeline > li {
+	position: relative;
+}
+.timeline > li::before {
+	content: "";
+	position: absolute;
+	top: 0.45em;
+	left: calc(-1.75rem - 5.5px);
+	width: 10px;
+	height: 10px;
+	border-radius: 9999px;
+	border: 2px solid var(--color-grey-300);
+	background: var(--color-paper);
+}
+.timeline > li:first-child::before {
+	border-color: var(--color-accent-600);
+	background: var(--color-accent-600);
+}
+.dark .timeline {
+	border-left-color: var(--color-grey-800);
+}
+.dark .timeline > li::before {
+	border-color: var(--color-grey-600);
+	background: var(--color-night);
+}
+.dark .timeline > li:first-child::before {
+	border-color: var(--color-accent-400);
+	background: var(--color-accent-400);
+}
+
 /* Small transitions (picked 2026-12-03, draft/visual-review.md). Feedback for
    what the visitor does, not decoration: no page or section transitions.
    T1: links and buttons fade their colour on hover instead of snapping. */

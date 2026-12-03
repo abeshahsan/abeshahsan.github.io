@@ -11,10 +11,7 @@ export default function Experience() {
 	return (
 		<>
 			<PageHeading title='Experience' />
-			<ul
-				className='mt-8 space-y-14'
-				data-timeline
-			>
+			<ul className='timeline mt-8 space-y-14'>
 				{experience.map((job) => (
 					<li key={job.company}>
 						<div className='flex flex-wrap items-baseline justify-between gap-x-4'>

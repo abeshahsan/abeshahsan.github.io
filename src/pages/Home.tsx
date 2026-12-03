@@ -41,10 +41,7 @@ export default function Home() {
 				>
 					Education
 				</h2>
-				<ul
-					className='mt-6 space-y-6'
-					data-timeline
-				>
+				<ul className='timeline mt-6 space-y-6'>
 					{home.education.map((item) => (
 						<li key={item.degree}>
 							<div className='flex flex-wrap items-baseline justify-between gap-x-4'>

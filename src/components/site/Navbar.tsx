@@ -38,15 +38,11 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 		>
 			{/* Same columns as the page below: empty cell over the sidebar. */}
 			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 lg:grid lg:grid-cols-[13rem_1fr_auto] lg:gap-x-16'>
-				<span
-					className='hidden lg:block'
-					aria-hidden='true'
-				>
-					{/* Design lab D4: monogram, hidden unless switched on. */}
+				<span className='hidden lg:block'>
+					{/* Monogram over the sidebar column, links home (D4, picked 2026-12-03). */}
 					<Link
 						to='/'
-						tabIndex={-1}
-						data-lab='monogram'
+						aria-label='Abesh Ahsan, home'
 						className='inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-700 text-xs font-semibold tracking-wide text-white dark:bg-accent-500 dark:text-night'
 					>
 						AA

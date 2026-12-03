@@ -21,12 +21,11 @@ export default function Projects() {
 							key={project.id}
 							data-row
 						>
-							{/* Design lab D8: thumbnail, hidden unless switched on. */}
+							{/* Thumbnail when the project has an image (D8, picked 2026-12-03). */}
 							{project.image && (
 								<img
 									src={project.image}
 									alt=''
-									data-lab='thumb'
 									className='float-right mb-2 ml-6 w-36 rounded-md object-cover'
 								/>
 							)}
