@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import PageHeading from "../components/page/PageHeading";
+import PlainText from "../components/page/PlainText";
 import TextLinks from "../components/page/TextLinks";
-import { accentLink, body, h2, meta } from "../components/page/styles";
+import { accentLink, h2, meta } from "../components/page/styles";
 import projects from "../data/projects.json";
 import { projectLinks } from "./projectLinks";
 
@@ -32,7 +33,10 @@ export default function Projects() {
 							<p className={`mt-1 ${meta}`}>
 								{project.category} · {project.stack.join(", ")}
 							</p>
-							<p className={`mt-3 whitespace-pre-line ${body}`}>{project.description}</p>
+							<PlainText
+								text={project.description}
+								className='mt-3'
+							/>
 							<div className='mt-3 flex flex-wrap items-baseline gap-x-5'>
 								{hasPage && (
 									<Link

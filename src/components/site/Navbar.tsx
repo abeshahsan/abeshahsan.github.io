@@ -1,3 +1,4 @@
+import { FiMoon, FiSun } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme";
 import { isActive, pageList } from "./isActive";
@@ -72,12 +73,26 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 					>
 						CV
 					</a>
+					{/* Theme switch: shows the theme it switches to (moon in light,
+					    sun in dark). Name on hover and for screen readers. */}
 					<button
 						type='button'
 						onClick={toggleTheme}
-						className='text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white'
+						aria-label={theme === "light" ? "Dark theme" : "Light theme"}
+						title={theme === "light" ? "Dark theme" : "Light theme"}
+						className='-m-2 p-2 text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white'
 					>
-						{theme === "light" ? "Dark" : "Light"}
+						{theme === "light" ? (
+							<FiMoon
+								className='h-[1.125rem] w-[1.125rem]'
+								aria-hidden='true'
+							/>
+						) : (
+							<FiSun
+								className='h-[1.125rem] w-[1.125rem]'
+								aria-hidden='true'
+							/>
+						)}
 					</button>
 				</div>
 			</div>

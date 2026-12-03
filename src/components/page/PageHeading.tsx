@@ -5,13 +5,15 @@ type Props = {
 	title: string;
 	// Sub-pages: the page above, shown as a trail ("Experience / ImageQC").
 	parent?: { title: string; path: string };
+	// Short name for the trail and the browser tab, when the title is long.
+	shortTitle?: string;
 	// Browser tab title, if it should differ from the heading. "" = name only.
 	tabTitle?: string;
 };
 
 // Heading at the top of every page. Also sets the browser tab title.
-export default function PageHeading({ title, parent, tabTitle }: Props) {
-	usePageTitle(tabTitle ?? title);
+export default function PageHeading({ title, shortTitle, parent, tabTitle }: Props) {
+	usePageTitle(tabTitle ?? shortTitle ?? title);
 
 	return (
 		<header>
@@ -29,7 +31,7 @@ export default function PageHeading({ title, parent, tabTitle }: Props) {
 					>
 						/
 					</span>
-					<span aria-current='page'>{title}</span>
+					<span aria-current='page'>{shortTitle ?? title}</span>
 				</p>
 			)}
 			<h1 className='text-2xl font-semibold tracking-tight text-grey-900 dark:text-white'>{title}</h1>

@@ -1,7 +1,8 @@
 import { useParams } from "react-router-dom";
 import PageHeading from "../components/page/PageHeading";
+import PlainText from "../components/page/PlainText";
 import TextLinks from "../components/page/TextLinks";
-import { body, meta } from "../components/page/styles";
+import { meta } from "../components/page/styles";
 import projects from "../data/projects.json";
 import NotFound from "./NotFound";
 import { projectLinks } from "./projectLinks";
@@ -17,6 +18,8 @@ export default function ProjectPage() {
 		<article>
 			<PageHeading
 				title={project.title}
+				// Trail and browser tab use the short name, if the project has one.
+				shortTitle={"shortTitle" in project ? project.shortTitle : undefined}
 				parent={{ title: "Projects", path: "/projects" }}
 			/>
 			<p className={`mt-2 ${meta}`}>
@@ -33,7 +36,10 @@ export default function ProjectPage() {
 					className='mt-8 w-full rounded'
 				/>
 			)}
-			<p className={`mt-8 whitespace-pre-line ${body}`}>{project.description}</p>
+			<PlainText
+				text={project.description}
+				className='mt-8'
+			/>
 		</article>
 	);
 }

@@ -21,29 +21,35 @@ export default function Sidebar({ inMenu = false }: { inMenu?: boolean }) {
 					: "hidden pt-6 lg:sticky lg:top-16 lg:block lg:max-h-[calc(100vh-4rem)] lg:self-start lg:overflow-y-auto lg:pb-6"
 			}
 		>
-			<img
-				src='/photo.webp'
-				alt='Abesh Ahsan'
-				className='aspect-[4/5] w-40 rounded-xl object-cover'
-			/>
-			<Link
-				to='/'
-				className='mt-4 block text-lg font-semibold text-grey-900 dark:text-white'
-			>
-				Abesh Ahsan
-			</Link>
-			<p className='mt-1 text-sm leading-relaxed text-grey-600 dark:text-grey-400'>
-				Software Engineer, AI team{" "}
-				<span className='whitespace-nowrap'>
-					@{" "}
-					<a
-						href='https://www.hawarit.com/'
-						className='text-accent-700 hover:underline dark:text-accent-400'
+			{/* Profile card. In the phone Menu: small photo with name and title
+			    beside it, so the contact block still fits on the screen. */}
+			<div className={inMenu ? "flex items-center gap-4" : undefined}>
+				<img
+					src='/photo.webp'
+					alt='Abesh Ahsan'
+					className={`aspect-[4/5] object-cover ${inMenu ? "w-16 shrink-0 rounded-lg" : "w-40 rounded-xl"}`}
+				/>
+				<div>
+					<Link
+						to='/'
+						className={`block text-lg font-semibold text-grey-900 dark:text-white ${inMenu ? "" : "mt-4"}`}
 					>
-						HawarIT
-					</a>
-				</span>
-			</p>
+						Abesh Ahsan
+					</Link>
+					<p className='mt-1 text-sm leading-relaxed text-grey-600 dark:text-grey-400'>
+						Software Engineer, AI team{" "}
+						<span className='whitespace-nowrap'>
+							@{" "}
+							<a
+								href='https://www.hawarit.com/'
+								className='text-accent-700 hover:underline dark:text-accent-400'
+							>
+								HawarIT
+							</a>
+						</span>
+					</p>
+				</div>
+			</div>
 
 			{/* Contact block, right under the profile card: the email address as
 			    plain text (no mailto, no copy button), then work profiles by site
