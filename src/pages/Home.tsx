@@ -23,7 +23,7 @@ export default function Home() {
 					{home.education.map((item) => (
 						<li key={item.degree}>
 							<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
-								<h3 className='font-medium text-slate-900 dark:text-white'>{item.degree}</h3>
+								<h3 className='font-medium text-grey-900 dark:text-white'>{item.degree}</h3>
 								<span className={meta}>{item.period}</span>
 							</div>
 							<p className={`mt-1 ${meta}`}>

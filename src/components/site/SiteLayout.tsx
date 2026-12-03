@@ -19,7 +19,7 @@ export default function SiteLayout() {
 	const [menuOpen, setMenuOpen] = useState(false);
 
 	return (
-		<div className='flex min-h-screen flex-col bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-200'>
+		<div className='flex min-h-screen flex-col bg-paper text-grey-800 dark:bg-night dark:text-grey-200'>
 			<Navbar
 				menuOpen={menuOpen}
 				onToggleMenu={() => setMenuOpen((open) => !open)}
@@ -27,7 +27,7 @@ export default function SiteLayout() {
 			{menuOpen && (
 				<div
 					id='site-menu'
-					className='fixed inset-x-0 top-16 bottom-0 z-10 overflow-y-auto bg-white px-6 md:hidden dark:bg-slate-900'
+					className='fixed inset-x-0 top-16 bottom-0 z-10 overflow-y-auto bg-paper px-6 md:hidden dark:bg-night'
 					onClick={(event) => {
 						if ((event.target as HTMLElement).closest("a")) setMenuOpen(false);
 					}}

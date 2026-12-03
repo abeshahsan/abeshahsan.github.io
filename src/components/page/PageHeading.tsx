@@ -16,10 +16,10 @@ export default function PageHeading({ title, parent, tabTitle }: Props) {
 	return (
 		<header>
 			{parent && (
-				<p className='mb-2 text-sm text-slate-500 dark:text-slate-400'>
+				<p className='mb-2 text-sm text-grey-500 dark:text-grey-400'>
 					<Link
 						to={parent.path}
-						className='hover:text-emerald-600 dark:hover:text-emerald-400'
+						className='hover:text-accent-700 dark:hover:text-accent-400'
 					>
 						{parent.title}
 					</Link>
@@ -32,7 +32,7 @@ export default function PageHeading({ title, parent, tabTitle }: Props) {
 					<span aria-current='page'>{title}</span>
 				</p>
 			)}
-			<h1 className='text-2xl font-semibold tracking-tight text-slate-900 dark:text-white'>{title}</h1>
+			<h1 className='text-2xl font-semibold tracking-tight text-grey-900 dark:text-white'>{title}</h1>
 		</header>
 	);
 }

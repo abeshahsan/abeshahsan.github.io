@@ -7,7 +7,7 @@ import { contactLinks } from "./links";
 // stays in ./links (siteSourceHref).
 export default function Footer() {
 	return (
-		<footer className='bg-slate-100 text-sm text-slate-600 dark:bg-slate-950 dark:text-slate-400'>
+		<footer className='bg-grey-100 text-sm text-grey-600 dark:bg-night-deep dark:text-grey-400'>
 			<div className='mx-auto flex max-w-5xl flex-col items-center gap-y-3 px-6 py-8'>
 				<ul className='flex items-center gap-x-5'>
 					{contactLinks.map((link) => (
@@ -16,7 +16,7 @@ export default function Footer() {
 								href={link.href}
 								aria-label={link.label}
 								title={link.label}
-								className='hover:text-emerald-700 dark:hover:text-emerald-400'
+								className='hover:text-accent-700 dark:hover:text-accent-400'
 							>
 								<link.icon
 									className='h-4 w-4'

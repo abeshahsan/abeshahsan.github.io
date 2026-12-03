@@ -21,7 +21,7 @@ export default function Experience() {
 						<p className={`mt-1 ${meta}`}>
 							<a
 								href={job.companyHref}
-								className='hover:text-emerald-600 dark:hover:text-emerald-400'
+								className='hover:text-accent-700 dark:hover:text-accent-400'
 							>
 								{job.company}
 							</a>

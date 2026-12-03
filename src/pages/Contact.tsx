@@ -20,11 +20,11 @@ export default function Contact() {
 							className='group flex items-center gap-3'
 						>
 							<link.icon
-								className='h-4 w-4 shrink-0 text-slate-500 group-hover:text-emerald-600 dark:text-slate-400 dark:group-hover:text-emerald-400'
+								className='h-4 w-4 shrink-0 text-grey-500 group-hover:text-accent-700 dark:text-grey-400 dark:group-hover:text-accent-400'
 								aria-hidden='true'
 							/>
-							<span className='w-24 shrink-0 text-slate-500 dark:text-slate-400'>{link.label}</span>
-							<span className='font-medium text-emerald-700 group-hover:underline dark:text-emerald-400'>
+							<span className='w-24 shrink-0 text-grey-500 dark:text-grey-400'>{link.label}</span>
+							<span className='font-medium text-accent-700 group-hover:underline dark:text-accent-400'>
 								{link.name}
 							</span>
 						</a>

@@ -21,7 +21,7 @@ export default function Projects() {
 								{hasPage ? (
 									<Link
 										to={`/projects/${project.id}`}
-										className='hover:text-emerald-700 dark:hover:text-emerald-400'
+										className='hover:text-accent-700 dark:hover:text-accent-400'
 									>
 										{project.title}
 									</Link>

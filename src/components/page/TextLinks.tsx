@@ -13,7 +13,7 @@ export default function TextLinks({
 				<a
 					key={link.href}
 					href={link.href}
-					className='font-medium text-emerald-700 hover:underline dark:text-emerald-400'
+					className='font-medium text-accent-700 hover:underline dark:text-accent-400'
 				>
 					{link.label}
 				</a>

@@ -10,7 +10,7 @@ import { contactLinks } from "./links";
 // Wide screens: a column left of the page. Phones: hidden; the same content
 // opens as a full panel from the Menu button (inMenu).
 
-const linkClass = "hover:text-emerald-600 dark:hover:text-emerald-400";
+const linkClass = "hover:text-accent-700 dark:hover:text-accent-400";
 
 export default function Sidebar({ inMenu = false }: { inMenu?: boolean }) {
 	const { pathname } = useLocation();
@@ -32,17 +32,17 @@ export default function Sidebar({ inMenu = false }: { inMenu?: boolean }) {
 			/>
 			<Link
 				to='/'
-				className='mt-4 block text-lg font-semibold text-slate-900 dark:text-white'
+				className='mt-4 block text-lg font-semibold text-grey-900 dark:text-white'
 			>
 				Abesh Ahsan
 			</Link>
-			<p className='mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400'>
+			<p className='mt-1 text-sm leading-relaxed text-grey-600 dark:text-grey-400'>
 				Software Engineer, AI team{" "}
 				<span className='whitespace-nowrap'>
 					@{" "}
 					<a
 						href='https://www.hawarit.com/'
-						className='text-emerald-700 hover:underline dark:text-emerald-400'
+						className='text-accent-700 hover:underline dark:text-accent-400'
 					>
 						HawarIT
 					</a>
@@ -63,8 +63,8 @@ export default function Sidebar({ inMenu = false }: { inMenu?: boolean }) {
 									aria-current={active ? "page" : undefined}
 									className={
 										active
-											? "font-medium text-emerald-700 dark:text-emerald-400"
-											: "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+											? "font-medium text-accent-700 dark:text-accent-400"
+											: "text-grey-600 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white"
 									}
 								>
 									{section.title}
@@ -75,7 +75,7 @@ export default function Sidebar({ inMenu = false }: { inMenu?: boolean }) {
 				</ul>
 			</nav>
 
-			<ul className='mt-8 space-y-2 text-sm text-slate-600 dark:text-slate-400'>
+			<ul className='mt-8 space-y-2 text-sm text-grey-600 dark:text-grey-400'>
 				{contactLinks.map((link) => (
 					<li key={link.href}>
 						<a
