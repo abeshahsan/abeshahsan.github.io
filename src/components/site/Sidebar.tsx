@@ -26,7 +26,9 @@ export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
 	return (
 		// Column: stays in place under the navbar (h-16); never taller than the
 		// screen, scrolls on its own if its content is.
+		// Named "Profile" for screen readers (fix-plan step 6).
 		<aside
+			aria-label='Profile'
 			className={frame[variant]}
 		>
 			{/* Profile card. In the phone Menu: small photo with name and title

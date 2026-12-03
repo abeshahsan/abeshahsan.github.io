@@ -30,20 +30,25 @@ const sectionPages: Record<string, React.ReactNode> = {
 export default function Routing() {
 	return (
 		<Routes>
-			{/* Every page, including "not found", shares the SiteLayout frame. */}
+			{/* Every page, including "not found", shares the SiteLayout frame.
+			    caseSensitive (fix-plan step 8): /EXPERIENCE shows "Page not found",
+			    matching the 404 that GitHub Pages sends for it. */}
 			<Route element={<SiteLayout />}>
 				{pages.sections.map((section) => (
 					<Route
 						key={section.path}
+						caseSensitive
 						path={section.path}
 						element={sectionPages[section.path] ?? <NotFound />}
 					/>
 				))}
 				<Route
+					caseSensitive
 					path='/experience/:slug'
 					element={<WorkPage />}
 				/>
 				<Route
+					caseSensitive
 					path='/projects/:slug'
 					element={<ProjectPage />}
 				/>

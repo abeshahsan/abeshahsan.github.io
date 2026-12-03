@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import PageError from "../../pages/PageError";
 import ErrorBoundary from "./ErrorBoundary";
@@ -26,8 +26,40 @@ export default function SiteLayout() {
 	const { pathname } = useLocation();
 	const [tocSlot, setTocSlot] = useState<HTMLElement | null>(null);
 
+	// Escape closes the phone menu; focus goes back to the Menu button
+	// (fix-plan step 4).
+	useEffect(() => {
+		if (!menuOpen) return undefined;
+		const onKey = (event: KeyboardEvent) => {
+			if (event.key !== "Escape") return;
+			setMenuOpen(false);
+			document.querySelector<HTMLElement>("button[aria-controls='site-menu']")?.focus();
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, [menuOpen]);
+
 	return (
 		<div className='flex min-h-screen flex-col bg-paper text-grey-800 dark:bg-night dark:text-grey-200'>
+			{/* Skip link (fix-plan step 5, label picked 2026-12-03): the first Tab
+			    stop on every page, hidden until focused; jumps past the navbar and
+			    sidebar to the page itself. Shows in the navbar row, over the
+			    monogram (same columns as the navbar), and covers it fully. */}
+			<div className='pointer-events-none fixed inset-x-0 top-0 z-20'>
+				<div className='mx-auto flex h-16 max-w-5xl items-center px-6 xl:max-w-[78rem]'>
+					<a
+						href='#content'
+						// Move focus without adding #content to the address.
+						onClick={(event) => {
+							event.preventDefault();
+							document.getElementById("content")?.focus();
+						}}
+						className='pointer-events-auto -translate-y-20 rounded-md bg-accent-700 px-3 py-2 text-sm font-medium text-white focus:translate-y-0 dark:bg-accent-400 dark:text-night'
+					>
+						Skip to content
+					</a>
+				</div>
+			</div>
 			<Navbar
 				menuOpen={menuOpen}
 				onToggleMenu={() => setMenuOpen((open) => !open)}
@@ -76,7 +108,14 @@ export default function SiteLayout() {
 			</div>
 			<div className='mx-auto w-full max-w-5xl flex-1 px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-x-16 xl:max-w-[78rem] xl:grid-cols-[13rem_minmax(0,42rem)_12rem]'>
 				<Sidebar />
-				<main className='max-w-2xl pt-6 pb-20'>
+				{/* id + tabIndex: the skip link's target; focus lands here, so the
+				    next Tab is the first link in the page. scroll-mt: clear of the
+				    navbar. No focus ring on the page area itself. */}
+				<main
+					id='content'
+					tabIndex={-1}
+					className='max-w-2xl scroll-mt-16 pt-6 pb-20 outline-none'
+				>
 					{/* key: a new wrapper on each page, so the fade-in plays again
 					    and a page that failed (ErrorBoundary) doesn't stay failed. */}
 					<div
@@ -90,8 +129,9 @@ export default function SiteLayout() {
 				</main>
 				{/* Right column, wide screens only: "On this page" fills it on pages
 				    that have one (components/page/OnThisPage.tsx). Empty elsewhere, so
-				    the page stays in the same place on every page. */}
-				<aside
+				    the page stays in the same place on every page. A plain div, not an
+				    aside: the "On this page" nav inside is the landmark (step 6). */}
+				<div
 					ref={setTocSlot}
 					className='hidden pt-6 xl:sticky xl:top-16 xl:block xl:max-h-[calc(100vh-4rem)] xl:self-start xl:overflow-y-auto xl:pb-6'
 				/>
