@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import PageHeading from "../components/page/PageHeading";
 import PlainText from "../components/page/PlainText";
 import TextLinks from "../components/page/TextLinks";
-import { h2, meta, pill } from "../components/page/styles";
+import { accentLink, h2, meta } from "../components/page/styles";
 import projects from "../data/projects.json";
 import { projectLinks } from "./projectLinks";
 
@@ -17,9 +17,7 @@ export default function Projects() {
 				{projects.map((project) => {
 					const hasPage = "page" in project && project.page;
 					return (
-						<li
-							key={project.id}
-						>
+						<li key={project.id}>
 							{/* Thumbnail when the project has an image (D8, picked 2026-12-03). */}
 							{project.image && (
 								<img
@@ -43,24 +41,25 @@ export default function Projects() {
 							<p className={`mt-1 ${meta}`}>
 								{project.category} · {project.stack.join(", ")}
 							</p>
-							{/* Links right under the title (picked 2026-12-03), as pills. */}
+							{/* Outside links (Live, Code) right under the title, as pills
+							    (picked 2026-12-03). */}
 							<TextLinks
 								links={projectLinks(project)}
 								className='mt-3'
-							>
-								{hasPage && (
-									<Link
-										to={`/projects/${project.id}`}
-										className={pill}
-									>
-										Read more
-									</Link>
-								)}
-							</TextLinks>
+							/>
 							<PlainText
 								text={project.description}
 								className='mt-4'
 							/>
+							{/* "Read more" after the text, same as Home's Thesis. */}
+							{hasPage && (
+								<Link
+									to={`/projects/${project.id}`}
+									className={`mt-2 inline-block text-sm font-medium ${accentLink}`}
+								>
+									Read more
+								</Link>
+							)}
 						</li>
 					);
 				})}
