@@ -11,8 +11,13 @@ import { cvHref } from "./links";
 // The Sidebar holds the overview of me, not pages (picked 2026-12-03, E2).
 // Tablets (md, 768px, to lg): same row with tighter spacing, no sidebar
 // column under it (option c, 2026-12-03). Phones (below md): the row doesn't
-// fit: Menu button and name on the left instead; the Menu opens the page list
+// fit: Menu button and monogram on the left instead; the Menu opens the page list
 // and the overview (see SiteLayout).
+
+// Monogram, links home (D4, picked 2026-12-03). Also on phones, instead of
+// the full name (2026-12-03).
+const monogram =
+	"inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-700 text-xs font-semibold tracking-wide text-white dark:bg-accent-500 dark:text-night";
 
 type Props = { menuOpen: boolean; onToggleMenu: () => void };
 
@@ -46,7 +51,7 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 					<Link
 						to='/'
 						aria-label='Abesh Ahsan, home'
-						className='inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-700 text-xs font-semibold tracking-wide text-white dark:bg-accent-500 dark:text-night'
+						className={monogram}
 					>
 						AA
 					</Link>
@@ -76,9 +81,10 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 					</button>
 					<Link
 						to='/'
-						className='font-semibold text-grey-900 dark:text-white'
+						aria-label='Abesh Ahsan, home'
+						className={monogram}
 					>
-						Abesh Ahsan
+						AA
 					</Link>
 				</div>
 				<nav
