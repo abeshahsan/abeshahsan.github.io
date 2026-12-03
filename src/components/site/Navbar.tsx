@@ -13,7 +13,7 @@ export default function Navbar() {
 	const { theme, toggleTheme } = useTheme();
 
 	return (
-		<header className='sticky top-0 z-10 bg-white/95 backdrop-blur-sm dark:bg-slate-900/95'>
+		<header className='sticky top-0 z-10 bg-white dark:bg-slate-900'>
 			{/* Same columns as the page below: empty cell over the card. */}
 			<div className='mx-auto flex max-w-5xl items-center gap-x-6 px-6 py-5 md:grid md:grid-cols-[13rem_1fr_auto] md:gap-x-16'>
 				<span
