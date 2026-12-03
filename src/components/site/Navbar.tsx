@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FiMoon, FiSun } from "react-icons/fi";
+import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme";
 import { isActive, pageList } from "./isActive";
@@ -48,8 +48,20 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 						onClick={onToggleMenu}
 						aria-expanded={menuOpen}
 						aria-controls='site-menu'
-						className='font-medium text-grey-900 dark:text-white'
+						// I4: icon plus the word, so first-time visitors see it's a menu.
+						className='flex items-center gap-1.5 font-medium text-grey-900 dark:text-white'
 					>
+						{menuOpen ? (
+							<FiX
+								className='h-[1.125rem] w-[1.125rem]'
+								aria-hidden='true'
+							/>
+						) : (
+							<FiMenu
+								className='h-[1.125rem] w-[1.125rem]'
+								aria-hidden='true'
+							/>
+						)}
 						{menuOpen ? "Close" : "Menu"}
 					</button>
 					<Link
