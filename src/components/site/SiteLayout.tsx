@@ -26,44 +26,48 @@ export default function SiteLayout() {
 				menuOpen={menuOpen}
 				onToggleMenu={() => setMenuOpen((open) => !open)}
 			/>
-			{menuOpen && (
-				<div
-					id='site-menu'
-					className='fixed inset-x-0 top-16 bottom-0 z-10 overflow-y-auto bg-paper px-6 lg:hidden dark:bg-night'
-					onClick={(event) => {
-						if ((event.target as HTMLElement).closest("a")) setMenuOpen(false);
-					}}
+			{/* T3: always in the page, so it can fade and slide (200 ms) both when
+			    opening and closing. Closed: invisible and inert (no focus, no
+			    clicks, hidden from screen readers). */}
+			<div
+				id='site-menu'
+				inert={!menuOpen}
+				className={`fixed inset-x-0 top-16 bottom-0 z-10 overflow-y-auto bg-paper px-6 transition-[opacity,translate,visibility] duration-200 ease-out lg:hidden dark:bg-night ${
+					menuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
+				}`}
+				onClick={(event) => {
+					if ((event.target as HTMLElement).closest("a")) setMenuOpen(false);
+				}}
+			>
+				<nav
+					aria-label='Pages'
+					className='pt-2'
 				>
-					<nav
-						aria-label='Pages'
-						className='pt-2'
-					>
-						<ul className='space-y-3 text-lg'>
-							{pageList.map((section) => {
-								const active = isActive(section, pathname);
-								return (
-									<li key={section.path}>
-										<Link
-											to={section.path}
-											aria-current={active ? "page" : undefined}
-											className={
-												active
-													? "font-medium text-accent-700 dark:text-accent-400"
-													: "text-grey-700 hover:text-grey-900 dark:text-grey-300 dark:hover:text-white"
-											}
-										>
-											{section.title}
-										</Link>
-									</li>
-								);
-							})}
-						</ul>
-					</nav>
-					<div className='mt-10'>
-						<Sidebar inMenu />
-					</div>
+					<ul className='space-y-3 text-lg'>
+						{pageList.map((section) => {
+							const active = isActive(section, pathname);
+							return (
+								<li key={section.path}>
+									<Link
+										to={section.path}
+										aria-current={active ? "page" : undefined}
+										className={
+											active
+												? "font-medium text-accent-700 dark:text-accent-400"
+												: "text-grey-700 hover:text-grey-900 dark:text-grey-300 dark:hover:text-white"
+										}
+									>
+										{section.title}
+									</Link>
+								</li>
+							);
+						})}
+					</ul>
+				</nav>
+				<div className='mt-10'>
+					<Sidebar inMenu />
 				</div>
-			)}
+			</div>
 			<div className='mx-auto w-full max-w-5xl flex-1 px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-x-16'>
 				<Sidebar />
 				<main className='max-w-2xl pt-6 pb-20'>
