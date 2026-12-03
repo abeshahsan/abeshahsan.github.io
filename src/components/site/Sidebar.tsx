@@ -25,7 +25,6 @@ export default function Sidebar({ inMenu = false }: { inMenu?: boolean }) {
 			    beside it, so the contact block still fits on the screen. */}
 			<div className={inMenu ? "flex items-center gap-4" : undefined}>
 				<img
-					data-photo
 					src='/photo.webp'
 					alt='Abesh Ahsan'
 					className={`aspect-[4/5] object-cover ${inMenu ? "w-16 shrink-0 rounded-lg" : "w-40 rounded-xl"}`}

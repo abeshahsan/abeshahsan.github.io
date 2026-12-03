@@ -19,7 +19,6 @@ export default function Projects() {
 					return (
 						<li
 							key={project.id}
-							data-row
 						>
 							{/* Thumbnail when the project has an image (D8, picked 2026-12-03). */}
 							{project.image && (

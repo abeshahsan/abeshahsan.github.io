@@ -77,11 +77,6 @@ body {
 	background-color: var(--color-night);
 }
 
-/* Design lab (dev only): extra parts stay hidden unless the lab shows them. */
-[data-lab] {
-	display: none;
-}
-
 /* Timeline (D5, picked 2026-12-03): Experience and Education entries on a thin
    line, a dot per entry; the first (newest) dot filled with the accent. */
 .timeline {

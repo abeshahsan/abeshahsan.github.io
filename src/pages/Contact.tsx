@@ -53,7 +53,6 @@ export default function Contact() {
 			<section className='mt-14'>
 				<h2
 					className={h2}
-					data-section
 				>
 					Send a message
 				</h2>

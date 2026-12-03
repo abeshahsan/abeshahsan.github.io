@@ -11,19 +11,6 @@ import thesis from "../data/thesis.json";
 export default function Home() {
 	return (
 		<>
-			{/* Design lab D3 (hidden unless switched on in the dev lab). Facts only,
-			    placeholder until your words. */}
-			<div
-				data-lab='intro'
-				className='mb-12'
-			>
-				<p className='text-3xl leading-tight font-semibold tracking-tight text-grey-900 sm:text-4xl dark:text-white'>
-					Software engineer on the AI team at HawarIT.
-				</p>
-				<p className='mt-4 text-lg leading-relaxed text-grey-600 dark:text-grey-400'>
-					I build complete systems: data, annotation, model training, desktop app, installer and delivery.
-				</p>
-			</div>
 			<PageHeading
 				title='About'
 				tabTitle=''
@@ -37,7 +24,6 @@ export default function Home() {
 			<section className='mt-14'>
 				<h2
 					className={h2}
-					data-section
 				>
 					Education
 				</h2>
@@ -61,7 +47,6 @@ export default function Home() {
 			<section className='mt-14'>
 				<h2
 					className={h2}
-					data-section
 				>
 					Thesis
 				</h2>

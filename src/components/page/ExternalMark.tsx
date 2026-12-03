@@ -6,7 +6,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 export default function ExternalMark() {
 	return (
 		<FiArrowUpRight
-			className='ext-mark ml-0.5 inline h-3.5 w-3.5 align-[-0.125em]'
+			className='ml-0.5 inline h-3.5 w-3.5 align-[-0.125em]'
 			aria-hidden='true'
 		/>
 	);
