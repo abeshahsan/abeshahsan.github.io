@@ -56,7 +56,8 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 										className={
 											active
 												? "text-grey-900 underline decoration-accent-600 decoration-2 underline-offset-8 dark:text-white dark:decoration-accent-400"
-												: "text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white"
+												: // T2: a faint grey underline fades in on hover, same place as the current page's.
+													"text-grey-500 underline decoration-transparent decoration-2 underline-offset-8 hover:text-grey-900 hover:decoration-grey-300 dark:text-grey-400 dark:hover:text-white dark:hover:decoration-grey-600"
 										}
 									>
 										{section.title}
