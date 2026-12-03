@@ -12,7 +12,6 @@ import { join } from "node:path";
 const pages = JSON.parse(readFileSync("src/data/pages.json", "utf8"));
 
 const routes = [
-	"/new",
 	...pages.work.map((p) => `/work/${p.slug}`),
 	...pages.projects.map((p) => `/projects/${p.slug}`),
 ];

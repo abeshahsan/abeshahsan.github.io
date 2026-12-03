@@ -8,18 +8,13 @@ import ProjectPage from "./pages/ProjectPage";
 // Work and project pages are listed in src/data/pages.json; the build script
 // (scripts/write-route-pages.js) reads the same file. A new fixed route
 // (not from pages.json) must also be added to that script.
-export default function Routing({ children }: { children: React.ReactNode }) {
+export default function Routing() {
 	return (
 		<Routes>
-			<Route
-				path='/'
-				element={children}
-			/>
-			{/* New pages share the SiteLayout frame (header, footer). */}
+			{/* All pages share the SiteLayout frame. */}
 			<Route element={<SiteLayout />}>
-				{/* Temporary URL for the new home; moves to / in step 6. */}
 				<Route
-					path='/new'
+					path='/'
 					element={<Home />}
 				/>
 				<Route

@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import pages from "../data/pages.json";
 
-// New home page skeleton (plan step 4). Lives at /new until step 6.
-// Every block is a placeholder; the text comes later.
+// Home page skeleton. Every block is a placeholder; the text comes later.
 export default function Home() {
 	return (
 		<>
