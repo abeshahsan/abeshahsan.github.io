@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { FiMoon, FiSun } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme";
@@ -16,8 +17,22 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 	const { pathname } = useLocation();
 	const { theme, toggleTheme } = useTheme();
 
+	// T4: a thin line under the bar once the page is scrolled, so the bar
+	// separates from the text sliding under it. None at the top of the page.
+	const [scrolled, setScrolled] = useState(false);
+	useEffect(() => {
+		const onScroll = () => setScrolled(window.scrollY > 0);
+		onScroll();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		return () => window.removeEventListener("scroll", onScroll);
+	}, []);
+
 	return (
-		<header className='sticky top-0 z-10 bg-paper dark:bg-night'>
+		<header
+			className={`sticky top-0 z-10 border-b bg-paper transition-colors duration-200 dark:bg-night ${
+				scrolled ? "border-grey-200 dark:border-grey-800" : "border-transparent"
+			}`}
+		>
 			{/* Same columns as the page below: empty cell over the sidebar. */}
 			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 lg:grid lg:grid-cols-[13rem_1fr_auto] lg:gap-x-16'>
 				<span
