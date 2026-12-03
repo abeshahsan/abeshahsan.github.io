@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { Link, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import PageError from "../../pages/PageError";
 import ErrorBoundary from "./ErrorBoundary";
 import Footer from "./Footer";
@@ -23,8 +23,19 @@ import Sidebar from "./Sidebar";
 // the page list, then the overview (F1, H2). Following any link closes it.
 export default function SiteLayout() {
 	const [menuOpen, setMenuOpen] = useState(false);
-	const { pathname } = useLocation();
+	const { pathname, hash } = useLocation();
+	const navigationType = useNavigationType();
 	const [tocSlot, setTocSlot] = useState<HTMLElement | null>(null);
+
+	// A new page starts at the top (or at its #section, if the link has one).
+	// Back/forward ("POP", also the first load) is left to the browser, which
+	// puts the visitor back where they were. Found by test B3 (2026-12-03).
+	useLayoutEffect(() => {
+		if (navigationType === "POP") return;
+		const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+		if (target) target.scrollIntoView();
+		else window.scrollTo(0, 0);
+	}, [pathname, hash, navigationType]);
 
 	// Escape closes the phone menu; focus goes back to the Menu button
 	// (fix-plan step 4).
