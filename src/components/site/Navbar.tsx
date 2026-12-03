@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
+import { FiFileText, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme";
 import { isActive, pageList } from "./isActive";
+import { pill } from "../page/styles";
 import { cvHref } from "./links";
 
 // Top bar on every page: the main navigation. Every page (src/data/pages.json)
@@ -104,10 +105,15 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 					</ul>
 				</nav>
 				<div className='ml-auto flex items-center gap-x-6 text-sm'>
+					{/* CV as a pill with a document icon, like the project links. */}
 					<a
 						href={cvHref}
-						className='font-medium text-accent-700 hover:underline dark:text-accent-400'
+						className={`${pill} gap-1.5`}
 					>
+						<FiFileText
+							className='h-3.5 w-3.5'
+							aria-hidden='true'
+						/>
 						CV
 					</a>
 					{/* Theme switch: shows the theme it switches to (moon in light,
