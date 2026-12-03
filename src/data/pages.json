@@ -1,0 +1,27 @@
+{
+	"work": [
+		{
+			"slug": "imageqc",
+			"title": "ImageQC",
+			"summary": "Summary goes here.",
+			"period": "Dates go here"
+		},
+		{
+			"slug": "radiometryqc",
+			"title": "RadiometryQC",
+			"summary": "Summary goes here.",
+			"period": "Dates go here"
+		}
+	],
+	"projects": [
+		{
+			"slug": "playclassix",
+			"title": "PlayClassix",
+			"summary": "Summary goes here.",
+			"links": [
+				{ "label": "Live", "href": "https://playclassix.vercel.app/" },
+				{ "label": "Code", "href": "https://github.com/abeshahsan/playclassix" }
+			]
+		}
+	]
+}

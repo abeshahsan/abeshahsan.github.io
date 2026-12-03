@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import SectionHeader from "../common/SectionHeader";
 import { sectionVariants, containerVariants, VIEWPORT } from "../../utils/animations";
 
@@ -77,6 +78,13 @@ export default function Experience() {
 						</div>
 					</div>
 				</div>
+				{/* Temporary link for plan step 1 */}
+				<Link
+					to='/work/imageqc'
+					className='underline'
+				>
+					ImageQC (test page)
+				</Link>
 			</motion.div>
 		</motion.section>
 	);
