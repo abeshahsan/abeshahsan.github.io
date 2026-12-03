@@ -102,8 +102,8 @@ export default function SiteLayout() {
 										aria-current={active ? "page" : undefined}
 										className={
 											active
-												? "font-medium text-accent-700 dark:text-accent-400"
-												: "text-grey-700 hover:text-grey-900 dark:text-grey-300 dark:hover:text-white"
+												? "text-grey-900 underline decoration-accent-600 decoration-2 underline-offset-4 dark:text-white dark:decoration-accent-400"
+												: "text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white"
 										}
 									>
 										{section.title}

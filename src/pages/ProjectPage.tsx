@@ -33,7 +33,7 @@ export default function ProjectPage() {
 				<img
 					src={project.image}
 					alt={`${project.title}, screenshot`}
-					className='mt-8 w-full rounded'
+					className='mt-8 w-full rounded-md'
 				/>
 			)}
 			<PlainText

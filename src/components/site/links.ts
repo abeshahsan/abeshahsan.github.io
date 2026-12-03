@@ -2,6 +2,9 @@ import type { IconType } from "react-icons";
 import { FaEnvelope } from "react-icons/fa";
 import { SiFacebook, SiGithub, SiInstagram, SiLeetcode, SiLinkedin } from "react-icons/si";
 
+// Icons: brand logos from Simple Icons, the envelope from Font Awesome (solid,
+// like the logos). Interface icons elsewhere (menu, theme, copy, CV, globe,
+// ↗) are Feather.
 // Contact and profile links (Contact page; icons only in the Footer; the
 // Email entry's mailto is used only by the Footer), CV
 // (Navbar), site source (kept, not shown).

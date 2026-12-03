@@ -18,7 +18,7 @@ export default function WorkPage() {
 				parent={{ title: "Experience", path: "/experience" }}
 			/>
 			<p className={`mt-2 ${meta}`}>{page.period} · HawarIT</p>
-			<p className={`mt-6 ${body}`}>{page.summary}</p>
+			<p className={`mt-8 ${body}`}>{page.summary}</p>
 		</article>
 	);
 }

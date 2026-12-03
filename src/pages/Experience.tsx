@@ -48,20 +48,33 @@ export default function Experience() {
 							))}
 						</div>
 						{"projects" in job && (
-							<ul className='mt-6 space-y-4'>
+							<ul className='mt-6 space-y-6'>
 								{pages.work.map((page) => (
 									<li
 										key={page.slug}
 										id={page.slug}
 									>
+										{/* Same as Home's thesis entry (consistency check L3, L6):
+										    title in text colour (accent on hover), date on the
+										    right, "Read more" as the accent item. */}
+										<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
+											<h3 className='font-medium text-grey-900 dark:text-white'>
+												<Link
+													to={`/experience/${page.slug}`}
+													className='hover:text-accent-700 dark:hover:text-accent-400'
+												>
+													{page.title}
+												</Link>
+											</h3>
+											<span className={meta}>{page.period}</span>
+										</div>
+										<p className={`mt-2 ${body}`}>{page.summary}</p>
 										<Link
 											to={`/experience/${page.slug}`}
-											className={`font-medium ${accentLink}`}
+											className={`mt-2 inline-block text-sm font-medium ${accentLink}`}
 										>
-											{page.title}
+											Read more<span className='sr-only'> about {page.title}</span>
 										</Link>
-										<span className={`ml-3 ${meta}`}>{page.period}</span>
-										<p className={`mt-1 ${body}`}>{page.summary}</p>
 									</li>
 								))}
 							</ul>

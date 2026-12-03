@@ -8,7 +8,7 @@ export default function NotFound() {
 	return (
 		<>
 			<PageHeading title='Page not found' />
-			<p className={`mt-6 ${body}`}>
+			<p className={`mt-8 ${body}`}>
 				There is no page at this address.{" "}
 				<Link
 					to='/'

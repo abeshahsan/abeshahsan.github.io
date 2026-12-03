@@ -23,7 +23,7 @@ export default function Projects() {
 		<>
 			<OnThisPage page='Projects' items={toc} />
 			<PageHeading title='Projects' />
-			<ul className='mt-8 space-y-12'>
+			<ul className='mt-8 space-y-14'>
 				{projects.map((project) => {
 					const hasPage = "page" in project && project.page;
 					return (
@@ -70,7 +70,7 @@ export default function Projects() {
 									to={`/projects/${project.id}`}
 									className={`mt-2 inline-block text-sm font-medium ${accentLink}`}
 								>
-									Read more
+									Read more<span className='sr-only'> about {project.title}</span>
 								</Link>
 							)}
 						</li>

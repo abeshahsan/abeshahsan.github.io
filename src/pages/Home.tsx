@@ -27,7 +27,7 @@ export default function Home() {
 				title='About'
 				tabTitle=''
 			/>
-			<div className={`mt-6 space-y-4 ${body}`}>
+			<div className={`mt-8 space-y-4 ${body}`}>
 				{home.about.map((paragraph) => (
 					<p key={paragraph.slice(0, 40)}>{paragraph}</p>
 				))}
@@ -83,7 +83,7 @@ export default function Home() {
 						to='/thesis'
 						className={`mt-2 inline-block text-sm font-medium ${accentLink}`}
 					>
-						Read more
+						Read more<span className='sr-only'> about the thesis</span>
 					</Link>
 				</div>
 			</section>

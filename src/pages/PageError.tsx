@@ -8,7 +8,7 @@ export default function PageError() {
 	return (
 		<>
 			<PageHeading title='Something went wrong' />
-			<p className={`mt-6 ${body}`}>
+			<p className={`mt-8 ${body}`}>
 				This page couldn't be shown.{" "}
 				<button
 					type='button'

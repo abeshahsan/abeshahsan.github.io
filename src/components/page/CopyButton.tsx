@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FaCheck, FaRegCopy } from "react-icons/fa";
+import { FiCheck, FiCopy } from "react-icons/fi";
 
 // Small copy button next to a value (the email address on the Contact page,
 // picked 2026-12-03). Icon only (2026-12-03); the name shows on hover and is
@@ -22,7 +22,7 @@ export default function CopyButton({ text }: { text: string }) {
 		}
 	}
 
-	const Icon = copied ? FaCheck : FaRegCopy;
+	const Icon = copied ? FiCheck : FiCopy;
 	return (
 		<button
 			type='button'
@@ -32,7 +32,7 @@ export default function CopyButton({ text }: { text: string }) {
 			className={`-m-1.5 inline-flex items-center p-1.5 ${
 				copied
 					? "text-accent-700 dark:text-accent-400"
-					: "text-grey-500 hover:text-accent-700 dark:text-grey-400 dark:hover:text-accent-400"
+					: "text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white"
 			}`}
 		>
 			<Icon

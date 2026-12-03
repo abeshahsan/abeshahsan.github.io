@@ -46,7 +46,7 @@ export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
 					>
 						K. M. Abesh Ahsan
 					</Link>
-					<p className='mt-1 text-sm leading-relaxed text-grey-600 dark:text-grey-400'>
+					<p className='mt-1 text-sm leading-relaxed text-grey-500 dark:text-grey-400'>
 						Software Engineer, AI team{" "}
 						<span className='whitespace-nowrap'>
 							@{" "}
@@ -65,7 +65,7 @@ export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
 			    plain text (no mailto, no copy button), then work profiles by site
 			    name (picked 2026-12-03). Personal links (LeetCode, Facebook,
 			    Instagram) are on the Contact page and in the Footer. */}
-			<div className='mt-4 space-y-1.5 text-sm text-grey-600 dark:text-grey-400'>
+			<div className='mt-4 space-y-1.5 text-sm text-grey-500 dark:text-grey-400'>
 				<p>{email}</p>
 				<ul className='flex items-center gap-x-5'>
 					{contactLinks

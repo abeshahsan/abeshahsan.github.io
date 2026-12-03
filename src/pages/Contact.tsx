@@ -11,7 +11,7 @@ import { contactLinks, email } from "../components/site/links";
 // Links: src/components/site/links.ts.
 
 const icon = "h-4 w-4 shrink-0 text-grey-500 dark:text-grey-400";
-const siteName = "w-20 shrink-0 text-grey-500 dark:text-grey-400";
+const siteName = "w-20 shrink-0 text-sm text-grey-500 dark:text-grey-400";
 
 export default function Contact() {
 	return (

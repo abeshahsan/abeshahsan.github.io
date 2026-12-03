@@ -9,7 +9,7 @@ import { email, messageFormHref } from "../site/links";
 
 type Status = "idle" | "sending" | "sent" | "failed";
 
-const label = "block text-sm text-grey-600 dark:text-grey-400";
+const label = "block text-sm text-grey-500 dark:text-grey-400";
 const field =
 	"mt-1.5 block w-full rounded-md border border-grey-500 bg-transparent px-3 py-2 text-grey-900 focus:border-accent-700 focus:outline-1 focus:outline-accent-700 dark:text-white dark:focus:border-accent-400 dark:focus:outline-accent-400";
 
@@ -87,7 +87,7 @@ export default function MessageForm() {
 				<button
 					type='submit'
 					disabled={status === "sending"}
-					className='rounded-md bg-accent-700 px-4 py-2 text-sm font-medium text-white hover:bg-accent-800 disabled:opacity-60 dark:bg-accent-400 dark:text-grey-950 dark:hover:bg-accent-300'
+					className='rounded-md bg-accent-700 px-4 py-2 text-sm font-medium text-white hover:bg-accent-800 disabled:opacity-60 dark:bg-accent-400 dark:text-night dark:hover:bg-accent-300'
 				>
 					{status === "sending" ? "Sending…" : "Send"}
 				</button>
