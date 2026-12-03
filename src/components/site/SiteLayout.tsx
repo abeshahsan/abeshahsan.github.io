@@ -15,9 +15,10 @@ import Sidebar from "./Sidebar";
 //   Footer: full width, its own background, at the very bottom. On short
 //     pages the middle part grows so the footer still sits at the bottom of
 //     the screen.
-// Below lg (1024px; phones and tablets): no sidebar column. The navbar's Menu
-// button opens a panel over the page: the page list, then the overview (F1,
-// H2). Following any link in it closes it.
+// Below lg (1024px; phones and tablets): no sidebar column; Home shows the
+// overview as a card. Tablets (md, 768px+) have the page links in the navbar.
+// Phones (below md): the navbar's Menu button opens a panel over the page:
+// the page list, then the overview (F1, H2). Following any link closes it.
 export default function SiteLayout() {
 	const [menuOpen, setMenuOpen] = useState(false);
 	const { pathname } = useLocation();
@@ -35,7 +36,7 @@ export default function SiteLayout() {
 			<div
 				id='site-menu'
 				inert={!menuOpen}
-				className={`fixed inset-x-0 top-16 bottom-0 z-10 overflow-y-auto bg-paper px-6 transition-[opacity,translate,visibility] duration-200 ease-out lg:hidden dark:bg-night ${
+				className={`fixed inset-x-0 top-16 bottom-0 z-10 overflow-y-auto bg-paper px-6 transition-[opacity,translate,visibility] duration-200 ease-out md:hidden dark:bg-night ${
 					menuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
 				}`}
 				onClick={(event) => {

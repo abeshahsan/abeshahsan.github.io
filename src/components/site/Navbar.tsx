@@ -9,8 +9,10 @@ import { cvHref } from "./links";
 // Top bar on every page: the main navigation. Every page (src/data/pages.json)
 // in a row, lined up with the page column; CV and light/dark on the right.
 // The Sidebar holds the overview of me, not pages (picked 2026-12-03, E2).
-// Below lg (1024px), the row doesn't fit: Menu button and name on the left
-// instead; the Menu opens the page list and the overview (see SiteLayout).
+// Tablets (md, 768px, to lg): same row with tighter spacing, no sidebar
+// column under it (option c, 2026-12-03). Phones (below md): the row doesn't
+// fit: Menu button and name on the left instead; the Menu opens the page list
+// and the overview (see SiteLayout).
 
 type Props = { menuOpen: boolean; onToggleMenu: () => void };
 
@@ -39,7 +41,7 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 		>
 			{/* Same columns as the page below: empty cell over the sidebar. */}
 			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 lg:grid lg:grid-cols-[13rem_1fr_auto] lg:gap-x-16 xl:max-w-[78rem]'>
-				<span className='hidden lg:block'>
+				<span className='hidden md:block'>
 					{/* Monogram over the sidebar column, links home (D4, picked 2026-12-03). */}
 					<Link
 						to='/'
@@ -49,7 +51,7 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 						AA
 					</Link>
 				</span>
-				<div className='flex items-center gap-x-5 text-sm lg:hidden'>
+				<div className='flex items-center gap-x-5 text-sm md:hidden'>
 					<button
 						type='button'
 						onClick={onToggleMenu}
@@ -81,9 +83,9 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 				</div>
 				<nav
 					aria-label='Pages'
-					className='hidden lg:block'
+					className='hidden md:block'
 				>
-					<ul className='flex gap-x-6 text-sm'>
+					<ul className='flex gap-x-4 text-sm lg:gap-x-6'>
 						{pageList.map((section) => {
 							const active = isActive(section, pathname);
 							return (
@@ -105,7 +107,7 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 						})}
 					</ul>
 				</nav>
-				<div className='ml-auto flex items-center gap-x-6 text-sm'>
+				<div className='ml-auto flex items-center gap-x-4 text-sm lg:gap-x-6'>
 					{/* CV as a pill with a document icon, like the project links. */}
 					<a
 						href={cvHref}
