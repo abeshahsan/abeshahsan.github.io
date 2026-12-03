@@ -85,6 +85,29 @@ body {
 	}
 }
 
+/* A2: keyboard focus ring in the accent (only for keyboard use, not on
+   mouse clicks). Form fields keep their own focus style (MessageForm). */
+@layer base {
+	:focus-visible {
+		outline: 2px solid var(--color-accent-600);
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+	.dark :focus-visible {
+		outline-color: var(--color-accent-400);
+	}
+
+	/* A3: selected text in a light accent tint instead of the browser's blue. */
+	::selection {
+		background-color: var(--color-accent-200);
+		color: var(--color-grey-900);
+	}
+	.dark ::selection {
+		background-color: var(--color-accent-900);
+		color: white;
+	}
+}
+
 /* T7: no motion at all if the visitor's system asks for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
 	*,
