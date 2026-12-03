@@ -42,7 +42,7 @@ export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
 						to='/'
 						className={`block text-lg font-semibold text-grey-900 dark:text-white ${compact ? "" : "mt-4"}`}
 					>
-						Abesh Ahsan
+						K. M. Abesh Ahsan
 					</Link>
 					<p className='mt-1 text-sm leading-relaxed text-grey-600 dark:text-grey-400'>
 						Software Engineer, AI team{" "}
