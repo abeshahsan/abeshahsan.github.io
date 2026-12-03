@@ -38,7 +38,7 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 			}`}
 		>
 			{/* Same columns as the page below: empty cell over the sidebar. */}
-			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 lg:grid lg:grid-cols-[13rem_1fr_auto] lg:gap-x-16'>
+			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 lg:grid lg:grid-cols-[13rem_1fr_auto] lg:gap-x-16 xl:max-w-[78rem]'>
 				<span className='hidden lg:block'>
 					{/* Monogram over the sidebar column, links home (D4, picked 2026-12-03). */}
 					<Link
@@ -55,21 +55,22 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 						onClick={onToggleMenu}
 						aria-expanded={menuOpen}
 						aria-controls='site-menu'
-						// I4: icon plus the word, so first-time visitors see it's a menu.
-						className='flex items-center gap-1.5 font-medium text-grey-900 dark:text-white'
+						// Icon only (your pick, 2026-12-03); the name is for screen readers.
+						aria-label='Menu'
+						title={menuOpen ? "Close menu" : "Menu"}
+						className='-m-1 flex items-center p-1 text-grey-900 dark:text-white'
 					>
 						{menuOpen ? (
 							<FiX
-								className='h-[1.125rem] w-[1.125rem]'
+								className='h-5 w-5'
 								aria-hidden='true'
 							/>
 						) : (
 							<FiMenu
-								className='h-[1.125rem] w-[1.125rem]'
+								className='h-5 w-5'
 								aria-hidden='true'
 							/>
 						)}
-						{menuOpen ? "Close" : "Menu"}
 					</button>
 					<Link
 						to='/'
@@ -135,12 +136,12 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 						>
 							{theme === "light" ? (
 								<FiMoon
-									className='h-[1.125rem] w-[1.125rem]'
+									className='h-5 w-5'
 									aria-hidden='true'
 								/>
 							) : (
 								<FiSun
-									className='h-[1.125rem] w-[1.125rem]'
+									className='h-5 w-5'
 									aria-hidden='true'
 								/>
 							)}
