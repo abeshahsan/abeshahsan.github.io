@@ -20,6 +20,9 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 	// T4: a thin line under the bar once the page is scrolled, so the bar
 	// separates from the text sliding under it. None at the top of the page.
 	const [scrolled, setScrolled] = useState(false);
+	// T5: true after the first click, so the icon turns only when swapped,
+	// not on page load.
+	const [swapped, setSwapped] = useState(false);
 	useEffect(() => {
 		const onScroll = () => setScrolled(window.scrollY > 0);
 		onScroll();
@@ -93,22 +96,31 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 					    sun in dark). Name on hover and for screen readers. */}
 					<button
 						type='button'
-						onClick={toggleTheme}
+						onClick={() => {
+							setSwapped(true);
+							toggleTheme();
+						}}
 						aria-label={theme === "light" ? "Dark theme" : "Light theme"}
 						title={theme === "light" ? "Dark theme" : "Light theme"}
 						className='-m-2 p-2 text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white'
 					>
-						{theme === "light" ? (
-							<FiMoon
-								className='h-[1.125rem] w-[1.125rem]'
-								aria-hidden='true'
-							/>
-						) : (
-							<FiSun
-								className='h-[1.125rem] w-[1.125rem]'
-								aria-hidden='true'
-							/>
-						)}
+						{/* key: a new icon on each swap, so the turn-in plays again (T5). */}
+						<span
+							key={theme}
+							className={swapped ? "block animate-icon-in" : "block"}
+						>
+							{theme === "light" ? (
+								<FiMoon
+									className='h-[1.125rem] w-[1.125rem]'
+									aria-hidden='true'
+								/>
+							) : (
+								<FiSun
+									className='h-[1.125rem] w-[1.125rem]'
+									aria-hidden='true'
+								/>
+							)}
+						</span>
 					</button>
 				</div>
 			</div>

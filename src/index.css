@@ -37,6 +37,19 @@
 	--color-paper: #faf9f6;
 	--color-night: #0e0e0f;
 	--color-night-deep: #060606;
+
+	/* T5: the theme icon turns in when it swaps (class animate-icon-in). */
+	--animate-icon-in: icon-in 250ms ease-out;
+	@keyframes icon-in {
+		from {
+			opacity: 0;
+			transform: rotate(-90deg) scale(0.6);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
 }
 
 :root {
