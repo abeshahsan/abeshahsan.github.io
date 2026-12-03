@@ -1,0 +1,30 @@
+{
+	"about": [
+		"My name is K. M. Abesh Ahsan, and I am a graduate in Computer Science and Engineering from IUT. I have hands-on experience with various real-world projects in desktop, mobile, web development, and machine learning. My passion lies in software development, as I believe that practical creation is the most effective way to learn. I enthusiastically embrace new technologies as I encounter them.",
+		"I enjoy managing projects from conception to completion, engaging in all aspects, including design, coding, debugging, and refining the product until it meets my standards. Recently, I have been exploring technologies, such as React, Next.js, Flutter, PyQt, Unity, and Node.js, each offering a unique opportunity to create something impactful.",
+		"For my undergraduate thesis, I focused on transformer-based weakly supervised semantic segmentation, which significantly improved the capture of fine-grained details in images. This project enhanced my understanding of transformers, computer vision, and research methodologies."
+	],
+	"education": [
+		{
+			"degree": "BSc in Computer Science & Engineering",
+			"institution": "Islamic University of Technology (IUT)",
+			"location": "Gazipur, Bangladesh",
+			"period": "June 2021 – October 2025",
+			"result": "CGPA 3.72 / 4.00"
+		},
+		{
+			"degree": "Higher Secondary Certificate (HSC)",
+			"institution": "Thakurgaon Govt College",
+			"location": "Thakurgaon, Bangladesh",
+			"period": "2020",
+			"result": "GPA 5.00 / 5.00 (Science)"
+		},
+		{
+			"degree": "Secondary School Certificate (SSC)",
+			"institution": "Thakurgaon Govt Boys High School",
+			"location": "Thakurgaon, Bangladesh",
+			"period": "2018",
+			"result": "GPA 5.00 / 5.00 (Science)"
+		}
+	]
+}

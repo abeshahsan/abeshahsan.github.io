@@ -4,16 +4,18 @@
 // Also copy it to dist/404.html, so unknown paths still load the app and
 // show the router's "not found" page.
 //
-// All routes come from src/data/pages.json, the same file the router uses.
+// All routes come from src/data/pages.json and src/data/projects.json, the
+// same files the router uses.
 import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const pages = JSON.parse(readFileSync("src/data/pages.json", "utf8"));
+const projects = JSON.parse(readFileSync("src/data/projects.json", "utf8"));
 
 const routes = [
 	...pages.sections.map((p) => p.path).filter((p) => p !== "/"),
 	...pages.work.map((p) => `/experience/${p.slug}`),
-	...pages.projects.map((p) => `/projects/${p.slug}`),
+	...projects.filter((p) => p.page).map((p) => `/projects/${p.id}`),
 ];
 
 const dist = "dist";

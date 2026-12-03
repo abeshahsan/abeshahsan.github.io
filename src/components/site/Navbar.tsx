@@ -7,20 +7,44 @@ import { cvHref } from "./links";
 // Top bar on every page: quick links to the main pages (those with
 // "navbar": true in src/data/pages.json), and CV and
 // light/dark on the right. The Sidebar is the main navigation.
+// Phones: Menu button and name on the left instead of the quick links; the
+// Menu opens the sidebar content as a panel (see SiteLayout).
 
-export default function Navbar() {
+type Props = { menuOpen: boolean; onToggleMenu: () => void };
+
+export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 	const { pathname } = useLocation();
 	const { theme, toggleTheme } = useTheme();
 
 	return (
 		<header className='sticky top-0 z-10 bg-white dark:bg-slate-900'>
 			{/* Same columns as the page below: empty cell over the card. */}
-			<div className='mx-auto flex max-w-5xl items-center gap-x-6 px-6 py-5 md:grid md:grid-cols-[13rem_1fr_auto] md:gap-x-16'>
+			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 md:grid md:grid-cols-[13rem_1fr_auto] md:gap-x-16'>
 				<span
 					className='hidden md:block'
 					aria-hidden='true'
 				/>
-				<nav aria-label='Main pages'>
+				<div className='flex items-center gap-x-5 text-sm md:hidden'>
+					<button
+						type='button'
+						onClick={onToggleMenu}
+						aria-expanded={menuOpen}
+						aria-controls='site-menu'
+						className='font-medium text-slate-900 dark:text-white'
+					>
+						{menuOpen ? "Close" : "Menu"}
+					</button>
+					<Link
+						to='/'
+						className='font-semibold text-slate-900 dark:text-white'
+					>
+						Abesh Ahsan
+					</Link>
+				</div>
+				<nav
+					aria-label='Main pages'
+					className='hidden md:block'
+				>
 					<ul className='flex flex-wrap gap-x-6 gap-y-2 text-sm'>
 						{pages.sections
 							.filter((section) => "navbar" in section)

@@ -1,13 +1,38 @@
-// Home page, at /. Holds what the About and Education tabs held.
-// Placeholder; the text comes later.
+import PageHeading from "../components/page/PageHeading";
+import { body, h2, meta } from "../components/page/styles";
+import home from "../data/home.json";
+
+// Home page, at /. Holds what the old About and Education tabs held.
+// Text: src/data/home.json (old site's text for now).
 export default function Home() {
 	return (
 		<>
-			<h1 className='text-2xl font-semibold tracking-tight text-slate-900 dark:text-white'>About</h1>
-			<p className='mt-4 leading-relaxed'>Intro goes here.</p>
+			<PageHeading
+				title='About'
+				tabTitle=''
+			/>
+			<div className={`mt-6 space-y-4 ${body}`}>
+				{home.about.map((paragraph) => (
+					<p key={paragraph.slice(0, 40)}>{paragraph}</p>
+				))}
+			</div>
 
-			<h2 className='mt-12 text-lg font-semibold text-slate-900 dark:text-white'>Education</h2>
-			<p className='mt-3 leading-relaxed'>Degree, university, dates, result go here.</p>
+			<section className='mt-14'>
+				<h2 className={h2}>Education</h2>
+				<ul className='mt-6 space-y-6'>
+					{home.education.map((item) => (
+						<li key={item.degree}>
+							<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
+								<h3 className='font-medium text-slate-900 dark:text-white'>{item.degree}</h3>
+								<span className={meta}>{item.period}</span>
+							</div>
+							<p className={`mt-1 ${meta}`}>
+								{item.institution}, {item.location} · {item.result}
+							</p>
+						</li>
+					))}
+				</ul>
+			</section>
 		</>
 	);
 }

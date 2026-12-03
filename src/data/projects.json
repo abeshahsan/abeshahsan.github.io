@@ -11,6 +11,7 @@
 	},
 	{
 		"id": "playclassix",
+		"page": true,
 		"title": "PlayClassix — Classic Online Games for Everyone",
 		"category": "Web",
 		"description": "Modern browser-based gaming platform featuring an expanding suite of mini-games (Memory Match, Wordle, 8 Ball Billiards, Snake, Chess). Offers anonymous no-login entry, real-time multiplayer via WebSockets, session-persistent user IDs and usernames, responsive cross-device design, optimized low-latency performance with serverless Redis storage, and smooth instant-play gameplay for casual, high-engagement sessions.",

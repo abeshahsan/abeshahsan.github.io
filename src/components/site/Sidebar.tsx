@@ -7,16 +7,24 @@ import { contactLinks } from "./links";
 // then every page, then the contact links (icon + profile name).
 // Page list comes from src/data/pages.json ("sections"). The Navbar holds
 // quick links to a few of them, and the CV.
+// Wide screens: a column left of the page. Phones: hidden; the same content
+// opens as a full panel from the Menu button (inMenu).
 
 const linkClass = "hover:text-emerald-600 dark:hover:text-emerald-400";
 
-export default function Sidebar() {
+export default function Sidebar({ inMenu = false }: { inMenu?: boolean }) {
 	const { pathname } = useLocation();
 
 	return (
-		// top-16: stays just under the sticky navbar. If taller than the screen, it
-		// scrolls on its own.
-		<aside className='pt-6 md:sticky md:top-16 md:max-h-[calc(100vh-4rem)] md:self-start md:overflow-y-auto md:pb-6'>
+		// Column: stays in place under the navbar (h-16); never taller than the
+		// screen, scrolls on its own if its content is.
+		<aside
+			className={
+				inMenu
+					? "pt-2 pb-10"
+					: "hidden pt-6 md:sticky md:top-16 md:block md:max-h-[calc(100vh-4rem)] md:self-start md:overflow-y-auto md:pb-6"
+			}
+		>
 			<img
 				src='/photo.webp'
 				alt='Abesh Ahsan'

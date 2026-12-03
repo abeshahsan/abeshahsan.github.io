@@ -1,22 +1,52 @@
 import { Link } from "react-router-dom";
+import PageHeading from "../components/page/PageHeading";
+import { accentLink, body, h2, meta } from "../components/page/styles";
+import experience from "../data/experience.json";
 import pages from "../data/pages.json";
 
-// Experience page. Placeholder; the text comes later.
-// The current job links to the work project pages (/experience/<slug>).
+// Experience page: jobs, newest first. Text: src/data/experience.json.
+// The current job lists its project pages (/experience/<slug>, from
+// src/data/pages.json "work").
 export default function Experience() {
 	return (
 		<>
-			<h1 className='text-2xl font-semibold tracking-tight text-slate-900 dark:text-white'>Experience</h1>
-			<p className='mt-4'>Current job goes here.</p>
-			<ul className='mt-4 space-y-2'>
-				{pages.work.map((page) => (
-					<li key={page.slug}>
-						<Link
-							to={`/experience/${page.slug}`}
-							className='text-emerald-700 hover:underline dark:text-emerald-400'
-						>
-							{page.title}
-						</Link>
+			<PageHeading title='Experience' />
+			<ul className='mt-8 space-y-14'>
+				{experience.map((job) => (
+					<li key={job.company}>
+						<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
+							<h2 className={h2}>{job.role}</h2>
+							<span className={meta}>{job.period}</span>
+						</div>
+						<p className={`mt-1 ${meta}`}>
+							<a
+								href={job.companyHref}
+								className='hover:text-emerald-600 dark:hover:text-emerald-400'
+							>
+								{job.company}
+							</a>
+						</p>
+						<div className={`mt-4 space-y-4 ${body}`}>
+							{job.text.map((paragraph) => (
+								<p key={paragraph.slice(0, 40)}>{paragraph}</p>
+							))}
+						</div>
+						{"projects" in job && (
+							<ul className='mt-6 space-y-4'>
+								{pages.work.map((page) => (
+									<li key={page.slug}>
+										<Link
+											to={`/experience/${page.slug}`}
+											className={`font-medium ${accentLink}`}
+										>
+											{page.title}
+										</Link>
+										<span className={`ml-3 ${meta}`}>{page.period}</span>
+										<p className={`mt-1 ${body}`}>{page.summary}</p>
+									</li>
+								))}
+							</ul>
+						)}
 					</li>
 				))}
 			</ul>

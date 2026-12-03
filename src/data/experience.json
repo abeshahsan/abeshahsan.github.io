@@ -1,0 +1,22 @@
+[
+	{
+		"role": "Software Engineer, AI team",
+		"company": "HawarIT",
+		"companyHref": "https://www.hawarit.com/",
+		"period": "2026 – now",
+		"text": [
+			"R&D and complete systems, end to end: data, annotation, model training, desktop app, installer and delivery. Two projects so far, both built alone."
+		],
+		"projects": true
+	},
+	{
+		"role": "Game Development Trainee",
+		"company": "Battery Low Interactive",
+		"companyHref": "https://batterylowinteractive.com/",
+		"period": "October 2024",
+		"text": [
+			"During my industrial training as a Game Developer Trainee, I learned to conceptualize and program games from inception using Unity and C#. I engineered several mini-games to grasp mechanics, scoring algorithms, and physics-driven interactions.",
+			"For my final project, I developed a 2D centrifugal-force game in which players maneuvered a stone to strike targets, implementing custom game logic, score tracking, and responsive UI components. I also integrated animations, curated assets, and designed scenes. I also explored the fundamentals of AR/VR during that time."
+		]
+	}
+]

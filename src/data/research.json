@@ -1,0 +1,18 @@
+{
+	"title": "Weakly Supervised Semantic Segmentation Using Transformer-Based Feature Extraction",
+	"kind": "Undergraduate thesis, Islamic University of Technology (IUT)",
+	"period": "January 2024 – October 2025",
+	"text": [
+		"Enhancing fine-grained object understanding in weakly supervised semantic segmentation, where just image-level labels are available rather than expensive pixel-level masks, was the main emphasis of my undergraduate thesis. The primary goal was to develop more accurate and detailed Class Activation Maps (CAMs), which serve as the foundation for segmentation pipelines with minimal supervision.",
+		"I employed UniCL alongside a Swin Transformer, opting for this combination over commonly used encoders such as CLIP or ViT, to enhance the capture of local features. The windowed self-attention mechanism of the Swin Transformer enabled better local feature representation and greater spatial consistency."
+	],
+	"stepsIntro": "I experimented with multiple stages of the WSSS pipeline, including:",
+	"steps": [
+		"CAM generation using transformer-based features",
+		"Refinement and smoothing through affinity-based consistency",
+		"Utilizing intermediate encoder features to improve boundary precision and reduce noise",
+		"Iterative mask enhancement to recover fine-grained details in complex regions"
+	],
+	"result": "My method generated segmentation masks with more uniform region coverage, and enhanced preservation of fine details compared to conventional techniques. The final model achieved a mean IoU of 50%, which, while below the SOTA benchmark (mean IoU of 74%), demonstrated significant improvements in local detail sharpness, object boundary accuracy, and spatial coherence across many categories.",
+	"links": [{ "label": "Code", "href": "https://github.com/abeshahsan/CleanWeclip--maybe" }]
+}

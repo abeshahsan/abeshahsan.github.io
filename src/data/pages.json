@@ -12,25 +12,14 @@
 		{
 			"slug": "imageqc",
 			"title": "ImageQC",
-			"summary": "Summary goes here.",
-			"period": "Dates go here"
+			"period": "2026 – now",
+			"summary": "Desktop app that finds clouds and shadows in aerial images, using models I trained."
 		},
 		{
 			"slug": "radiometryqc",
 			"title": "RadiometryQC",
-			"summary": "Summary goes here.",
-			"period": "Dates go here"
-		}
-	],
-	"projects": [
-		{
-			"slug": "playclassix",
-			"title": "PlayClassix",
-			"summary": "Summary goes here.",
-			"links": [
-				{ "label": "Live", "href": "https://playclassix.vercel.app/" },
-				{ "label": "Code", "href": "https://github.com/abeshahsan/playclassix" }
-			]
+			"period": "May – August 2026",
+			"summary": "Desktop app for radiometric quality checks of aerial images: automated histogram checks, map view, operator review and reports."
 		}
 	]
 }
