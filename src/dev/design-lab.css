@@ -16,25 +16,32 @@ html[data-font="serif"] :is(main h1, main h2, main h3, [data-lab="intro"] p:firs
 	letter-spacing: -0.01em;
 }
 
-/* D2 Headings: big page titles, section titles as small uppercase labels */
-html:is([data-headings="accent"], [data-headings="grey"]) main h1 {
-	font-size: 2.5rem;
-	line-height: 1.1;
-	letter-spacing: -0.025em;
+/* D2 Page title size (h1 on every page) */
+html[data-titlesize="28"] main h1 {
+	font-size: 1.75rem;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
 }
-html:is([data-headings="accent"], [data-headings="grey"]) [data-section] {
+html[data-titlesize="32"] main h1 {
+	font-size: 2rem;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+/* D2 Section labels: small uppercase, accent or grey (Home, Contact) */
+html:is([data-labels="accent"], [data-labels="grey"]) [data-section] {
 	font-size: 0.75rem;
 	font-weight: 600;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
 }
-html[data-headings="accent"] [data-section] {
+html[data-labels="accent"] [data-section] {
 	color: var(--color-accent-700);
 }
-html.dark[data-headings="accent"] [data-section] {
+html.dark[data-labels="accent"] [data-section] {
 	color: var(--color-accent-400);
 }
-html[data-headings="grey"] [data-section] {
+html[data-labels="grey"] [data-section] {
 	color: var(--color-grey-500);
 }
 
@@ -84,13 +91,23 @@ html.dark[data-timeline="on"] [data-timeline] > li:first-child::before {
 }
 
 /* D6 Current page in the navbar */
-html[data-current="pill"] header nav a[aria-current="page"] {
+/* Pill mode: every navbar link has the pill shape; the current page fills it
+   with accent, hovering another page fills it with light grey (no underline). */
+html[data-current="pill"] header nav a {
 	text-decoration-line: none;
-	background: var(--color-accent-50);
-	color: var(--color-accent-800);
 	padding: 0.35rem 0.75rem;
 	margin: -0.35rem -0.75rem;
 	border-radius: 9999px;
+}
+html[data-current="pill"] header nav a:not([aria-current="page"]):hover {
+	background: var(--color-grey-100);
+}
+html.dark[data-current="pill"] header nav a:not([aria-current="page"]):hover {
+	background: rgb(255 255 255 / 0.06);
+}
+html[data-current="pill"] header nav a[aria-current="page"] {
+	background: var(--color-accent-100);
+	color: var(--color-accent-800);
 }
 html.dark[data-current="pill"] header nav a[aria-current="page"] {
 	background: var(--color-accent-950);

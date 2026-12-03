@@ -28,12 +28,22 @@ const controls: Control[] = [
 		],
 	},
 	{
-		key: "headings",
-		label: "D2 Headings",
+		key: "titlesize",
+		label: "D2 Page title size",
+		options: [
+			{ value: "now", label: "24 px (now)" },
+			{ value: "28", label: "28 px" },
+			{ value: "32", label: "32 px" },
+		],
+	},
+	{
+		// Section labels exist on Home (Education, Thesis) and Contact only.
+		key: "labels",
+		label: "D2 Section labels (Home, Contact)",
 		options: [
 			{ value: "now", label: "As now" },
-			{ value: "accent", label: "Big titles, accent labels" },
-			{ value: "grey", label: "Big titles, grey labels" },
+			{ value: "accent", label: "Small caps, accent" },
+			{ value: "grey", label: "Small caps, grey" },
 		],
 	},
 	{ key: "intro", label: "D3 Home intro", options: onOff },
