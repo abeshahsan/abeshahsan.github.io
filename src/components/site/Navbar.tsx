@@ -18,7 +18,7 @@ import { cvHref } from "./links";
 // Monogram, links home (D4, picked 2026-12-03). Also on phones, instead of
 // the full name (2026-12-03).
 const monogram =
-	"inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-700 text-xs font-semibold tracking-wide text-white dark:bg-accent-500 dark:text-night";
+	"inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-700 text-xs font-semibold tracking-wide text-white dark:bg-accent-400 dark:text-night";
 
 // Theme switch with a circle reveal: the new theme spreads from the button
 // over the page (View Transitions API, ~450 ms). Without the API, or with
