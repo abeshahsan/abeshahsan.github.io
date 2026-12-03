@@ -7,8 +7,8 @@ import { contactLinks, email } from "./links";
 // Pages are in the Navbar, not here.
 // Wide screens (lg, 1024px): a column left of the page. Narrower: hidden; the
 // same content shows in the Menu panel under the page list ("menu", H2),
-// and as a card at the top of Home ("card", 2026-12-03: light fill, no
-// border; draft/profile-card.md).
+// and as a card at the top of Home ("card", 2026-12-03: thin border, no
+// fill; draft/profile-card.md).
 
 const linkClass = "hover:text-accent-700 dark:hover:text-accent-400";
 
@@ -17,7 +17,7 @@ type Variant = "column" | "menu" | "card";
 const frame: Record<Variant, string> = {
 	column: "hidden pt-6 lg:sticky lg:top-16 lg:block lg:max-h-[calc(100vh-4rem)] lg:self-start lg:overflow-y-auto lg:pb-6",
 	menu: "pb-10",
-	card: "mb-10 rounded-xl bg-grey-100 p-5 lg:hidden dark:bg-white/5",
+	card: "mb-10 rounded-xl border border-grey-200 p-5 lg:hidden dark:border-grey-800",
 };
 
 export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
