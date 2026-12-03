@@ -1,9 +1,12 @@
+import { Link } from "react-router-dom";
 import PageHeading from "../components/page/PageHeading";
-import { body, h2, meta } from "../components/page/styles";
+import { accentLink, body, h2, meta } from "../components/page/styles";
 import home from "../data/home.json";
+import thesis from "../data/thesis.json";
 
 // Home page, at /. Holds what the old About and Education tabs held.
-// Text: src/data/home.json (old site's text for now).
+// Text: src/data/home.json (old site's text for now). The BSc entry links
+// to the Thesis page (/thesis).
 export default function Home() {
 	return (
 		<>
@@ -29,6 +32,17 @@ export default function Home() {
 							<p className={`mt-1 ${meta}`}>
 								{item.institution}, {item.location} · {item.result}
 							</p>
+							{item.thesis && (
+								<p className='mt-1 text-sm'>
+									<span className='text-grey-500 dark:text-grey-400'>Thesis: </span>
+									<Link
+										to={item.thesis}
+										className={accentLink}
+									>
+										{thesis.title}
+									</Link>
+								</p>
+							)}
 						</li>
 					))}
 				</ul>

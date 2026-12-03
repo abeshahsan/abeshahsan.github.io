@@ -3,22 +3,22 @@
 /* The archived old site (archive/) is not part of the build. */
 @source not "../archive";
 
-/* Site colours, all in one place (picked 2026-12-03 with the theme lab).
+/* Site colours, all in one place (picked 2026-12-03 with the theme lab; accent back to emerald the same day).
    Pages use these names only: accent-*, grey-*, paper, night, night-deep.
    To change a colour, change it here. Values are Tailwind's own palettes. */
 @theme {
-	/* Accent: teal. Links, active page, CV. */
-	--color-accent-50: oklch(98.4% 0.014 180.72);
-	--color-accent-100: oklch(95.3% 0.051 180.801);
-	--color-accent-200: oklch(91% 0.096 180.426);
-	--color-accent-300: oklch(85.5% 0.138 181.071);
-	--color-accent-400: oklch(77.7% 0.152 181.912);
-	--color-accent-500: oklch(70.4% 0.14 182.503);
-	--color-accent-600: oklch(60% 0.118 184.704);
-	--color-accent-700: oklch(51.1% 0.096 186.391);
-	--color-accent-800: oklch(43.7% 0.078 188.216);
-	--color-accent-900: oklch(38.6% 0.063 188.416);
-	--color-accent-950: oklch(27.7% 0.046 192.524);
+	/* Accent: emerald. Links, active page, CV. */
+	--color-accent-50: oklch(97.9% 0.021 166.113);
+	--color-accent-100: oklch(95% 0.052 163.051);
+	--color-accent-200: oklch(90.5% 0.093 164.15);
+	--color-accent-300: oklch(84.5% 0.143 164.978);
+	--color-accent-400: oklch(76.5% 0.177 163.223);
+	--color-accent-500: oklch(69.6% 0.17 162.48);
+	--color-accent-600: oklch(59.6% 0.145 163.225);
+	--color-accent-700: oklch(50.8% 0.118 165.612);
+	--color-accent-800: oklch(43.2% 0.095 166.913);
+	--color-accent-900: oklch(37.8% 0.077 168.94);
+	--color-accent-950: oklch(26.2% 0.051 172.552);
 
 	/* Greys: zinc, plain. Text, muted text, footer band. */
 	--color-grey-50: oklch(98.5% 0 0);

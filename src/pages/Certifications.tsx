@@ -2,11 +2,11 @@ import PageHeading from "../components/page/PageHeading";
 import { accentLink, meta } from "../components/page/styles";
 import certifications from "../data/certifications.json";
 
-// Courses & Certifications page. List: src/data/certifications.json.
+// Certifications page (was "Courses & Certifications", renamed 2026-12-03). List: src/data/certifications.json.
 export default function Certifications() {
 	return (
 		<>
-			<PageHeading title='Courses & Certifications' />
+			<PageHeading title='Certifications' />
 			<ul className='mt-8 space-y-6'>
 				{certifications.map((item) => (
 					<li key={item.href}>

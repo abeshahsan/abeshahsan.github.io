@@ -4,7 +4,7 @@ import SiteLayout from "./components/site/SiteLayout";
 import Home from "./pages/Home";
 import Experience from "./pages/Experience";
 import Projects from "./pages/Projects";
-import Research from "./pages/Research";
+import Thesis from "./pages/Thesis";
 import Certifications from "./pages/Certifications";
 import Skills from "./pages/Skills";
 import Contact from "./pages/Contact";
@@ -12,7 +12,7 @@ import WorkPage from "./pages/WorkPage";
 import ProjectPage from "./pages/ProjectPage";
 import NotFound from "./pages/NotFound";
 
-// Pages are listed in src/data/pages.json ("sections": sidebar and navbar;
+// Pages are listed in src/data/pages.json ("sections": navbar and phone menu;
 // "work": job project pages). Personal project pages come from
 // src/data/projects.json ("page": true). The build script
 // (scripts/write-route-pages.js) reads the same files.
@@ -21,7 +21,7 @@ const sectionPages: Record<string, React.ReactNode> = {
 	"/": <Home />,
 	"/experience": <Experience />,
 	"/projects": <Projects />,
-	"/research": <Research />,
+	"/thesis": <Thesis />,
 	"/certifications": <Certifications />,
 	"/skills": <Skills />,
 	"/contact": <Contact />,

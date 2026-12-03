@@ -1,12 +1,12 @@
 {
 	"sections": [
-		{ "path": "/", "title": "Home", "navbar": true },
-		{ "path": "/experience", "title": "Experience", "navbar": true },
-		{ "path": "/projects", "title": "Projects", "navbar": true },
-		{ "path": "/research", "title": "Research" },
-		{ "path": "/certifications", "title": "Courses & Certifications" },
+		{ "path": "/", "title": "Home" },
+		{ "path": "/experience", "title": "Experience" },
+		{ "path": "/projects", "title": "Projects" },
+		{ "path": "/thesis", "title": "Thesis", "parent": "/" },
+		{ "path": "/certifications", "title": "Certifications" },
 		{ "path": "/skills", "title": "Skills" },
-		{ "path": "/contact", "title": "Contact", "navbar": true }
+		{ "path": "/contact", "title": "Contact" }
 	],
 	"work": [
 		{

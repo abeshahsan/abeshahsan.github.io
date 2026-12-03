@@ -1,14 +1,13 @@
 import { Link, useLocation } from "react-router-dom";
-import pages from "../../data/pages.json";
 import { useTheme } from "../../hooks/useTheme";
-import { isActive } from "./isActive";
+import { isActive, pageList } from "./isActive";
 import { cvHref } from "./links";
 
-// Top bar on every page: quick links to the main pages (those with
-// "navbar": true in src/data/pages.json), and CV and
-// light/dark on the right. The Sidebar is the main navigation.
-// Phones: Menu button and name on the left instead of the quick links; the
-// Menu opens the sidebar content as a panel (see SiteLayout).
+// Top bar on every page: the main navigation. Every page (src/data/pages.json)
+// in a row, lined up with the page column; CV and light/dark on the right.
+// The Sidebar holds the overview of me, not pages (picked 2026-12-03, E2).
+// Below lg (1024px), the row doesn't fit: Menu button and name on the left
+// instead; the Menu opens the page list and the overview (see SiteLayout).
 
 type Props = { menuOpen: boolean; onToggleMenu: () => void };
 
@@ -18,13 +17,13 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 
 	return (
 		<header className='sticky top-0 z-10 bg-paper dark:bg-night'>
-			{/* Same columns as the page below: empty cell over the card. */}
-			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 md:grid md:grid-cols-[13rem_1fr_auto] md:gap-x-16'>
+			{/* Same columns as the page below: empty cell over the sidebar. */}
+			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 lg:grid lg:grid-cols-[13rem_1fr_auto] lg:gap-x-16'>
 				<span
-					className='hidden md:block'
+					className='hidden lg:block'
 					aria-hidden='true'
 				/>
-				<div className='flex items-center gap-x-5 text-sm md:hidden'>
+				<div className='flex items-center gap-x-5 text-sm lg:hidden'>
 					<button
 						type='button'
 						onClick={onToggleMenu}
@@ -42,30 +41,28 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 					</Link>
 				</div>
 				<nav
-					aria-label='Main pages'
-					className='hidden md:block'
+					aria-label='Pages'
+					className='hidden lg:block'
 				>
-					<ul className='flex flex-wrap gap-x-6 gap-y-2 text-sm'>
-						{pages.sections
-							.filter((section) => "navbar" in section)
-							.map((section) => {
-								const active = isActive(section, pathname);
-								return (
-									<li key={section.path}>
-										<Link
-											to={section.path}
-											aria-current={active ? "page" : undefined}
-											className={
-												active
-													? "text-grey-900 underline decoration-accent-600 decoration-2 underline-offset-8 dark:text-white dark:decoration-accent-400"
-													: "text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white"
-											}
-										>
-											{section.title}
-										</Link>
-									</li>
-								);
-							})}
+					<ul className='flex gap-x-6 text-sm'>
+						{pageList.map((section) => {
+							const active = isActive(section, pathname);
+							return (
+								<li key={section.path}>
+									<Link
+										to={section.path}
+										aria-current={active ? "page" : undefined}
+										className={
+											active
+												? "text-grey-900 underline decoration-accent-600 decoration-2 underline-offset-8 dark:text-white dark:decoration-accent-400"
+												: "text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white"
+										}
+									>
+										{section.title}
+									</Link>
+								</li>
+							);
+						})}
 					</ul>
 				</nav>
 				<div className='ml-auto flex items-center gap-x-6 text-sm'>

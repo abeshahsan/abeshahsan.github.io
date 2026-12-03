@@ -8,7 +8,7 @@ import { contactLinks } from "./links";
 export default function Footer() {
 	return (
 		<footer className='bg-grey-100 text-sm text-grey-600 dark:bg-night-deep dark:text-grey-400'>
-			<div className='mx-auto flex max-w-5xl flex-col items-center gap-y-3 px-6 py-8'>
+			<div className='mx-auto flex max-w-5xl flex-col items-center gap-y-2 px-6 py-4'>
 				<ul className='flex items-center gap-x-5'>
 					{contactLinks.map((link) => (
 						<li key={link.href}>
@@ -26,7 +26,7 @@ export default function Footer() {
 						</li>
 					))}
 				</ul>
-				<p>© {new Date().getFullYear()} Abesh Ahsan</p>
+				<p className='text-xs'>© {new Date().getFullYear()} Abesh Ahsan</p>
 			</div>
 		</footer>
 	);
