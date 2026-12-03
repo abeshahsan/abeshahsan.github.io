@@ -38,6 +38,10 @@
 	--color-night: #0e0e0f;
 	--color-night-deep: #060606;
 
+	/* Typeface: Geist (picked 2026-12-03 in the design lab), self-hosted from
+	   @fontsource-variable/geist (imported in main.tsx). */
+	--font-sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
 	/* T5: the theme icon turns in when it swaps (class animate-icon-in). */
 	--animate-icon-in: icon-in 250ms ease-out;
 	@keyframes icon-in {
@@ -53,7 +57,7 @@
 }
 
 :root {
-	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-family: var(--font-sans);
 	color: var(--color-grey-900);
 }
 
