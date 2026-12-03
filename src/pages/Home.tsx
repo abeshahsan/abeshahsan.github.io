@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Sidebar from "../components/site/Sidebar";
 import OnThisPage from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import { accentLink, body, h2, meta } from "../components/page/styles";
@@ -19,6 +20,8 @@ export default function Home() {
 	return (
 		<>
 			<OnThisPage items={toc} />
+			{/* Phones and tablets: the profile as a card, first thing on Home. */}
+			<Sidebar variant='card' />
 			<PageHeading
 				id='about'
 				title='About'

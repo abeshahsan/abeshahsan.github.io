@@ -68,7 +68,7 @@ export default function SiteLayout() {
 					</ul>
 				</nav>
 				<div className='mt-10'>
-					<Sidebar inMenu />
+					<Sidebar variant='menu' />
 				</div>
 			</div>
 			<div className='mx-auto w-full max-w-5xl flex-1 px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-x-16 xl:max-w-[78rem] xl:grid-cols-[13rem_minmax(0,42rem)_12rem]'>

@@ -6,33 +6,41 @@ import { contactLinks, email } from "./links";
 // LinkedIn). Still to come, in my words: one line on what I do, location.
 // Pages are in the Navbar, not here.
 // Wide screens (lg, 1024px): a column left of the page. Narrower: hidden; the
-// same content shows in the Menu panel under the page list (inMenu, H2).
+// same content shows in the Menu panel under the page list ("menu", H2),
+// and as a card at the top of Home ("card", 2026-12-03: light fill, no
+// border; draft/profile-card.md).
 
 const linkClass = "hover:text-accent-700 dark:hover:text-accent-400";
 
-export default function Sidebar({ inMenu = false }: { inMenu?: boolean }) {
+type Variant = "column" | "menu" | "card";
+
+const frame: Record<Variant, string> = {
+	column: "hidden pt-6 lg:sticky lg:top-16 lg:block lg:max-h-[calc(100vh-4rem)] lg:self-start lg:overflow-y-auto lg:pb-6",
+	menu: "pb-10",
+	card: "mb-10 rounded-xl bg-grey-100 p-5 lg:hidden dark:bg-white/5",
+};
+
+export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
+	// Menu and card: small photo with name and title beside it.
+	const compact = variant !== "column";
 	return (
 		// Column: stays in place under the navbar (h-16); never taller than the
 		// screen, scrolls on its own if its content is.
 		<aside
-			className={
-				inMenu
-					? "pb-10"
-					: "hidden pt-6 lg:sticky lg:top-16 lg:block lg:max-h-[calc(100vh-4rem)] lg:self-start lg:overflow-y-auto lg:pb-6"
-			}
+			className={frame[variant]}
 		>
 			{/* Profile card. In the phone Menu: small photo with name and title
 			    beside it, so the contact block still fits on the screen. */}
-			<div className={inMenu ? "flex items-center gap-4" : undefined}>
+			<div className={compact ? "flex items-center gap-4" : undefined}>
 				<img
 					src='/photo.webp'
 					alt='Abesh Ahsan'
-					className={`aspect-[4/5] object-cover ${inMenu ? "w-16 shrink-0 rounded-lg" : "w-40 rounded-xl"}`}
+					className={`aspect-[4/5] object-cover ${compact ? "w-16 shrink-0 rounded-lg" : "w-40 rounded-xl"}`}
 				/>
 				<div>
 					<Link
 						to='/'
-						className={`block text-lg font-semibold text-grey-900 dark:text-white ${inMenu ? "" : "mt-4"}`}
+						className={`block text-lg font-semibold text-grey-900 dark:text-white ${compact ? "" : "mt-4"}`}
 					>
 						Abesh Ahsan
 					</Link>
