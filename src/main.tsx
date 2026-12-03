@@ -15,3 +15,8 @@ createRoot(document.getElementById("root")!).render(
 	</StrictMode>
 );
 
+// Design lab: only on `npm run dev`; Vite drops this from the built site.
+if (import.meta.env.DEV) {
+	import("./dev/mount").then((lab) => lab.mountDesignLab());
+}
+

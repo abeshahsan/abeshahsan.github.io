@@ -11,6 +11,19 @@ import thesis from "../data/thesis.json";
 export default function Home() {
 	return (
 		<>
+			{/* Design lab D3 (hidden unless switched on in the dev lab). Facts only,
+			    placeholder until your words. */}
+			<div
+				data-lab='intro'
+				className='mb-12'
+			>
+				<p className='text-3xl leading-tight font-semibold tracking-tight text-grey-900 sm:text-4xl dark:text-white'>
+					Software engineer on the AI team at HawarIT.
+				</p>
+				<p className='mt-4 text-lg leading-relaxed text-grey-600 dark:text-grey-400'>
+					I build complete systems: data, annotation, model training, desktop app, installer and delivery.
+				</p>
+			</div>
 			<PageHeading
 				title='About'
 				tabTitle=''
@@ -22,8 +35,16 @@ export default function Home() {
 			</div>
 
 			<section className='mt-14'>
-				<h2 className={h2}>Education</h2>
-				<ul className='mt-6 space-y-6'>
+				<h2
+					className={h2}
+					data-section
+				>
+					Education
+				</h2>
+				<ul
+					className='mt-6 space-y-6'
+					data-timeline
+				>
 					{home.education.map((item) => (
 						<li key={item.degree}>
 							<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
@@ -41,7 +62,12 @@ export default function Home() {
 			{/* Thesis: its own small section after Education (picked 2026-12-03);
 			    the full write-up is on /thesis. */}
 			<section className='mt-14'>
-				<h2 className={h2}>Thesis</h2>
+				<h2
+					className={h2}
+					data-section
+				>
+					Thesis
+				</h2>
 				<div className='mt-6'>
 					<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
 						{/* A1: title in text colour (accent on hover), like project

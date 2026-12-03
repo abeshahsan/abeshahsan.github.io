@@ -1,0 +1,210 @@
+/* Design lab styles (dev only). Each block reacts to one data attribute that
+   DesignLab.tsx sets on <html>. Ideas: draft/design-ideas.md. */
+
+/* D1 Typeface */
+html[data-font="inter"] {
+	font-family: "Inter", system-ui, sans-serif;
+}
+html[data-font="geist"] {
+	font-family: "Geist", system-ui, sans-serif;
+}
+html[data-font="serif"] {
+	font-family: "Inter", system-ui, sans-serif;
+}
+html[data-font="serif"] :is(main h1, main h2, main h3, [data-lab="intro"] p:first-child, aside a.text-lg) {
+	font-family: "Source Serif 4", Georgia, serif;
+	letter-spacing: -0.01em;
+}
+
+/* D2 Headings: big page titles, section titles as small uppercase labels */
+html:is([data-headings="accent"], [data-headings="grey"]) main h1 {
+	font-size: 2.5rem;
+	line-height: 1.1;
+	letter-spacing: -0.025em;
+}
+html:is([data-headings="accent"], [data-headings="grey"]) [data-section] {
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+html[data-headings="accent"] [data-section] {
+	color: var(--color-accent-700);
+}
+html.dark[data-headings="accent"] [data-section] {
+	color: var(--color-accent-400);
+}
+html[data-headings="grey"] [data-section] {
+	color: var(--color-grey-500);
+}
+
+/* D3 Home intro */
+html[data-intro="on"] [data-lab="intro"] {
+	display: block;
+}
+
+/* D4 Monogram */
+html[data-monogram="on"] [data-lab="monogram"] {
+	display: inline-flex;
+}
+
+/* D5 Timeline: thin line on the left, a dot per entry (first one filled) */
+html[data-timeline="on"] [data-timeline] {
+	border-left: 1px solid var(--color-grey-200);
+	padding-left: 1.75rem;
+}
+html.dark[data-timeline="on"] [data-timeline] {
+	border-left-color: var(--color-grey-800);
+}
+html[data-timeline="on"] [data-timeline] > li {
+	position: relative;
+}
+html[data-timeline="on"] [data-timeline] > li::before {
+	content: "";
+	position: absolute;
+	top: 0.45em;
+	left: calc(-1.75rem - 5.5px);
+	width: 10px;
+	height: 10px;
+	border-radius: 9999px;
+	border: 2px solid var(--color-grey-300);
+	background: var(--color-paper);
+}
+html[data-timeline="on"] [data-timeline] > li:first-child::before {
+	border-color: var(--color-accent-600);
+	background: var(--color-accent-600);
+}
+html.dark[data-timeline="on"] [data-timeline] > li::before {
+	border-color: var(--color-grey-600);
+	background: var(--color-night);
+}
+html.dark[data-timeline="on"] [data-timeline] > li:first-child::before {
+	border-color: var(--color-accent-400);
+	background: var(--color-accent-400);
+}
+
+/* D6 Current page in the navbar */
+html[data-current="pill"] header nav a[aria-current="page"] {
+	text-decoration-line: none;
+	background: var(--color-accent-50);
+	color: var(--color-accent-800);
+	padding: 0.35rem 0.75rem;
+	margin: -0.35rem -0.75rem;
+	border-radius: 9999px;
+}
+html.dark[data-current="pill"] header nav a[aria-current="page"] {
+	background: var(--color-accent-950);
+	color: var(--color-accent-300);
+}
+html[data-current="dot"] header nav a {
+	position: relative;
+}
+html[data-current="dot"] header nav a[aria-current="page"] {
+	text-decoration-line: none;
+}
+html[data-current="dot"] header nav a[aria-current="page"]::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: -10px;
+	width: 5px;
+	height: 5px;
+	margin-left: -2.5px;
+	border-radius: 9999px;
+	background: var(--color-accent-600);
+}
+html.dark[data-current="dot"] header nav a[aria-current="page"]::after {
+	background: var(--color-accent-400);
+}
+/* D6 Accent line along the very top */
+html[data-topbar="on"] header.sticky {
+	box-shadow: inset 0 3px 0 var(--color-accent-600);
+}
+html.dark[data-topbar="on"] header.sticky {
+	box-shadow: inset 0 3px 0 var(--color-accent-500);
+}
+
+/* D7 Row hover: a light background behind the whole entry */
+html[data-rowhover="on"] [data-row] {
+	margin-inline: -1rem;
+	padding: 0.75rem 1rem;
+	border-radius: 0.75rem;
+	transition: background-color 150ms ease-out;
+}
+html[data-rowhover="on"] [data-row]:hover {
+	background: var(--color-grey-100);
+}
+html.dark[data-rowhover="on"] [data-row]:hover {
+	background: rgb(255 255 255 / 0.04);
+}
+
+/* D8 Project thumbnails */
+html[data-thumbs="on"] [data-lab="thumb"] {
+	display: block;
+}
+
+/* D9 Links */
+html[data-links="always"] .lnk {
+	text-decoration-line: underline !important;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 4px;
+	text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+}
+html[data-links="always"] .lnk:hover {
+	text-decoration-color: currentColor;
+}
+html[data-links="grow"] .lnk {
+	text-decoration-line: none !important;
+	background-image: linear-gradient(currentColor, currentColor);
+	background-position: 0 100%;
+	background-repeat: no-repeat;
+	background-size: 0% 1px;
+	padding-bottom: 1px;
+	transition:
+		background-size 200ms ease-out,
+		color 150ms ease-out;
+}
+html[data-links="grow"] .lnk:hover {
+	background-size: 100% 1px;
+}
+html[data-links="highlight"] .lnk {
+	text-decoration-line: none !important;
+	border-radius: 4px;
+	padding: 1px 4px;
+	margin: -1px -4px;
+}
+html[data-links="highlight"] .lnk:hover {
+	background: var(--color-accent-50);
+}
+html.dark[data-links="highlight"] .lnk:hover {
+	background: var(--color-accent-950);
+}
+/* D9 Arrows move on hover; "Read more" gets a → */
+html[data-nudge="on"] .ext-mark,
+html[data-nudge="on"] [data-lab="arrow"] {
+	transition: transform 150ms ease-out;
+}
+html[data-nudge="on"] [data-lab="arrow"] {
+	display: inline-block;
+}
+html[data-nudge="on"] a:hover .ext-mark {
+	transform: translate(2px, -2px);
+}
+html[data-nudge="on"] a:hover [data-lab="arrow"] {
+	transform: translateX(3px);
+}
+
+/* D10 Details: dates line up, tighter headings, soft shadow on the photo */
+html[data-details="on"] .lab-meta {
+	font-variant-numeric: tabular-nums;
+}
+html[data-details="on"] :is(main h2, main h3) {
+	letter-spacing: -0.01em;
+}
+html[data-details="on"] [data-photo] {
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.06),
+		0 12px 28px -12px rgb(0 0 0 / 0.35);
+	outline: 1px solid rgb(0 0 0 / 0.06);
+	outline-offset: -1px;
+}

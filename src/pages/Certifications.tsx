@@ -10,7 +10,10 @@ export default function Certifications() {
 			<PageHeading title='Certifications' />
 			<ul className='mt-8 space-y-6'>
 				{certifications.map((item) => (
-					<li key={item.href}>
+					<li
+						key={item.href}
+						data-row
+					>
 						<h2 className='font-medium text-grey-900 dark:text-white'>{item.name}</h2>
 						<p className={`mt-1 ${meta}`}>
 							{item.issuer} · {item.year} ·{" "}

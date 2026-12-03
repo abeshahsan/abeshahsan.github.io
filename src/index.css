@@ -73,6 +73,11 @@ body {
 	background-color: var(--color-night);
 }
 
+/* Design lab (dev only): extra parts stay hidden unless the lab shows them. */
+[data-lab] {
+	display: none;
+}
+
 /* Small transitions (picked 2026-12-03, draft/visual-review.md). Feedback for
    what the visitor does, not decoration: no page or section transitions.
    T1: links and buttons fade their colour on hover instead of snapping. */

@@ -41,7 +41,17 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 				<span
 					className='hidden lg:block'
 					aria-hidden='true'
-				/>
+				>
+					{/* Design lab D4: monogram, hidden unless switched on. */}
+					<Link
+						to='/'
+						tabIndex={-1}
+						data-lab='monogram'
+						className='inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-700 text-xs font-semibold tracking-wide text-white dark:bg-accent-500 dark:text-night'
+					>
+						AA
+					</Link>
+				</span>
 				<div className='flex items-center gap-x-5 text-sm lg:hidden'>
 					<button
 						type='button'

@@ -17,7 +17,19 @@ export default function Projects() {
 				{projects.map((project) => {
 					const hasPage = "page" in project && project.page;
 					return (
-						<li key={project.id}>
+						<li
+							key={project.id}
+							data-row
+						>
+							{/* Design lab D8: thumbnail, hidden unless switched on. */}
+							{project.image && (
+								<img
+									src={project.image}
+									alt=''
+									data-lab='thumb'
+									className='float-right mb-2 ml-6 w-36 rounded-md object-cover'
+								/>
+							)}
 							<h2 className={h2}>
 								{hasPage ? (
 									<Link
@@ -44,6 +56,13 @@ export default function Projects() {
 										className={`text-sm font-medium ${accentLink}`}
 									>
 										Read more
+										<span
+											data-lab='arrow'
+											className='lab-arrow ml-1'
+											aria-hidden='true'
+										>
+											→
+										</span>
 									</Link>
 								)}
 								<TextLinks links={projectLinks(project)} />

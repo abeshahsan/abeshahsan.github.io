@@ -51,7 +51,12 @@ export default function Contact() {
 			</ul>
 
 			<section className='mt-14'>
-				<h2 className={h2}>Send a message</h2>
+				<h2
+					className={h2}
+					data-section
+				>
+					Send a message
+				</h2>
 				<div className='mt-6'>
 					<MessageForm />
 				</div>
