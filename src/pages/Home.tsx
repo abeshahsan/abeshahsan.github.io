@@ -44,10 +44,12 @@ export default function Home() {
 				<h2 className={h2}>Thesis</h2>
 				<div className='mt-6'>
 					<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
-						<h3 className='font-medium'>
+						{/* A1: title in text colour (accent on hover), like project
+						    titles; the one accent item is "Read more". */}
+						<h3 className='font-medium text-grey-900 dark:text-white'>
 							<Link
 								to='/thesis'
-								className={accentLink}
+								className='hover:text-accent-700 dark:hover:text-accent-400'
 							>
 								{thesis.title}
 							</Link>
@@ -55,6 +57,12 @@ export default function Home() {
 						<span className={meta}>{thesis.period}</span>
 					</div>
 					<p className={`mt-2 ${body}`}>{thesis.summary}</p>
+					<Link
+						to='/thesis'
+						className={`mt-2 inline-block text-sm font-medium ${accentLink}`}
+					>
+						Read more
+					</Link>
 				</div>
 			</section>
 		</>
