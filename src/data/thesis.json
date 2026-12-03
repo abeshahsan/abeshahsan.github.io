@@ -2,6 +2,7 @@
 	"title": "Weakly Supervised Semantic Segmentation Using Transformer-Based Feature Extraction",
 	"kind": "Undergraduate thesis, Islamic University of Technology (IUT)",
 	"period": "January 2024 – October 2025",
+	"summary": "Segmentation masks from image-level labels only, without pixel masks for training. A Swin Transformer gives sharper class activation maps; mean IoU 50%.",
 	"text": [
 		"Enhancing fine-grained object understanding in weakly supervised semantic segmentation, where just image-level labels are available rather than expensive pixel-level masks, was the main emphasis of my undergraduate thesis. The primary goal was to develop more accurate and detailed Class Activation Maps (CAMs), which serve as the foundation for segmentation pipelines with minimal supervision.",
 		"I employed UniCL alongside a Swin Transformer, opting for this combination over commonly used encoders such as CLIP or ViT, to enhance the capture of local features. The windowed self-attention mechanism of the Swin Transformer enabled better local feature representation and greater spatial consistency."

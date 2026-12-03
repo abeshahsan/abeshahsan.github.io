@@ -1,32 +1,25 @@
+import { Fragment } from "react";
 import PageHeading from "../components/page/PageHeading";
-import { body, h2 } from "../components/page/styles";
+import { body, meta } from "../components/page/styles";
 import skills from "../data/skills.json";
+import type { SkillGroup } from "../types/data";
 
-// Skills page: a few groups, each a plain line of names. No levels, no tags.
-// List: src/data/skills.json (its "level" field is not shown).
-const groups = [
-	{ id: "languages", title: "Languages" },
-	{ id: "frameworks", title: "Frameworks" },
-	{ id: "tools", title: "Tools" },
-];
+// Skills page: one row per group, the group name on the left and the names
+// beside it. List: src/data/skills.json.
+const groups: SkillGroup[] = skills;
 
 export default function Skills() {
 	return (
 		<>
 			<PageHeading title='Skills' />
-			<div className='mt-8 space-y-8'>
+			<dl className='mt-8 grid gap-x-10 gap-y-1 sm:grid-cols-[10rem_1fr] sm:gap-y-6'>
 				{groups.map((group) => (
-					<section key={group.id}>
-						<h2 className={h2}>{group.title}</h2>
-						<p className={`mt-2 ${body}`}>
-							{skills
-								.filter((skill) => skill.category === group.id)
-								.map((skill) => skill.name)
-								.join(", ")}
-						</p>
-					</section>
+					<Fragment key={group.title}>
+						<dt className={`${meta} mt-5 first:mt-0 sm:mt-0 sm:pt-0.5`}>{group.title}</dt>
+						<dd className={body}>{group.skills.join(", ")}</dd>
+					</Fragment>
 				))}
-			</div>
+			</dl>
 		</>
 	);
 }

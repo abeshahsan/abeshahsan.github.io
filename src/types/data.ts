@@ -1,11 +1,10 @@
 export type ThemeMode = "light" | "dark";
 
-export interface Skill {
-	name: string;
-	level: string;
-	years?: number;
-	favorite?: boolean;
-	category?: string;
+export interface SkillGroup {
+	title: string;
+	skills: string[];
+	// Kept here but not shown yet; move a name into "skills" to show it.
+	hidden?: string[];
 }
 
 export interface Project {

@@ -5,8 +5,9 @@ import home from "../data/home.json";
 import thesis from "../data/thesis.json";
 
 // Home page, at /. Holds what the old About and Education tabs held.
-// Text: src/data/home.json (old site's text for now). The BSc entry links
-// to the Thesis page (/thesis).
+// Text: src/data/home.json (old site's text for now). Then a short Thesis
+// section (src/data/thesis.json) linking to /thesis. The BSc entry's
+// "thesis" field is kept but not shown.
 export default function Home() {
 	return (
 		<>
@@ -32,20 +33,29 @@ export default function Home() {
 							<p className={`mt-1 ${meta}`}>
 								{item.institution}, {item.location} · {item.result}
 							</p>
-							{item.thesis && (
-								<p className='mt-1 text-sm'>
-									<span className='text-grey-500 dark:text-grey-400'>Thesis: </span>
-									<Link
-										to={item.thesis}
-										className={accentLink}
-									>
-										{thesis.title}
-									</Link>
-								</p>
-							)}
 						</li>
 					))}
 				</ul>
+			</section>
+
+			{/* Thesis: its own small section after Education (picked 2026-12-03);
+			    the full write-up is on /thesis. */}
+			<section className='mt-14'>
+				<h2 className={h2}>Thesis</h2>
+				<div className='mt-6'>
+					<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
+						<h3 className='font-medium'>
+							<Link
+								to='/thesis'
+								className={accentLink}
+							>
+								{thesis.title}
+							</Link>
+						</h3>
+						<span className={meta}>{thesis.period}</span>
+					</div>
+					<p className={`mt-2 ${body}`}>{thesis.summary}</p>
+				</div>
 			</section>
 		</>
 	);
