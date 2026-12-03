@@ -21,7 +21,7 @@ const toc = projects.map((project) => ({
 export default function Projects() {
 	return (
 		<>
-			<OnThisPage items={toc} />
+			<OnThisPage page='Projects' items={toc} />
 			<PageHeading title='Projects' />
 			<ul className='mt-8 space-y-12'>
 				{projects.map((project) => {

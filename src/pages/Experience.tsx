@@ -21,7 +21,7 @@ const toc: TocItem[] = experience.flatMap((job) => [
 export default function Experience() {
 	return (
 		<>
-			<OnThisPage items={toc} />
+			<OnThisPage page='Experience' items={toc} />
 			<PageHeading title='Experience' />
 			<ul className='timeline mt-8 space-y-14'>
 				{experience.map((job) => (

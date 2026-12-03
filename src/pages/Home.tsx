@@ -19,7 +19,7 @@ const toc = [
 export default function Home() {
 	return (
 		<>
-			<OnThisPage items={toc} />
+			<OnThisPage page='Home' items={toc} />
 			{/* Phones and tablets: the profile as a card, first thing on Home. */}
 			<Sidebar variant='card' />
 			<PageHeading
