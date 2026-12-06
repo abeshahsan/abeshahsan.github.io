@@ -1,7 +1,7 @@
 import Sidebar from "../components/site/Sidebar";
 import OnThisPage from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
-import { h2, meta } from "../components/page/styles";
+import { h2, headingGap, meta, sectionGap } from "../components/page/styles";
 import home from "../data/home.json";
 import { GroupedAbout, Highlights } from "./HomeHighlights";
 
@@ -33,12 +33,12 @@ export default function Home() {
 
 			<section
 				id='education'
-				className='mt-14'
+				className={sectionGap}
 			>
 				<h2 className={h2}>
 					Education
 				</h2>
-				<ul className='timeline mt-6 space-y-6'>
+				<ul className={`timeline ${headingGap} space-y-6`}>
 					{home.education.map((item) => (
 						<li key={item.degree}>
 							<div className='flex flex-wrap items-baseline justify-between gap-x-4'>

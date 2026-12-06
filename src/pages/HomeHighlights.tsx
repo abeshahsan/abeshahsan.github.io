@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiChevronRight } from "react-icons/fi";
-import { accentLink, body, h2, meta } from "../components/page/styles";
+import { body, groupGap, h2, headingGap, meta, sectionGap, subheadingGap } from "../components/page/styles";
 
 // Home sections (picked 2026-12-07, draft/home.md): "Highlights" (H3) and
 // the About in groups (G2). The one-line texts and the "Web + ML" tags are
@@ -64,14 +64,14 @@ export function Highlights() {
 	return (
 		<section
 			id='highlights'
-			className='mt-14'
+			className={sectionGap}
 		>
 			<h2 className={h2}>Highlights</h2>
-			<div className='mt-6 space-y-10'>
+			<div className={`${headingGap} ${groupGap}`}>
 				{highlightGroups.map((group) => (
 					<div key={group.label}>
 						<h3 className='text-sm font-semibold text-grey-900 dark:text-white'>{group.label}</h3>
-						<ul className='mt-3 space-y-3'>
+						<ul className={`${subheadingGap} space-y-3`}>
 							{group.rows.map((row) => (
 								<li key={row.title}>
 									<Link
@@ -93,10 +93,13 @@ export function Highlights() {
 								</li>
 							))}
 						</ul>
-						{/* B1: plain text link under the rows, left-aligned. */}
+						{/* B1: plain text link under the rows, left-aligned. T1 (2026-12-07):
+						    padding makes the click area bigger (36px tall) and the negative
+						    margins keep the text in place; a soft tint on hover, only as wide
+						    as the link, so it never reads as a row. */}
 						<Link
 							to={group.more.to}
-							className={`mt-3 inline-flex items-center gap-1 text-sm font-medium ${accentLink}`}
+							className='-mx-2 mt-1 -mb-2 flex w-fit items-center gap-1 rounded-md px-2 py-2 text-sm font-medium text-accent-700 transition-colors hover:bg-accent-50 dark:text-accent-400 dark:hover:bg-accent-950/50'
 						>
 							{group.more.label}
 							<FiArrowRight aria-hidden='true' />
@@ -119,7 +122,7 @@ const groups: { label: string | null; from: number; to: number }[] = [
 
 export function GroupedAbout({ paragraphs }: { paragraphs: string[] }) {
 	return (
-		<div className={`mt-8 space-y-8 ${body}`}>
+		<div className={`${headingGap} ${groupGap} ${body}`}>
 			{groups.map((group) => (
 				<div
 					key={group.from}
