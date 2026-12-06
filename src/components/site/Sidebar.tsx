@@ -46,17 +46,28 @@ export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
 					>
 						K. M. Abesh Ahsan
 					</Link>
+					{/* Role, company, university, department and batch, one per line
+					    (no "@", 2026-12-07). Job and study are two groups with a small gap; the
+					    links are grey and turn accent on hover, like the contact links. */}
 					<p className='mt-1 text-sm leading-relaxed text-grey-500 dark:text-grey-400'>
-						Software Engineer, AI team{" "}
-						<span className='whitespace-nowrap'>
-							@{" "}
-							<a
-								href='https://www.hawarit.com/'
-								className='text-accent-700 hover:underline dark:text-accent-400'
-							>
-								HawarIT
-							</a>
-						</span>
+						Software Engineer, AI team
+						<br />
+						<a
+							href='https://www.hawarit.com/'
+							className={linkClass}
+						>
+							HawarIT
+						</a>
+					</p>
+					<p className='mt-1.5 text-sm leading-relaxed text-grey-500 dark:text-grey-400'>
+						<a
+							href='https://www.iutoic-dhaka.edu/'
+							className={linkClass}
+						>
+							Islamic University of Technology
+						</a>
+						<br />
+						CSE, batch 20
 					</p>
 				</div>
 			</div>

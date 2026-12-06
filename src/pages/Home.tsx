@@ -1,8 +1,9 @@
 import Sidebar from "../components/site/Sidebar";
 import OnThisPage from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
-import { body, h2, meta } from "../components/page/styles";
+import { h2, meta } from "../components/page/styles";
 import home from "../data/home.json";
+import { GroupedAbout, Highlights } from "./HomeHighlights";
 
 // Home page, at /. Holds what the old About and Education tabs held.
 // Text: src/data/home.json "about" ("aboutOld" is the old site's text,
@@ -11,6 +12,7 @@ import home from "../data/home.json";
 // entry's "thesis" field is kept but not shown.
 const toc = [
 	{ id: "about", label: "About" },
+	{ id: "highlights", label: "Highlights" },
 	{ id: "education", label: "Education" },
 ];
 
@@ -25,11 +27,9 @@ export default function Home() {
 				title='About'
 				tabTitle=''
 			/>
-			<div className={`mt-8 space-y-4 ${body}`}>
-				{home.about.map((paragraph) => (
-					<p key={paragraph.slice(0, 40)}>{paragraph}</p>
-				))}
-			</div>
+			<GroupedAbout paragraphs={home.about} />
+
+			<Highlights />
 
 			<section
 				id='education'
