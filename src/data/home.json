@@ -1,5 +1,10 @@
 {
 	"about": [
+		"My name is K. M. Abesh Ahsan. I am a software engineer on the AI team at HawarIT. I work on quality-control software for aerial survey images. The work covers the whole chain: data annotation, training and evaluating models, turning them into a working application, and taking it to production.",
+		"I enjoy running experiments: changing one thing at a time, seeing what breaks, and finding out why. My favourite part is taking a real problem, turning it into a task a model can learn, and making that model work on our data.",
+		"I like learning new things, from the theory behind them to putting them to use. That is also why I build things outside work: to try out what I have learned, or to make a tool I need myself. When I am not building something, I read books or play story-driven games. What I enjoy in both is the story. Whether it is fiction or non-fiction, the story can be of any genre, as long as it is good."
+	],
+	"aboutOld": [
 		"My name is K. M. Abesh Ahsan, and I am a graduate in Computer Science and Engineering from IUT. I have hands-on experience with various real-world projects in desktop, mobile, web development, and machine learning. My passion lies in software development, as I believe that practical creation is the most effective way to learn. I enthusiastically embrace new technologies as I encounter them.",
 		"I enjoy managing projects from conception to completion, engaging in all aspects, including design, coding, debugging, and refining the product until it meets my standards. Recently, I have been exploring technologies, such as React, Next.js, Flutter, PyQt, Unity, and Node.js, each offering a unique opportunity to create something impactful.",
 		"For my undergraduate thesis, I focused on transformer-based weakly supervised semantic segmentation, which significantly improved the capture of fine-grained details in images. This project enhanced my understanding of transformers, computer vision, and research methodologies."

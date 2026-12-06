@@ -7,7 +7,8 @@ import home from "../data/home.json";
 import thesis from "../data/thesis.json";
 
 // Home page, at /. Holds what the old About and Education tabs held.
-// Text: src/data/home.json (old site's text for now). Then a short Thesis
+// Text: src/data/home.json "about" ("aboutOld" is the old site's text,
+// kept but not shown). Then a short Thesis
 // section (src/data/thesis.json) linking to /thesis. The BSc entry's
 // "thesis" field is kept but not shown.
 const toc = [
