@@ -5,7 +5,7 @@
 		"companyHref": "https://www.hawarit.com/",
 		"period": "April 2026 – now",
 		"text": [
-			"R&D and complete systems, end to end: data, annotation, model training, desktop app, installer and delivery. Two projects so far, both built alone."
+			"I work on quality-control software for aerial survey images. The work covers the whole chain: preparing and labelling data, training and evaluating models, building the desktop applications around them, and delivering them to the client, whose operators use them on images from real survey flights."
 		],
 		"projects": true
 	},
@@ -15,8 +15,7 @@
 		"companyHref": "https://batterylowinteractive.com/",
 		"period": "October 2024",
 		"text": [
-			"During my industrial training as a Game Developer Trainee, I learned to conceptualize and program games from inception using Unity and C#. I engineered several mini-games to grasp mechanics, scoring algorithms, and physics-driven interactions.",
-			"For my final project, I developed a 2D centrifugal-force game in which players maneuvered a stone to strike targets, implementing custom game logic, score tracking, and responsive UI components. I also integrated animations, curated assets, and designed scenes. I also explored the fundamentals of AR/VR during that time."
+			"As a game developer trainee, I learned to design and program games in Unity and C#. I made several small games to learn game mechanics, scoring and physics, and, as a final project, a 2D game based on centrifugal force, in which the player moves a stone to hit targets. I wrote the game logic, the scoring and the interface, and put together the animations, assets and scenes."
 		]
 	}
 ]
