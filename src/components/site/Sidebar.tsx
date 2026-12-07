@@ -37,7 +37,7 @@ export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
 				<img
 					src='/photo.webp'
 					alt='Abesh Ahsan'
-					className={`aspect-[4/5] object-cover ${compact ? "w-16 shrink-0 rounded-lg" : "w-40 rounded-xl"}`}
+					className={`aspect-[4/5] object-cover ${compact ? "w-16 shrink-0 rounded-lg" : "w-38 rounded-xl"}`}
 				/>
 				<div>
 					<Link
@@ -47,9 +47,10 @@ export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
 						K. M. Abesh Ahsan
 					</Link>
 					{/* Role, company, university, department and batch, one per line
-					    (no "@", 2026-12-07). Job and study are two groups with a small gap; the
-					    links are grey and turn accent on hover, like the contact links. */}
-					<p className='mt-1 text-sm leading-relaxed text-grey-500 dark:text-grey-400'>
+					    (no "@", 2026-12-07). Job and study are two groups with a small gap. E1
+					    (2026-12-07, like GitHub): page text colour, not grey; on this site grey
+					    is for metadata (dates, labels). Links turn accent on hover. */}
+					<p className='mt-1 text-sm leading-relaxed'>
 						Software Engineer, AI team
 						<br />
 						<a
@@ -59,7 +60,7 @@ export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
 							HawarIT
 						</a>
 					</p>
-					<p className='mt-1.5 text-sm leading-relaxed text-grey-500 dark:text-grey-400'>
+					<p className='mt-1.5 text-sm leading-relaxed'>
 						<a
 							href='https://www.iutoic-dhaka.edu/'
 							className={linkClass}
@@ -76,7 +77,7 @@ export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
 			    plain text (no mailto, no copy button), then work profiles by site
 			    name (picked 2026-12-03). Personal links (LeetCode, Facebook,
 			    Instagram) are on the Contact page and in the Footer. */}
-			<div className='mt-4 space-y-1.5 text-sm text-grey-500 dark:text-grey-400'>
+			<div className='mt-4 space-y-1.5 text-sm'>
 				<p>{email}</p>
 				<ul className='flex items-center gap-x-5'>
 					{contactLinks
@@ -85,10 +86,10 @@ export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
 							<li key={link.href}>
 								<a
 									href={link.href}
-									className={`flex items-center gap-1.5 ${linkClass}`}
+									className={`group flex items-center gap-1.5 ${linkClass}`}
 								>
 									<link.icon
-										className='h-4 w-4 shrink-0'
+										className='h-4 w-4 shrink-0 text-grey-500 group-hover:text-accent-700 dark:text-grey-400 dark:group-hover:text-accent-400'
 										aria-hidden='true'
 									/>
 									{link.label}

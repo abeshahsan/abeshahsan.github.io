@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
+import MoreLink from "../components/page/MoreLink";
 import OnThisPage from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import PlainText from "../components/page/PlainText";
 import TextLinks from "../components/page/TextLinks";
-import { accentLink, h2, meta } from "../components/page/styles";
+import { h2, meta } from "../components/page/styles";
 import projects from "../data/projects.json";
 import { projectLinks } from "./projectLinks";
 
@@ -64,14 +65,14 @@ export default function Projects() {
 								text={project.description}
 								className='mt-4'
 							/>
-							{/* "Read more" after the text, same as Home's Thesis. */}
+							{/* "Read more →" after the text (MoreLink, same as Home's "View all"). */}
 							{hasPage && (
-								<Link
+								<MoreLink
 									to={`/projects/${project.id}`}
-									className={`mt-2 inline-block text-sm font-medium ${accentLink}`}
+									className='-mb-2'
 								>
 									Read more<span className='sr-only'> about {project.title}</span>
-								</Link>
+								</MoreLink>
 							)}
 						</li>
 					);

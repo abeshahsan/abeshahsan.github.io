@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiChevronRight } from "react-icons/fi";
+import { FiChevronRight } from "react-icons/fi";
+import MoreLink from "../components/page/MoreLink";
 import { body, groupGap, h2, headingGap, meta, sectionGap, subheadingGap } from "../components/page/styles";
 
 // Home sections (picked 2026-12-07, draft/home.md): "Highlights" (H3) and
@@ -15,7 +16,7 @@ const highlightGroups: { label: string; more: { label: string; to: string }; row
 		more: { label: "View all experience", to: "/experience" },
 		rows: [
 			{
-				title: "ImageQC (AEROCheck)",
+				title: "AEROCheck",
 				to: "/experience/imageqc",
 				line: "Desktop app that finds clouds and shadows in aerial survey images.",
 				side: "July 2026 – now",
@@ -93,17 +94,13 @@ export function Highlights() {
 								</li>
 							))}
 						</ul>
-						{/* B1: plain text link under the rows, left-aligned. T1 (2026-12-07):
-						    padding makes the click area bigger (36px tall) and the negative
-						    margins keep the text in place; a soft tint on hover, only as wide
-						    as the link, so it never reads as a row. */}
-						<Link
+						{/* B1: plain text link under the rows, left-aligned (MoreLink). */}
+						<MoreLink
 							to={group.more.to}
-							className='-mx-2 mt-1 -mb-2 flex w-fit items-center gap-1 rounded-md px-2 py-2 text-sm font-medium text-accent-700 transition-colors hover:bg-accent-50 dark:text-accent-400 dark:hover:bg-accent-950/50'
+							className='mt-1 -mb-2'
 						>
 							{group.more.label}
-							<FiArrowRight aria-hidden='true' />
-						</Link>
+						</MoreLink>
 					</div>
 				))}
 			</div>

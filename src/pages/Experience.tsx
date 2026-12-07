@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import ExternalMark from "../components/page/ExternalMark";
+import MoreLink from "../components/page/MoreLink";
 import OnThisPage, { type TocItem } from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
-import { accentLink, body, h2, meta } from "../components/page/styles";
+import RichText from "../components/page/RichText";
+import { body, h2, meta } from "../components/page/styles";
 import experience from "../data/experience.json";
 import pages from "../data/pages.json";
 
@@ -56,7 +58,7 @@ export default function Experience() {
 									>
 										{/* Same as Home's thesis entry (consistency check L3, L6):
 										    title in text colour (accent on hover), date on the
-										    right, "Read more" as the accent item. */}
+										    right, "Read more →" (MoreLink, same as Home's "View all"). */}
 										<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
 											<h3 className='font-medium text-grey-900 dark:text-white'>
 												<Link
@@ -68,13 +70,15 @@ export default function Experience() {
 											</h3>
 											<span className={meta}>{page.period}</span>
 										</div>
-										<p className={`mt-2 ${body}`}>{page.summary}</p>
-										<Link
+										<p className={`mt-2 ${body}`}>
+											<RichText text={page.summary} />
+										</p>
+										<MoreLink
 											to={`/experience/${page.slug}`}
-											className={`mt-2 inline-block text-sm font-medium ${accentLink}`}
+											className='-mb-2'
 										>
 											Read more<span className='sr-only'> about {page.title}</span>
-										</Link>
+										</MoreLink>
 									</li>
 								))}
 							</ul>

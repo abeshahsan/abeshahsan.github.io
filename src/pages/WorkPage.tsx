@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import PageHeading from "../components/page/PageHeading";
+import RichText from "../components/page/RichText";
 import { body, meta } from "../components/page/styles";
 import pages from "../data/pages.json";
 import NotFound from "./NotFound";
@@ -17,8 +18,12 @@ export default function WorkPage() {
 				title={page.title}
 				parent={{ title: "Experience", path: "/experience" }}
 			/>
-			<p className={`mt-2 ${meta}`}>{page.period} · HawarIT</p>
-			<p className={`mt-8 ${body}`}>{page.summary}</p>
+			<p className={`mt-2 ${meta}`}>
+				{page.period} · HawarIT{"formerly" in page && ` · first called ${page.formerly}`}
+			</p>
+			<p className={`mt-8 ${body}`}>
+				<RichText text={page.summary} />
+			</p>
 		</article>
 	);
 }
