@@ -1,6 +1,6 @@
 import PageHeading from "../components/page/PageHeading";
 import TextLinks from "../components/page/TextLinks";
-import { body, meta } from "../components/page/styles";
+import { body, meta, titleGap } from "../components/page/styles";
 import thesis from "../data/thesis.json";
 
 // Thesis page (was "Research", renamed 2026-12-03). Text: src/data/thesis.json.
@@ -23,7 +23,7 @@ export default function Thesis() {
 				links={thesis.links}
 				className='mt-3'
 			/>
-			<div className={`mt-8 space-y-4 ${body}`}>
+			<div className={`${titleGap} space-y-4 ${body}`}>
 				{thesis.text.map((paragraph) => (
 					<p key={paragraph.slice(0, 40)}>{paragraph}</p>
 				))}

@@ -4,7 +4,7 @@ import OnThisPage from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import PlainText from "../components/page/PlainText";
 import TextLinks from "../components/page/TextLinks";
-import { h2, meta } from "../components/page/styles";
+import { h2, meta, sectionList, titleGap } from "../components/page/styles";
 import projects from "../data/projects.json";
 import { projectLinks } from "./projectLinks";
 
@@ -24,7 +24,7 @@ export default function Projects() {
 		<>
 			<OnThisPage page='Projects' items={toc} />
 			<PageHeading title='Projects' />
-			<ul className='mt-8 space-y-14'>
+			<ul className={`${titleGap} ${sectionList}`}>
 				{projects.map((project) => {
 					const hasPage = "page" in project && project.page;
 					return (

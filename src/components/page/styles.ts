@@ -9,15 +9,22 @@ export const h2 = "text-lg font-semibold text-grey-900 dark:text-white";
 // The footer uses grey-600: grey-500 is too light on its grey band.
 export const meta = "text-sm text-grey-500 dark:text-grey-400";
 export const body = "leading-relaxed";
-// Spacing scale (Home first, 2026-12-07; other pages later). Each step is
-// clearly bigger than the one before, so a heading sits closer to its
-// content than to the section above it:
+// SPACING RULE, every page (your rule, 2026-12-07): a heading sits closer to
+// its own content than to whatever ends before it. Each step is clearly
+// bigger than the one before:
 //   subheading -> its content 12px; heading -> its content 16px (also
-//   paragraph -> paragraph); group -> group 24px; section -> section 48px.
+//   paragraph -> paragraph); group -> group 24px; page title -> page
+//   content 32px; section -> section 48px (also entry -> entry in a list of
+//   jobs or projects).
+// A heading's own meta line (date, company) sits right under it and belongs
+// to it. Use these tokens, not raw margins, for these gaps. Checked on every
+// page by site-check/spacing.mjs (part of the test run).
 export const subheadingGap = "mt-3";
 export const headingGap = "mt-4";
 export const groupGap = "space-y-6";
+export const titleGap = "mt-8";
 export const sectionGap = "mt-12";
+export const sectionList = "space-y-12";
 export const accentLink = "text-accent-700 hover:underline dark:text-accent-400";
 // Link pill (Live, Code, CV): accent tint, always visible (picked 2026-12-03).
 export const pill =

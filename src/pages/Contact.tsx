@@ -2,7 +2,7 @@ import { FaEnvelope } from "react-icons/fa";
 import CopyButton from "../components/page/CopyButton";
 import MessageForm from "../components/page/MessageForm";
 import PageHeading from "../components/page/PageHeading";
-import { h2 } from "../components/page/styles";
+import { h2, headingGap, sectionGap, titleGap } from "../components/page/styles";
 import { contactLinks, email } from "../components/site/links";
 
 // Contact page: email first (plain text with a copy button, no mailto;
@@ -17,7 +17,7 @@ export default function Contact() {
 	return (
 		<>
 			<PageHeading title='Contact' />
-			<ul className='mt-8 space-y-4'>
+			<ul className={`${titleGap} space-y-4`}>
 				<li className='flex items-center gap-3'>
 					<FaEnvelope
 						className={icon}
@@ -50,13 +50,13 @@ export default function Contact() {
 					))}
 			</ul>
 
-			<section className='mt-14'>
+			<section className={sectionGap}>
 				<h2
 					className={h2}
 				>
 					Send a message
 				</h2>
-				<div className='mt-6'>
+				<div className={headingGap}>
 					<MessageForm />
 				</div>
 			</section>

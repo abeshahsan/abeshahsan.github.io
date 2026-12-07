@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import PageHeading from "../components/page/PageHeading";
 import PlainText from "../components/page/PlainText";
 import TextLinks from "../components/page/TextLinks";
-import { meta } from "../components/page/styles";
+import { meta, titleGap } from "../components/page/styles";
 import projects from "../data/projects.json";
 import NotFound from "./NotFound";
 import { projectLinks } from "./projectLinks";
@@ -33,12 +33,12 @@ export default function ProjectPage() {
 				<img
 					src={project.image}
 					alt={`${project.title}, screenshot`}
-					className='mt-8 w-full rounded-md'
+					className={`${titleGap} w-full rounded-md`}
 				/>
 			)}
 			<PlainText
 				text={project.description}
-				className='mt-8'
+				className={titleGap}
 			/>
 		</article>
 	);

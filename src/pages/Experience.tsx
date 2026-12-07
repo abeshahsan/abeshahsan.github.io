@@ -4,7 +4,7 @@ import MoreLink from "../components/page/MoreLink";
 import OnThisPage, { type TocItem } from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import RichText from "../components/page/RichText";
-import { body, h2, meta } from "../components/page/styles";
+import { body, h2, meta, sectionList, subheadingGap, titleGap } from "../components/page/styles";
 import experience from "../data/experience.json";
 import pages from "../data/pages.json";
 
@@ -25,7 +25,7 @@ export default function Experience() {
 		<>
 			<OnThisPage page='Experience' items={toc} />
 			<PageHeading title='Experience' />
-			<ul className='timeline mt-8 space-y-14'>
+			<ul className={`timeline ${titleGap} ${sectionList}`}>
 				{experience.map((job) => (
 					<li
 						key={job.company}
@@ -70,7 +70,7 @@ export default function Experience() {
 											</h3>
 											<span className={meta}>{page.period}</span>
 										</div>
-										<p className={`mt-2 ${body}`}>
+										<p className={`${subheadingGap} ${body}`}>
 											<RichText text={page.summary} />
 										</p>
 										<MoreLink

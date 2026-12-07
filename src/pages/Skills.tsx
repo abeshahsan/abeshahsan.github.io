@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import PageHeading from "../components/page/PageHeading";
-import { body, meta } from "../components/page/styles";
+import { body, meta, titleGap } from "../components/page/styles";
 import skills from "../data/skills.json";
 import type { SkillGroup } from "../types/data";
 
@@ -12,7 +12,7 @@ export default function Skills() {
 	return (
 		<>
 			<PageHeading title='Skills' />
-			<dl className='mt-8 grid gap-x-10 gap-y-1 sm:grid-cols-[10rem_1fr] sm:gap-y-6'>
+			<dl className={`${titleGap} grid gap-x-10 gap-y-1 sm:grid-cols-[10rem_1fr] sm:gap-y-6`}>
 				{groups.map((group) => (
 					<Fragment key={group.title}>
 						<dt className={`${meta} mt-5 first:mt-0 sm:mt-0 sm:pt-0.5`}>{group.title}</dt>

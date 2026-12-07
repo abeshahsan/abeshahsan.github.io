@@ -1,6 +1,6 @@
 import ExternalMark from "../components/page/ExternalMark";
 import PageHeading from "../components/page/PageHeading";
-import { accentLink, meta } from "../components/page/styles";
+import { accentLink, groupGap, meta, titleGap } from "../components/page/styles";
 import certifications from "../data/certifications.json";
 
 // Certifications page (was "Courses & Certifications", renamed 2026-12-03). List: src/data/certifications.json.
@@ -8,7 +8,7 @@ export default function Certifications() {
 	return (
 		<>
 			<PageHeading title='Certifications' />
-			<ul className='mt-8 space-y-6'>
+			<ul className={`${titleGap} ${groupGap}`}>
 				{certifications.map((item) => (
 					<li
 						key={item.href}
