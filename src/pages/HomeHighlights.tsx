@@ -116,7 +116,7 @@ export function Highlights() {
 // has no label.
 const groups: { label: string | null; from: number; to: number }[] = [
 	{ label: null, from: 0, to: 2 },
-	{ label: "What I work on", from: 2, to: 4 },
+	{ label: "My field", from: 2, to: 4 },
 	{ label: "Outside work", from: 4, to: 6 },
 ];
 

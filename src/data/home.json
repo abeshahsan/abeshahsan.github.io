@@ -2,10 +2,10 @@
 	"about": [
 		"My name is K. M. Abesh Ahsan. I am a software engineer on the AI team at HawarIT. I work on quality-control software for aerial survey images. The work covers the whole chain: data annotation, training and evaluating models, turning them into a working application, and taking it to production.",
 		"I enjoy running experiments: changing one thing at a time, seeing what breaks, and finding out why. My favourite part is taking a real problem, turning it into a task a model can learn, and making that model work on our data.",
-		"Across my job, my undergraduate thesis and my own projects, most of what I have done so far is computer vision, and within it, mostly image segmentation. I have also worked on object detection, in a gamified app that teaches sign language.",
-		"Beyond computer vision, I have built desktop, web and mobile apps. Some of them were the front ends of my machine learning projects. Others I built for fun, to learn the tools behind them. I have also deployed one of them, an online games site.",
+		"Most of my work has been in computer vision, in particular image segmentation, object detection and vision-language models.",
+		"Beyond computer vision, I have built desktop, web and mobile apps. Some of them were the front ends of my machine learning projects. Others I built for fun, to learn the tools behind them. I have also deployed one of these apps, an online games site.",
 		"I like learning new things, from the theory behind them to putting them to use. Currently, I am learning CUDA programming. GPUs are a core part of deep learning, so I wanted to understand what actually happens underneath.",
-		"When I am not building something, I read books or play story-driven games. What I enjoy in both is the story. Whether it is fiction or non-fiction, the story can be of any genre, as long as it is good."
+		"When I am not building something, I read books or play story-driven games. I am really fond of stories. Whether they are fiction or non-fiction, they can be of any genre, as long as they are good."
 	],
 	"aboutOld": [
 		"My name is K. M. Abesh Ahsan, and I am a graduate in Computer Science and Engineering from IUT. I have hands-on experience with various real-world projects in desktop, mobile, web development, and machine learning. My passion lies in software development, as I believe that practical creation is the most effective way to learn. I enthusiastically embrace new technologies as I encounter them.",
