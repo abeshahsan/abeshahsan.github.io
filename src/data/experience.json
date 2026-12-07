@@ -5,7 +5,7 @@
 		"companyHref": "https://www.hawarit.com/",
 		"period": "April 2026 – now",
 		"text": [
-			"I work on quality-control software for aerial survey images. The work covers the whole chain: preparing and labelling data, training and evaluating models, building the desktop applications around them, and delivering them to the client, whose operators use them on images from real survey flights."
+			"HawarIT turns aerial photographs and laser scans into maps, GIS data and building models. Its AI team, where I work, builds software that automates the workflows of other teams and of clients, such as finding clouds and shadows in aerial images, spotting new buildings by comparing one year’s images with the next, detecting traffic signs and road furniture, finding pipes in point clouds of buildings, and planning routes for field surveys. We do research and development, and build each system end to end, from the algorithms or models to the user interface. My own work so far has been on two applications that check the quality of aerial images."
 		],
 		"projects": true
 	},
