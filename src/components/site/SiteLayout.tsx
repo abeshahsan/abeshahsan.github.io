@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import PageError from "../../pages/PageError";
+import { backPath, rememberBackPath } from "./backPath";
 import ErrorBoundary from "./ErrorBoundary";
 import Footer from "./Footer";
 import { isActive, pageList } from "./isActive";
@@ -23,8 +24,9 @@ import Sidebar from "./Sidebar";
 // the page list, then the overview (F1, H2). Following any link closes it.
 export default function SiteLayout() {
 	const [menuOpen, setMenuOpen] = useState(false);
-	const { pathname, hash } = useLocation();
+	const { pathname, hash, key } = useLocation();
 	const navigationType = useNavigationType();
+	const lastEntry = useRef<{ key: string; path: string } | null>(null);
 	const [tocSlot, setTocSlot] = useState<HTMLElement | null>(null);
 
 	// A new page starts at the top (or at its #section, if the link has one).
@@ -36,6 +38,19 @@ export default function SiteLayout() {
 		if (target) target.scrollIntoView();
 		else window.scrollTo(0, 0);
 	}, [pathname, hash, navigationType]);
+
+	// Write down the page one step back from each history entry (backPath.ts),
+	// for the Back link and the trail on sub-pages (2026-12-08). A new entry
+	// (link click) comes after the page we were on; a replaced entry keeps the
+	// one before the entry it replaced. Back/forward and refresh add nothing.
+	useEffect(() => {
+		const previous = lastEntry.current;
+		if (previous && previous.key !== key) {
+			if (navigationType === "PUSH") rememberBackPath(key, previous.path);
+			else if (navigationType === "REPLACE") rememberBackPath(key, backPath(previous.key));
+		}
+		lastEntry.current = { key, path: pathname };
+	}, [key, pathname, navigationType]);
 
 	// Escape closes the phone menu; focus goes back to the Menu button
 	// (fix-plan step 4).
