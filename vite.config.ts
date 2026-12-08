@@ -6,6 +6,8 @@ import path from "path";
 // https://vite.dev/config/
 export default defineConfig({
 	base: '/',
+	// Footer "Last updated": the build time (src/build-info.d.ts).
+	define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString()) },
 	plugins: [react(), tailwindcss()],
 	build: {
 		minify: "esbuild",
