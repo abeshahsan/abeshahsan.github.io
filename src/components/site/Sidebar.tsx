@@ -8,7 +8,7 @@ import { contactLinks, email } from "./links";
 // Wide screens (lg, 1024px): a column left of the page. Narrower: hidden; the
 // same content shows in the Menu panel under the page list ("menu", H2),
 // and as a card at the top of Home ("card", 2026-12-03: thin border, no
-// fill; draft/profile-card.md).
+// fill; draft/decisions.md).
 
 const linkClass = "hover:text-accent-700 dark:hover:text-accent-400";
 

@@ -3,7 +3,7 @@ import { FiChevronRight } from "react-icons/fi";
 import MoreLink from "../components/page/MoreLink";
 import { body, groupGap, h2, headingGap, meta, sectionGap, subheadingGap } from "../components/page/styles";
 
-// Home sections (picked 2026-12-07, draft/home.md): "Highlights" (H3) and
+// Home sections (picked 2026-12-07, draft/decisions.md): "Highlights" (H3) and
 // the About in groups (G2). The one-line texts and the "Web + ML" tags are
 // placeholders; real lines come at content time.
 // Two groups (Work, Personal projects). Each row is one link: thin border,
