@@ -54,7 +54,7 @@ export default function PageHeading({ title, shortTitle, parent, tabTitle, id }:
 	return (
 		<header id={id}>
 			{parent && (
-				<div className='mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-grey-500 dark:text-grey-400'>
+				<div className='mb-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-grey-500 dark:text-grey-400'>
 					{/* A button-like area (2026-12-08, you asked): soft accent tint,
 					    32 px tall, darker tint on hover. rounded-md, not a pill:
 					    pills are for outside links (Live, Code). */}
@@ -66,22 +66,28 @@ export default function PageHeading({ title, shortTitle, parent, tabTitle, id }:
 						<FiArrowLeft aria-hidden='true' />
 						Back
 					</Link>
-					<p>
-						<Link
-							to={parent.path}
-							onClick={goUp}
-							className={trailLink}
-						>
-							{parent.title}
-						</Link>
-						<span
-							className='mx-2'
-							aria-hidden='true'
-						>
-							/
-						</span>
-						<span aria-current='page'>{shortTitle ?? title}</span>
-					</p>
+					{/* A breadcrumb list (nav + ol): each part is its own item, so the
+					    link is not a coloured word inside a line of text (axe A1). */}
+					<nav aria-label='Breadcrumb'>
+						<ol className='flex flex-wrap items-center'>
+							<li>
+								<Link
+									to={parent.path}
+									onClick={goUp}
+									className={trailLink}
+								>
+									{parent.title}
+								</Link>
+							</li>
+							<li
+								className='mx-2'
+								aria-hidden='true'
+							>
+								/
+							</li>
+							<li aria-current='page'>{shortTitle ?? title}</li>
+						</ol>
+					</nav>
 				</div>
 			)}
 			<h1 className='text-3xl font-semibold tracking-tight text-grey-900 dark:text-white'>{title}</h1>
