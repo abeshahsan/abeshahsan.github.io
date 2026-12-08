@@ -4,7 +4,12 @@
 //     buttons (theme, copy) turn darker; links turn the accent.
 //   Current page: dark text with an accent underline (navbar, phone menu);
 //     current section in On this page: accent tint.
-export const h2 = "text-lg font-semibold text-grey-900 dark:text-white";
+// Headings: clearly bigger than the 16-18 px body text, slightly tight letter
+// spacing (Geist reads sharper so; 2026-12-08, against the flat look).
+export const h2 = "text-xl font-semibold tracking-tight text-grey-900 dark:text-white";
+// The leading part of a meta line (project type on Projects): stronger than
+// the grey meta text, not the accent (that is only for what you can click).
+export const metaStrong = "font-medium text-grey-700 dark:text-grey-300";
 // Small grey text (meta lines, labels, sidebar): grey-500 / dark grey-400.
 // The footer uses grey-600: grey-500 is too light on its grey band.
 export const meta = "text-sm text-grey-500 dark:text-grey-400";

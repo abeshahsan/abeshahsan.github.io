@@ -77,7 +77,7 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 			}`}
 		>
 			{/* Same columns as the page below: empty cell over the sidebar. */}
-			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 lg:grid lg:grid-cols-[13rem_1fr_auto] lg:gap-x-16 xl:max-w-[78rem]'>
+			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 lg:grid lg:grid-cols-[13rem_1fr_auto] lg:gap-x-16 xl:max-w-[80rem]'>
 				<span className='hidden md:block'>
 					{/* Monogram over the sidebar column, links home (D4, picked 2026-12-03). */}
 					<Link

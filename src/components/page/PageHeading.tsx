@@ -36,7 +36,7 @@ export default function PageHeading({ title, shortTitle, parent, tabTitle, id }:
 					<span aria-current='page'>{shortTitle ?? title}</span>
 				</p>
 			)}
-			<h1 className='text-2xl font-semibold tracking-tight text-grey-900 dark:text-white'>{title}</h1>
+			<h1 className='text-3xl font-semibold tracking-tight text-grey-900 dark:text-white'>{title}</h1>
 		</header>
 	);
 }

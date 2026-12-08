@@ -57,7 +57,7 @@ export default function SiteLayout() {
 			    sidebar to the page itself. Shows in the navbar row, over the
 			    monogram (same columns as the navbar), and covers it fully. */}
 			<div className='pointer-events-none fixed inset-x-0 top-0 z-20'>
-				<div className='mx-auto flex h-16 max-w-5xl items-center px-6 xl:max-w-[78rem]'>
+				<div className='mx-auto flex h-16 max-w-5xl items-center px-6 xl:max-w-[80rem]'>
 					<a
 						href='#content'
 						// Move focus without adding #content to the address.
@@ -117,7 +117,7 @@ export default function SiteLayout() {
 					<Sidebar variant='menu' />
 				</div>
 			</div>
-			<div className='mx-auto w-full max-w-5xl flex-1 px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-x-16 xl:max-w-[78rem] xl:grid-cols-[13rem_minmax(0,42rem)_12rem]'>
+			<div className='mx-auto w-full max-w-5xl flex-1 px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-x-16 xl:max-w-[80rem] xl:grid-cols-[13rem_minmax(0,44rem)_12rem]'>
 				<Sidebar />
 				{/* id + tabIndex: the skip link's target; focus lands here, so the
 				    next Tab is the first link in the page. scroll-mt: clear of the
@@ -125,7 +125,7 @@ export default function SiteLayout() {
 				<main
 					id='content'
 					tabIndex={-1}
-					className='max-w-2xl scroll-mt-16 pt-6 pb-20 outline-none'
+					className='max-w-[44rem] scroll-mt-16 pt-6 pb-20 outline-none'
 				>
 					{/* key: a new wrapper on each page, so the fade-in plays again
 					    and a page that failed (ErrorBoundary) doesn't stay failed. */}

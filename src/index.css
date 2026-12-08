@@ -8,7 +8,7 @@
    To change a colour, change it here. Values are Tailwind's own palettes. */
 @theme {
 	/* Accent: indigo (2026-12-03; was emerald: dark enough to read on paper, green turns dull and
-	   barely stands out from the grey text, see draft/visual-review.md). Links, active page, CV. */
+	   barely stands out from the grey text, see draft/decisions.md). Links, active page, CV. */
 	--color-accent-50: oklch(96.2% 0.018 272.314);
 	--color-accent-100: oklch(93% 0.034 272.788);
 	--color-accent-200: oklch(87% 0.065 274.039);
@@ -79,6 +79,16 @@ html {
 	scroll-padding-top: 4rem;
 }
 
+/* Big screens (trial 2026-12-08, draft/decisions.md "Width and text size on
+   big screens"): text 16 -> 18 px from 1600 px wide. The frame is in rem, so
+   columns and gaps grow with it. Media queries use the browser default, so
+   100rem is 1600 px whatever this sets. */
+@media (min-width: 100rem) {
+	html {
+		font-size: 112.5%;
+	}
+}
+
 /* Same background as the site frame, so overscroll areas match. */
 body {
 	margin: 0;
@@ -126,7 +136,7 @@ body {
 	background: var(--color-accent-400);
 }
 
-/* Small transitions (picked 2026-12-03, draft/visual-review.md). Feedback for
+/* Small transitions (picked 2026-12-03, draft/decisions.md). Feedback for
    what the visitor does, not decoration: no page or section transitions.
    T1: links and buttons fade their colour on hover instead of snapping. */
 @layer base {

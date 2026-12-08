@@ -149,7 +149,7 @@ export default function OnThisPage({ page, items }: { page: string; items: TocIt
 				}`}
 			>
 				<div className='mx-auto max-w-5xl px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-x-16'>
-					<div className='pointer-events-auto relative -mx-6 border-b border-grey-200 bg-paper px-6 lg:col-start-2 lg:-mx-2 lg:max-w-[43rem] lg:px-2 dark:border-grey-800 dark:bg-night'>
+					<div className='pointer-events-auto relative -mx-6 border-b border-grey-200 bg-paper px-6 lg:col-start-2 lg:-mx-2 lg:max-w-[45rem] lg:px-2 dark:border-grey-800 dark:bg-night'>
 						<button
 							ref={barButton}
 							type='button'

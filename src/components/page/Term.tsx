@@ -98,7 +98,7 @@ export default function Term({ children, card }: { children: ReactNode; card: Re
 					translate: `calc(-50% + ${place.x}px) 0`,
 					...(place.maxH ? { maxHeight: place.maxH, overflowY: "auto" } : {}),
 				}}
-				className={`absolute left-1/2 z-30 w-[min(380px,calc(100vw-24px))] cursor-auto rounded-lg border border-grey-200 bg-white px-4 pt-3.5 pb-3 text-left text-sm leading-normal font-normal text-grey-700 shadow-lg shadow-black/10 dark:border-grey-700 dark:bg-grey-900 dark:text-grey-300 dark:shadow-none ${
+				className={`absolute left-1/2 z-30 w-[min(23.75rem,calc(100vw-24px))] cursor-auto rounded-lg border border-grey-200 bg-white px-4 pt-3.5 pb-3 text-left text-sm leading-normal font-normal text-grey-700 shadow-lg shadow-black/10 dark:border-grey-700 dark:bg-grey-900 dark:text-grey-300 dark:shadow-none ${
 					place.below ? "top-full mt-2.5" : "bottom-full mb-2.5"
 				} ${open ? "block" : "hidden"}`}
 			>

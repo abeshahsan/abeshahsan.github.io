@@ -8,8 +8,8 @@ import { Frac } from "./Term";
 
 const title = "block font-semibold text-grey-900 dark:text-white";
 const line = "mt-1.5 block";
-const formula = "my-2.5 flex items-center justify-center gap-1.5 text-[15px] text-grey-900 dark:text-white";
-const small = "text-[13px] text-grey-500 dark:text-grey-400";
+const formula = "my-2.5 flex items-center justify-center gap-1.5 text-[0.9375rem] text-grey-900 dark:text-white";
+const small = "text-[0.8125rem] text-grey-500 dark:text-grey-400";
 const strong = "font-semibold text-grey-900 dark:text-white";
 
 export const terms: Record<string, ReactNode> = {
