@@ -29,11 +29,13 @@ export default function ProjectPage() {
 				links={projectLinks(project)}
 				className='mt-3'
 			/>
+			{/* From sm: a little narrower than the text (95%, 2026-12-08), left
+			    edge with the text. Phones: full width. */}
 			{project.image && (
 				<img
 					src={project.image}
 					alt={`${project.title}, screenshot`}
-					className={`${titleGap} w-full rounded-md`}
+					className={`${titleGap} w-full rounded-md sm:w-[95%]`}
 				/>
 			)}
 			<PlainText

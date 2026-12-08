@@ -53,7 +53,8 @@
 		"stack": ["PyTorch", "NumPy", "Matplotlib", "Jupyter", "U-Net", "DeepLabV3+"],
 		"github": "https://github.com/abeshahsan/semantic-segmentation-from-scratch",
 		"demo": null,
-		"image": "/images/projects/semantic-segmentation-from-scratch.png"
+		"image": "/images/projects/semantic-segmentation-from-scratch.png",
+		"thumb": "/images/projects/semantic-segmentation-from-scratch-thumb.png"
 	},
 	{
 		"id": "sign-tutor-ai",
