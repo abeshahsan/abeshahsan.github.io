@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import ExternalMark from "../components/page/ExternalMark";
-import MoreLink from "../components/page/MoreLink";
 import OnThisPage, { type TocItem } from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import RichText from "../components/page/RichText";
+import RowHover, { rowLink, rowList } from "../components/page/RowHover";
 import { body, h2, meta, sectionList, subheadingGap, titleGap } from "../components/page/styles";
 import experience from "../data/experience.json";
 import pages from "../data/pages.json";
@@ -50,35 +50,48 @@ export default function Experience() {
 							))}
 						</div>
 						{"projects" in job && (
-							<ul className='mt-6 space-y-6'>
+							// Rows like the Projects page (2026-12-08): picture left,
+							// text right (phones: picture above); the whole row opens the
+							// project page, with the same hover (RowHover). Taller than a
+							// Projects row: the full summary in page-size text. The
+							// pictures are logo tiles until real screenshots exist
+							// ("thumb" in pages.json). The row comes forward while hovered
+							// or focused, so a term card opening downwards isn't covered
+							// by the next row.
+							<ul className={`mt-10 ${rowList}`}>
 								{pages.work.map((page) => (
 									<li
 										key={page.slug}
 										id={page.slug}
+										className='group relative isolate hover:z-10 focus-within:z-10 sm:grid sm:grid-cols-[14rem_1fr] sm:gap-x-6'
 									>
-										{/* Same as Home's thesis entry (consistency check L3, L6):
-										    title in text colour (accent on hover), date on the
-										    right, "Read more →" (MoreLink, same as Home's "View all"). */}
-										<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
-											<h3 className='font-medium text-grey-900 dark:text-white'>
-												<Link
-													to={`/experience/${page.slug}`}
-													className='hover:text-accent-700 dark:hover:text-accent-400'
-												>
-													{page.title}
-												</Link>
-											</h3>
-											<span className={meta}>{page.period}</span>
+										<RowHover />
+										{/* Phones: 24px over the title, so the title sits closer to
+										    its own text than to the picture (spacing rule). */}
+										{"thumb" in page && (
+											<img
+												src={page.thumb}
+												alt=''
+												loading='lazy'
+												className='mb-6 aspect-[16/10] w-full rounded-md object-cover sm:mb-0'
+											/>
+										)}
+										<div className='min-w-0'>
+											<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
+												<h3 className='text-lg font-semibold text-grey-900 dark:text-white'>
+													<Link
+														to={`/experience/${page.slug}`}
+														className={rowLink}
+													>
+														{page.title}
+													</Link>
+												</h3>
+												<span className={meta}>{page.period}</span>
+											</div>
+											<p className={`${subheadingGap} ${body}`}>
+												<RichText text={page.summary} />
+											</p>
 										</div>
-										<p className={`${subheadingGap} ${body}`}>
-											<RichText text={page.summary} />
-										</p>
-										<MoreLink
-											to={`/experience/${page.slug}`}
-											className='-mb-2'
-										>
-											Read more<span className='sr-only'> about {page.title}</span>
-										</MoreLink>
 									</li>
 								))}
 							</ul>

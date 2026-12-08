@@ -4,6 +4,7 @@ import OnThisPage from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import TextLinks from "../components/page/TextLinks";
 import MetaDot from "../components/page/MetaDot";
+import RowHover, { rowLink, rowList } from "../components/page/RowHover";
 import { h2, headingGap, meta, tag, titleGap } from "../components/page/styles";
 import projects from "../data/projects.json";
 import { projectLinks } from "./projectLinks";
@@ -15,7 +16,10 @@ import { projectLinks } from "./projectLinks";
 // Fields the rows can show once the data has them (content time; data files
 // are not edited before then): "year", "team" (e.g. "team of 3"), "line"
 // (the one-line text). Until a project has "line", its old text shows.
-type Extra = { year?: string | number; team?: string; line?: string };
+// "thumb": a picture for the list only, when "image" doesn't fit 16:10 (a
+// wide figure, padded so the whole of it shows); the project page keeps
+// "image".
+type Extra = { year?: string | number; team?: string; line?: string; thumb?: string };
 
 // How many tools the meta line names; the project page lists them all.
 const STACK_IN_LIST = 4;
@@ -48,12 +52,10 @@ export default function Projects() {
 			    slot, so the left edge of the text never moves. The row is a short
 			    index entry; the full text is on the project page. Newest first once
 			    projects have a "year"; until then, the order of projects.json. */}
-			{/* 3px more than sectionList (48px): the hover box reaches 16px past
-			    each row, so the boxes need a little more air between them. */}
-			<ul className={`${titleGap} space-y-[3.1875rem]`}>
+			<ul className={`${titleGap} ${rowList}`}>
 				{newestFirst.map((project) => {
 					const hasPage = "page" in project && project.page;
-					const { year, team, line } = project as Extra;
+					const { year, team, line, thumb } = project as Extra;
 					// Meta line parts (see the row below); the type is the badge.
 					const metaParts = [
 						year,
@@ -62,7 +64,7 @@ export default function Projects() {
 					].filter(Boolean);
 					const picture = project.image ? (
 						<img
-							src={project.image}
+							src={thumb ?? project.image}
 							alt=''
 							loading='lazy'
 							className='aspect-[16/10] w-full rounded-md object-cover object-top'
@@ -91,17 +93,8 @@ export default function Projects() {
 							id={project.id}
 							className='group relative isolate sm:grid sm:grid-cols-[13rem_1fr] sm:grid-rows-[auto_1fr] sm:gap-x-6'
 						>
-							{/* Hover background: past the row's edges (same box as the
-							    link's focus ring), behind the content (-z-10 inside the
-							    row's own layer, `isolate`). Only rows with a page.
-							    No border: a soft glow in the accent (radial gradient) from
-							    the top-left corner, by the picture, fading into the fill. */}
-							{hasPage && (
-								<div
-									aria-hidden='true'
-									className='absolute -inset-3 -z-10 rounded-xl bg-[radial-gradient(ellipse_at_top_left,color-mix(in_oklab,var(--color-accent-300)_55%,transparent),transparent_65%),linear-gradient(#efede8,#efede8)] opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:-inset-4 dark:bg-[radial-gradient(ellipse_at_top_left,color-mix(in_oklab,var(--color-accent-500)_30%,transparent),transparent_65%),linear-gradient(#222226,#222226)]'
-								/>
-							)}
+							{/* Hover background (RowHover); only rows with a page. */}
+							{hasPage && <RowHover />}
 							{/* Phones: the picture above, 24px over the title, so the title sits
 							    closer to its own text (16px) than to the picture (spacing rule). */}
 							<div className='mb-6 sm:col-start-1 sm:row-start-1 sm:mb-0'>{picture}</div>
@@ -111,7 +104,7 @@ export default function Projects() {
 										{hasPage ? (
 											<Link
 												to={`/projects/${project.id}`}
-												className="focus-visible:outline-none after:absolute after:-inset-3 after:rounded-xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-accent-600 sm:after:-inset-4 dark:focus-visible:after:outline-accent-400"
+												className={rowLink}
 											>
 												{project.title}
 											</Link>
