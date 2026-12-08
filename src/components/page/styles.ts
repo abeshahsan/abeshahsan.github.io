@@ -31,6 +31,10 @@ export const titleGap = "mt-8";
 export const sectionGap = "mt-12";
 export const sectionList = "space-y-12";
 export const accentLink = "text-accent-700 hover:underline dark:text-accent-400";
+// Badge (project type on Projects, 2026-12-08): a label, not a link, so no
+// accent and no hover; page background with a soft border.
+export const tag =
+	"inline-flex items-center rounded-full border border-grey-200 px-2.5 py-0.5 text-xs font-medium text-grey-600 dark:border-grey-700 dark:text-grey-400";
 // Link pill (Live, Code, CV): accent tint, always visible (picked 2026-12-03).
 export const pill =
 	"inline-flex items-center rounded-full bg-accent-100 px-3 py-1 text-sm font-medium text-accent-800 hover:bg-accent-200 dark:bg-accent-950 dark:text-accent-300 dark:hover:bg-accent-900";

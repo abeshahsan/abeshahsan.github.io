@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" font-family="Geist, 'Segoe UI', system-ui, sans-serif">
+	<!-- Illustration (not a screenshot), drawn in code 2026-12-08 until real
+	     captures exist: the journal list, then an entry open in the rich-text
+	     editor. Privacy shows as the lock in the header and the encrypted
+	     backup chip. Site colours. -->
+	<rect width="1600" height="1000" fill="#eef2ff"/>
+	<circle cx="1320" cy="160" r="300" fill="#e0e7ff"/>
+	<circle cx="260" cy="900" r="260" fill="#e0e7ff"/>
+
+	<!-- Phone 1: the journal -->
+	<rect x="380" y="90" width="400" height="820" rx="56" fill="#18181b"/>
+	<rect x="394" y="104" width="372" height="792" rx="44" fill="#fff"/>
+	<text x="422" y="192" font-size="36" font-weight="700" fill="#18181b">Journal</text>
+	<text x="422" y="226" font-size="20" fill="#71717b">December</text>
+	<path d="M718 176 v-8 a12 12 0 0 1 24 0 v8" fill="none" stroke="#4f39f6" stroke-width="5" stroke-linecap="round"/>
+	<rect x="710" y="174" width="40" height="30" rx="6" fill="#4f39f6"/>
+
+	<rect x="412" y="258" width="336" height="150" rx="20" fill="#eef2ff"/>
+	<text x="436" y="298" font-size="18" font-weight="600" fill="#432dd7">Mon, 8 Dec</text>
+	<g fill="#a3b3ff">
+		<rect x="436" y="318" width="280" height="12" rx="6"/>
+		<rect x="436" y="342" width="250" height="12" rx="6"/>
+		<rect x="436" y="366" width="150" height="12" rx="6"/>
+	</g>
+
+	<rect x="412" y="426" width="336" height="150" rx="20" fill="#f4f4f5"/>
+	<text x="436" y="466" font-size="18" font-weight="600" fill="#3f3f46">Sat, 6 Dec</text>
+	<g fill="#d4d4d8">
+		<rect x="436" y="486" width="270" height="12" rx="6"/>
+		<rect x="436" y="510" width="284" height="12" rx="6"/>
+		<rect x="436" y="534" width="190" height="12" rx="6"/>
+	</g>
+
+	<rect x="412" y="594" width="336" height="150" rx="20" fill="#f4f4f5"/>
+	<text x="436" y="634" font-size="18" font-weight="600" fill="#3f3f46">Thu, 4 Dec</text>
+	<g fill="#d4d4d8">
+		<rect x="436" y="654" width="284" height="12" rx="6"/>
+		<rect x="436" y="678" width="220" height="12" rx="6"/>
+		<rect x="436" y="702" width="240" height="12" rx="6"/>
+	</g>
+
+	<rect x="412" y="806" width="236" height="46" rx="23" fill="#f4f4f5"/>
+	<path d="M440 841 h28 a9 9 0 0 0 0 -18 a13 13 0 0 0 -24 -3 a8 8 0 0 0 -4 21 z" fill="none" stroke="#4f39f6" stroke-width="3.5" stroke-linejoin="round"/>
+	<text x="490" y="836" font-size="17" font-weight="500" fill="#3f3f46">Encrypted backup</text>
+	<circle cx="708" cy="829" r="36" fill="#4f39f6"/>
+	<path d="M708 813 v32 M692 829 h32" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+
+	<!-- Phone 2: the entry, open in the editor -->
+	<rect x="820" y="90" width="400" height="820" rx="56" fill="#18181b"/>
+	<rect x="834" y="104" width="372" height="792" rx="44" fill="#fff"/>
+	<path d="M872 162 l-12 12 l12 12" fill="none" stroke="#3f3f46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+	<text x="892" y="181" font-size="20" font-weight="600" fill="#18181b">Mon, 8 Dec</text>
+	<path d="M1112 174 l6 6 l12 -13" fill="none" stroke="#71717b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+	<text x="1178" y="181" text-anchor="end" font-size="16" fill="#71717b">Saved</text>
+
+	<!-- Entry: a heading, a paragraph with a bold and an italic word, a list,
+	     a paragraph being written (cursor) -->
+	<rect x="862" y="236" width="230" height="22" rx="11" fill="#3f3f46"/>
+	<g fill="#d4d4d8">
+		<rect x="862" y="290" width="70" height="12" rx="6"/>
+		<rect x="1010" y="290" width="168" height="12" rx="6"/>
+		<rect x="862" y="314" width="200" height="12" rx="6"/>
+		<rect x="1132" y="314" width="46" height="12" rx="6"/>
+		<rect x="862" y="338" width="236" height="12" rx="6"/>
+	</g>
+	<rect x="940" y="288" width="62" height="16" rx="8" fill="#71717b"/>
+	<rect x="1070" y="314" width="54" height="12" rx="6" fill="#a3b3ff"/>
+
+	<g fill="#4f39f6">
+		<circle cx="868" cy="398" r="5"/>
+		<circle cx="868" cy="430" r="5"/>
+		<circle cx="868" cy="462" r="5"/>
+	</g>
+	<g fill="#d4d4d8">
+		<rect x="884" y="392" width="210" height="12" rx="6"/>
+		<rect x="884" y="424" width="250" height="12" rx="6"/>
+		<rect x="884" y="456" width="170" height="12" rx="6"/>
+	</g>
+
+	<g fill="#d4d4d8">
+		<rect x="862" y="512" width="316" height="12" rx="6"/>
+		<rect x="862" y="536" width="290" height="12" rx="6"/>
+		<rect x="862" y="560" width="160" height="12" rx="6"/>
+	</g>
+	<rect x="1030" y="552" width="3" height="28" rx="1.5" fill="#4f39f6"/>
+
+	<!-- Formatting toolbar -->
+	<rect x="852" y="800" width="336" height="60" rx="16" fill="#f4f4f5"/>
+	<rect x="862" y="810" width="44" height="40" rx="10" fill="#e0e7ff"/>
+	<g font-size="22" text-anchor="middle" fill="#3f3f46">
+		<text x="884" y="838" font-weight="700" fill="#432dd7">B</text>
+		<text x="938" y="838" font-style="italic" font-family="Georgia, serif">I</text>
+		<text x="992" y="838" text-decoration="underline">U</text>
+		<text x="1100" y="838" font-weight="700">H</text>
+	</g>
+	<g fill="#3f3f46">
+		<circle cx="1036" cy="822" r="3"/><circle cx="1036" cy="830" r="3"/><circle cx="1036" cy="838" r="3"/>
+		<rect x="1044" y="820" width="14" height="4" rx="2"/><rect x="1044" y="828" width="14" height="4" rx="2"/><rect x="1044" y="836" width="14" height="4" rx="2"/>
+	</g>
+	<text x="1156" y="860" text-anchor="middle" font-size="44" font-weight="700" font-family="Georgia, serif" fill="#3f3f46">“</text>
+</svg>

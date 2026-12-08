@@ -1,13 +1,14 @@
 [
 	{
 		"id": "inner-voices",
+		"page": true,
 		"title": "Inner Voices: Private Digital Journal",
 		"category": "Mobile",
 		"description": "A secure, private digital journal app that provides a safe space for personal thoughts and reflections. It prioritizes privacy through local PIN and biometric app locking. The app features rich text editing, offline-first storage for writing and reading entries without internet, and end-to-end encrypted cloud backups to the user's Google Drive. It includes smart sync monitoring to show local vs. cloud status, along with dynamic theming (light, dark, system) for a smooth, intuitive experience across devices.",
 		"stack": ["Flutter", "BLoC", "Realm DB", "GDrive API", "Biometric", "E2E Encryption", "Local Storage"],
 		"github": "https://github.com/abeshahsan/innervoices",
 		"demo": null,
-		"image": null
+		"image": "/images/projects/inner-voices.svg"
 	},
 	{
 		"id": "playclassix",
@@ -19,60 +20,66 @@
 		"stack": ["Next.js", "TypeScript", "Tailwind", "Zustand", "Pusher", "Upstash Redis"],
 		"github": "https://github.com/abeshahsan/playclassix",
 		"demo": "https://playclassix.vercel.app/",
-		"image": "https://playclassix.vercel.app/assets/social/og-image-1200x630.webp"
+		"image": "/images/projects/playclassix.png"
 	},
 	{
 		"id": "vs-leet",
+		"page": true,
 		"title": "VS-Leet: LeetCode in VS Code",
 		"category": "Desktop",
 		"description": "Streamline DSA practice by ditching browser tabs: This VS Code extension lets you browse, filter, code, test, and submit LeetCode problems—all in your IDE. No more context-switching; just crush interviews with real-time feedback.\n\nKey features:\n- Browse & Filter: Sidebar for problems by difficulty (Easy/Medium/Hard) and tags.\n- Code & Test: Editor support for C++, Java, Python, JS, TS+; instant test runs with verdicts.\n- Submit Seamlessly: Direct LeetCode submission and status tracking; auto-save solutions.\n- Easy Setup: One-time login via automated Chromium; persistent sessions.\n\nBuilt with React, Javascript, and Playwright for smooth webview integration. Handles any LeetCode language, though premium features are out of scope.\n\nImpact: Speeds up grinding 2x by keeping everything in-editor—perfect for bootcamps or daily LeetCode streaks.\n\nLearnings:\n- Extension APIs and webviews for embedded UIs.\n- Automating auth with Playwright.\n- Balancing real-time ML/DSA tools with server dependencies.",
 		"stack": ["Javascript", "React", "Node.js", "Playwright", "TailwindCSS", "VS Code Extension"],
 		"github": "https://github.com/abeshahsan/VS-Leet",
 		"demo": null,
-		"image": null
+		"image": "/images/projects/vs-leet.png"
 	},
 	{
 		"id": "end-to-end-semantic-segmentation",
+		"page": true,
 		"title": "End-to-End Semantic Segmentation",
 		"category": "ML",
 		"description": "Crafting a user-friendly web app for instant semantic segmentation: Upload an image, pick a model tier (Fastest: SegFormer; Moderate: DeepLabV3; Most Accurate: Mask2Former), and get masks back—powered by Hugging Face Transformers in a PyTorch backend.\n\nCurrent setup:\n- Frontend: React/TypeScript UI for uploads and tier selection.\n- Backend: API endpoints for inference, with batching and GPU support.\n- Extras: Training notebooks for custom fine-tuning.\n\nLocal run: npm start + python app.py. Sub-5s inference on moderate; deploying to Vercel next for AR/design prototypes.\n\nLearnings:\n- Full-stack ML deployment (React + PyTorch).\n- Model trade-offs: speed vs. precision.\n- Iterative prototyping to production.",
 		"stack": ["React", "TypeScript", "PyTorch", "Transformers", "Flask", "SegFormer", "Mask2Former", "DeepLabV3"],
 		"github": "https://github.com/abeshahsan/end-to-end-semantic-segmentation",
 		"demo": null,
-		"image": null
+		"image": "/images/projects/end-to-end-semantic-segmentation.png"
 	},
 	{
 		"id": "semantic-segmentation-from-scratch",
+		"page": true,
 		"title": "Semantic Segmentation from Scratch",
 		"category": "ML",
 		"description": "Diving deep into encoder-decoder architectures, I built and trained U-Net and DeepLabV3+ semantic segmentation models from scratch in PyTorch—all on my personal PC. Targeted Carvana (binary car masking) and Cityscapes (multi-class urban scenes) datasets to tackle image editing and autonomous driving challenges.\n\nCore builds:\n- Architectures: U-Net with skip connections for edge precision; DeepLabV3+ with ASPP on ResNet-50 for multi-scale context.\n- Pipeline: Custom loaders, augmentations, and GPU-efficient training scripts.\n- Tools: Mask overlays, metric plots (pixel accuracy, mIoU), and Jupyter notebooks for prototyping.\n\nModels hit strong baselines: U-Net nailed Carvana boundaries; DeepLabV3+ boosted Cityscapes context. Great for educational ML on consumer hardware.\n\nLearnings:\n- End-to-end PyTorch pipelines and dataset handling.\n- Visualization for debugging segmentation.\n- Reproducible experiments under constraints.",
 		"stack": ["PyTorch", "NumPy", "Matplotlib", "Jupyter", "U-Net", "DeepLabV3+"],
 		"github": "https://github.com/abeshahsan/semantic-segmentation-from-scratch",
 		"demo": null,
-		"image": null
+		"image": "/images/projects/semantic-segmentation-from-scratch.png"
 	},
 	{
 		"id": "sign-tutor-ai",
+		"page": true,
 		"title": "Sign Tutor AI: Gamified Sign Language Learner",
 		"category": "ML",
 		"description": "An AI-powered desktop tutor that makes learning sign language fun and interactive—using YOLOv5 for real-time hand sign detection via webcam, with gamified challenges, scoring, and progress tracking in a sleek PyQt6 interface.\n\nCore features:\n- Real-Time Detection: Captures and analyzes signs on-the-fly, providing instant feedback.\n- Interactive Games: Random sign challenges; practice until 15 correct detections, with hints for tricky ones.\n- Modular Design: Clean architecture with separate threads for video processing, model inference, and UI—ensuring smooth performance.\n- Extensible UI: Custom widgets for branding, progress bars, controls, and video feed overlays.\n\nBuilt for accessibility, it runs locally with minimal setup. Early tests show responsive inference on standard hardware, ideal for self-paced learning.\n\nLearnings:\n- Integrating CV models (YOLOv5/Torch) into desktop apps (PyQt6).\n- Threading for real-time UI without lag.\n- SOLID principles for maintainable ML prototypes.",
 		"stack": ["PyQt6", "PyTorch", "YOLOv5", "OpenCV", "NumPy"],
 		"github": "https://github.com/abeshahsan/Sign-Tutor-AI",
 		"demo": null,
-		"image": null
+		"image": "/images/projects/sign-tutor-ai.svg"
 	},
 	{
 		"id": "photo-wizard",
+		"page": true,
 		"title": "Photo Wizard",
 		"category": "Desktop",
 		"description": "Fully-featured desktop image editor built entirely from scratch using **pure NumPy**—no OpenCV or PIL dependencies.\n\nCapabilities:\n- Comprehensive toolkit: crop, resize, blur, sharpen, exposure\n- Advanced controls: brightness, contrast, saturation, warmth\n- Geometric transforms and custom filter creation\n- Demonstrates deep understanding of **image processing algorithms**",
 		"stack": ["NumPy", "PyQt6"],
 		"github": "https://github.com/abeshahsan/Photo-Wizard",
 		"demo": null,
-		"image": null
+		"image": "/images/projects/photo-wizard.png"
 	},
 	{
 		"id": "tilawah",
+		"hidden": true,
 		"title": "Tilawah",
 		"category": "Web",
 		"description": "Feature-rich **single-page application** for streaming Quran recitations from renowned Qaris worldwide.\n\nHighlights:\n- Seamless audio playback with resume capability\n- Intelligent search (by Surah or Qari)\n- Favorites system and playlist management\n- Built using **vanilla JavaScript** patterns with EJS and jQuery",
@@ -83,6 +90,7 @@
 	},
 	{
 		"id": "ibadah",
+		"hidden": true,
 		"title": "Ibadah: Muslim Prayer & Ibadah Tracker",
 		"category": "Web",
 		"description": "A web app for practicing Muslims to track daily ibadah (worship acts) like prayers and reflections—built as a team lab project in Node.js/Express. Integrates Aladhan API for accurate prayer times, with user dashboards for logging and progress visualization.\n\nKey features:\n- Activity Tracking: Log prayers, Quran readings, and deeds with timestamps and notes.\n- Prayer Alerts: Real-time notifications via API-synced schedules.\n- Modular Backend: Routes for auth/users, EJS views for dynamic rendering, MySQL for persistent data.\n- Frontend Polish: jQuery-driven interactions and responsive CSS for mobile-friendly use.\n\nCollaborative build emphasizing clean code and OOD principles; runs locally or deployable to Heroku.\n\nLearnings:\n- Full-stack development with Express and databases.\n- API integrations for real-world data.\n- Team workflows in agile software labs.",
