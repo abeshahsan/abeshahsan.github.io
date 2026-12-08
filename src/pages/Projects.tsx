@@ -114,10 +114,12 @@ export default function Projects() {
 									</h2>
 									<span className={`mt-1 shrink-0 ${tag}`}>{project.category}</span>
 								</div>
-								{/* Smaller than page text (an index entry, not reading text);
-								    four lines at most (the row is as tall as the picture and the
-								    links under it); the rest is on the project page. */}
-								<p className={`${headingGap} text-sm leading-relaxed line-clamp-4`}>
+								{/* Smaller than page text (an index entry, not reading text).
+								    From md: four lines at most (the row is as tall as the picture
+								    and the links under it). Below md: the whole text. Phones have
+								    the picture above, so no height to keep; at 640-767 px the text
+								    column is too narrow for four lines. */}
+								<p className={`${headingGap} text-sm leading-relaxed md:line-clamp-4`}>
 									{line ?? firstParagraph(project.description).replace(/\*\*/g, "")}
 								</p>
 								{/* Meta line: year, team and the main tools, split by a small

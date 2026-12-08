@@ -1,6 +1,7 @@
 [
 	{
 		"id": "inner-voices",
+		"line": "A private journal for your phone. Entries are written in a rich-text editor and kept on the device, so it works without internet, and the app is locked with a PIN or your fingerprint. For backup, entries are encrypted before they leave the phone and saved to your own Google Drive.",
 		"page": true,
 		"title": "Inner Voices: Private Digital Journal",
 		"category": "Mobile",
@@ -12,6 +13,7 @@
 	},
 	{
 		"id": "playclassix",
+		"line": "Classic games to play with a friend in the browser. One player starts a game of Memory Match and shares the link, the other joins, and both see every move as it happens. No sign-up, and it keeps your wins and losses against each friend.",
 		"page": true,
 		"title": "PlayClassix — Classic Online Games for Everyone",
 		"shortTitle": "PlayClassix",
@@ -24,6 +26,7 @@
 	},
 	{
 		"id": "vs-leet",
+		"line": "LeetCode inside VS Code. The sidebar lists the problems, with filters by difficulty and topic, and a problem opens beside a solution file in your language. Run the test cases and submit from the editor; the verdict, runtime and memory show right there.",
 		"page": true,
 		"title": "VS-Leet: LeetCode in VS Code",
 		"category": "Desktop",
@@ -35,6 +38,7 @@
 	},
 	{
 		"id": "end-to-end-semantic-segmentation",
+		"line": "A web app that labels every pixel of a photo. Upload a picture, and it returns a mask that marks the road, the people, the sky and the rest, shown next to the photo or blended over it. It runs a ready-made SegFormer model behind a FastAPI server.",
 		"page": true,
 		"title": "End-to-End Semantic Segmentation",
 		"category": "ML",
@@ -46,6 +50,7 @@
 	},
 	{
 		"id": "semantic-segmentation-from-scratch",
+		"line": "U-Net and DeepLabV3+, built from scratch in PyTorch and trained on a personal PC. Given a street photo, they label every pixel as one of the 19 classes of the Cityscapes dataset: road, car, person, building and so on. The notebooks show each prediction next to the correct labels.",
 		"page": true,
 		"title": "Semantic Segmentation from Scratch",
 		"category": "ML",
@@ -58,6 +63,7 @@
 	},
 	{
 		"id": "sign-tutor-ai",
+		"line": "A desktop app that teaches six everyday signs: hello, yes, no, please, thank you and I love you. It shows how to make a sign, you make it in front of the webcam, and a YOLOv5 model checks if you got it right, with a score as you go.",
 		"page": true,
 		"title": "Sign Tutor AI: Gamified Sign Language Learner",
 		"category": "ML",
@@ -69,6 +75,7 @@
 	},
 	{
 		"id": "photo-wizard",
+		"line": "A desktop photo editor. It crops, rotates and mirrors; adjusts brightness, contrast, saturation, exposure and warmth; blurs and sharpens; and applies filters, including ones you make and save yourself. Every edit is written by hand with NumPy, without an image library.",
 		"page": true,
 		"title": "Photo Wizard",
 		"category": "Desktop",
