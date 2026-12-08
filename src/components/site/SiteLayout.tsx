@@ -8,13 +8,13 @@ import { isActive, pageList } from "./isActive";
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
 
+
 // Shared frame for every page, top to bottom:
 //   Navbar: h-16 (4rem), stays in place. Every page, lined up with the page.
 //   Sidebar (left): the overview of me; and the page (right). The sidebar
 //     stays in place under the navbar while the page scrolls; it scrolls on
 //     its own if taller than the screen.
-// Wide screens (xl, 1280px+): a third column on the right for "On this
-//   page" (the current page's sections).
+// Wide screens (xl, 1280px+): a wider frame, still two columns.
 //   Footer: full width, its own background, at the very bottom. On short
 //     pages the middle part grows so the footer still sits at the bottom of
 //     the screen.
@@ -27,7 +27,9 @@ export default function SiteLayout() {
 	const { pathname, hash, key } = useLocation();
 	const navigationType = useNavigationType();
 	const lastEntry = useRef<{ key: string; path: string } | null>(null);
-	const [tocSlot, setTocSlot] = useState<HTMLElement | null>(null);
+	// Wide screens: the Projects list may use the page's full width; text pages
+	// keep 44rem lines.
+	const widePage = pathname === "/projects";
 
 	// A new page starts at the top (or at its #section, if the link has one).
 	// Back/forward ("POP", also the first load) is left to the browser, which
@@ -72,7 +74,7 @@ export default function SiteLayout() {
 			    sidebar to the page itself. Shows in the navbar row, over the
 			    monogram (same columns as the navbar), and covers it fully. */}
 			<div className='pointer-events-none fixed inset-x-0 top-0 z-20'>
-				<div className='mx-auto flex h-16 max-w-5xl items-center px-6 xl:max-w-[80rem]'>
+				<div className='mx-auto flex h-16 max-w-5xl items-center px-6 xl:max-w-[72rem] xl:px-8'>
 					<a
 						href='#content'
 						// Move focus without adding #content to the address.
@@ -132,7 +134,12 @@ export default function SiteLayout() {
 					<Sidebar variant='menu' />
 				</div>
 			</div>
-			<div className='mx-auto w-full max-w-5xl flex-1 px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-x-16 xl:max-w-[80rem] xl:grid-cols-[13rem_minmax(0,44rem)_12rem]'>
+			{/* Two columns, the frame centred on the screen (2026-12-08, preview;
+			    GitHub's profile page as the example): no "On this page" column,
+			    the pages are short lists. Wide screens (xl): 72rem frame, sidebar
+			    15rem, page 48rem; text pages keep 44rem lines, the Projects list
+			    uses the full 48rem. */}
+			<div className='mx-auto w-full max-w-5xl flex-1 px-6 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-x-16 xl:max-w-[72rem] xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-x-20 xl:px-8'>
 				<Sidebar />
 				{/* id + tabIndex: the skip link's target; focus lands here, so the
 				    next Tab is the first link in the page. scroll-mt: clear of the
@@ -140,7 +147,9 @@ export default function SiteLayout() {
 				<main
 					id='content'
 					tabIndex={-1}
-					className='max-w-[44rem] scroll-mt-16 pt-6 pb-20 outline-none'
+					className={`w-full max-w-[44rem] scroll-mt-16 pt-6 pb-20 outline-none ${
+						widePage ? "xl:max-w-none" : ""
+					}`}
 				>
 					{/* key: a new wrapper on each page, so the fade-in plays again
 					    and a page that failed (ErrorBoundary) doesn't stay failed. */}
@@ -149,18 +158,12 @@ export default function SiteLayout() {
 						className='animate-page-in'
 					>
 						<ErrorBoundary fallback={<PageError />}>
-							<Outlet context={tocSlot} />
+							{/* No "On this page" column any more (2026-12-08); the
+							    component stays (OnThisPage.tsx, switched off). */}
+							<Outlet context={null} />
 						</ErrorBoundary>
 					</div>
 				</main>
-				{/* Right column, wide screens only: "On this page" fills it on pages
-				    that have one (components/page/OnThisPage.tsx). Empty elsewhere, so
-				    the page stays in the same place on every page. A plain div, not an
-				    aside: the "On this page" nav inside is the landmark (step 6). */}
-				<div
-					ref={setTocSlot}
-					className='hidden pt-6 xl:sticky xl:top-16 xl:block xl:max-h-[calc(100vh-4rem)] xl:self-start xl:overflow-y-auto xl:pb-6'
-				/>
 			</div>
 			<Footer />
 		</div>

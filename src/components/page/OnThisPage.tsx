@@ -5,6 +5,7 @@ import { useOutletContext } from "react-router-dom";
 
 export type TocItem = { id: string; label: string; sub?: boolean };
 
+const SHOWN = false;
 const NAVBAR = 64;
 const wide = () => window.matchMedia("(min-width: 1280px)").matches;
 // Space between the top of the screen and a section after a jump: the navbar
@@ -128,7 +129,11 @@ export default function OnThisPage({ page, items }: { page: string; items: TocIt
 		window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
 	};
 
-	if (items.length === 0) return null;
+	// Switched off (2026-12-08): the pages are short lists, so they need no
+	// section list; the frame has two columns now (SiteLayout). Kept here in
+	// case a long page needs it again: set SHOWN to true and give SiteLayout
+	// its third column back.
+	if (!SHOWN || items.length === 0) return null;
 	const currentLabel = items.find((item) => item.id === current)?.label;
 
 	// Below xl: the bar. Fixed under the navbar; from lg it covers only the

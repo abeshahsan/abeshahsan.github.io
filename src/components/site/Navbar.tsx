@@ -77,7 +77,7 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 			}`}
 		>
 			{/* Same columns as the page below: empty cell over the sidebar. */}
-			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 lg:grid lg:grid-cols-[13rem_1fr_auto] lg:gap-x-16 xl:max-w-[80rem]'>
+			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 lg:grid lg:grid-cols-[13rem_1fr_auto] lg:gap-x-16 xl:max-w-[72rem] xl:grid-cols-[15rem_minmax(0,1fr)_auto] xl:gap-x-20 xl:px-8'>
 				<span className='hidden md:block'>
 					{/* Monogram over the sidebar column, links home (D4, picked 2026-12-03). */}
 					<Link
@@ -121,6 +121,8 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 				</div>
 				<nav
 					aria-label='Pages'
+					// From lg: starts at the page's left edge (same columns as
+					// SiteLayout's frame), so the links line up with the page.
 					className='hidden md:block'
 				>
 					<ul className='flex gap-x-4 text-sm lg:gap-x-6'>
@@ -145,7 +147,7 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 						})}
 					</ul>
 				</nav>
-				<div className='ml-auto flex items-center gap-x-4 text-sm lg:gap-x-6'>
+				<div className='ml-auto flex items-center gap-x-4 text-sm lg:gap-x-6 xl:justify-end'>
 					{/* CV as a pill with a document icon, like the project links. */}
 					<a
 						href={cvHref}
