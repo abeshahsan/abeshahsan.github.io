@@ -38,6 +38,9 @@
 	--color-paper: #faf9f6;
 	--color-night: #0e0e0f;
 	--color-night-deep: #060606;
+	/* Footer band, light: half a step between grey-100 and grey-200, so it
+	   shows against paper (grey-100 alone barely did; 2026-12-10). */
+	--color-band: oklch(94.5% 0.003 286.3);
 
 	/* Typeface: Geist (picked 2026-12-03 in the design lab), self-hosted from
 	   @fontsource-variable/geist (imported in main.tsx). */

@@ -8,6 +8,8 @@ import { contactLinks, email } from "./links";
 // columns: who I am and the email address; Navigate (the pages); Connect
 // (profiles, icon + name). Under them: ©, the date the site was last built,
 // and Back to top. Phones: the columns stack.
+// Top line + slightly darker band (2026-12-10): the band alone was too close
+// to the page colour; on phones the footer read as part of the page.
 // Not shown: CV (in the navbar), site source (address kept in ./links).
 const link = "hover:text-accent-700 dark:hover:text-accent-400";
 const strong = "font-medium text-grey-900 dark:text-white";
@@ -24,7 +26,7 @@ function backToTop() {
 
 export default function Footer() {
 	return (
-		<footer className='bg-grey-100 text-sm text-grey-600 dark:bg-night-deep dark:text-grey-400'>
+		<footer className='border-t border-grey-200 bg-band text-sm dark:border-grey-800 text-grey-600 dark:bg-night-deep dark:text-grey-400'>
 			<div className='mx-auto max-w-5xl px-6 py-12 xl:max-w-[72rem] xl:px-8'>
 				<div className='grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]'>
 					<div className='space-y-3'>
