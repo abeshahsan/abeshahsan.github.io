@@ -62,7 +62,10 @@ export default function Experience() {
 							// or focused (rowItem). From sm the picture floats left and the text
 							// wraps under it (2026-12-10): a long summary beside a small
 							// picture left an empty area under it. flow-root holds the float.
-							<ul className={`mt-10 ${rowList}`}>
+							// The whole list sits in one faded box, the same border as Home's
+							// Highlights rows (2026-12-10); padding at least the glow's reach
+							// (RowHover -inset-3/-4), so a hovered row stays inside it.
+							<ul className={`mt-10 rounded-xl border border-grey-200/70 p-4 sm:p-6 dark:border-grey-800/70 ${rowList}`}>
 								{pages.work.map((page) => (
 									<li
 										key={page.slug}
