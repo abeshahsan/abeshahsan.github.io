@@ -1,4 +1,5 @@
 import { useParams } from "react-router-dom";
+import Gallery from "../components/page/Gallery";
 import PageHeading from "../components/page/PageHeading";
 import PlainText from "../components/page/PlainText";
 import TextLinks from "../components/page/TextLinks";
@@ -30,8 +31,15 @@ export default function ProjectPage() {
 				className='mt-3'
 			/>
 			{/* From sm: a little narrower than the text (95%, 2026-12-08), left
-			    edge with the text. Phones: full width. */}
-			{project.image && (
+			    edge with the text. Phones: full width. A project with a
+			    "gallery" shows that instead of its single picture. */}
+			{"gallery" in project && project.gallery ? (
+				<Gallery
+					shots={project.gallery}
+					title={project.title}
+					className={titleGap}
+				/>
+			) : project.image && (
 				<img
 					src={project.image}
 					alt={`${project.title}, screenshot`}

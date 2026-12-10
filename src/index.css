@@ -185,6 +185,68 @@ html.theme-switching *::after {
 	transition: none !important;
 }
 
+/* Gallery strip scrollbar (2026-12-10): only the handle, no track or arrows.
+   It shows only when the thumbnails don't fit. Thin (3px) at rest, 6px while
+   the pointer is over the strip, 8px and darker on the handle and while it's
+   held. The bar keeps a fixed 10px of room and the handle is drawn inside it
+   (transparent border), so growing never moves the thumbnails. Touch screens
+   show the bar too (it tells you there is more); you scroll by swiping
+   the strip. Firefox can't style this much; it gets its own thin bar in the same colour.
+   "Over the strip" is a data-hover flag set from JS, not :hover: Chromium
+   does not redraw the bar when the strip's :hover changes, so the size lagged
+   one step behind (stayed wide after leaving, stayed thin after entering). */
+.thin-scroll::-webkit-scrollbar {
+	height: 10px;
+}
+.thin-scroll::-webkit-scrollbar-track,
+.thin-scroll::-webkit-scrollbar-corner {
+	background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-button {
+	display: none;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+	border: solid transparent;
+	border-width: 4px 0 3px;
+	border-radius: 999px;
+	background-clip: padding-box;
+	/* between 300 and 400: a little more contrast at rest (2026-12-10) */
+	background-color: color-mix(in oklch, var(--color-grey-300) 70%, var(--color-grey-400));
+}
+.thin-scroll[data-hover]::-webkit-scrollbar-thumb {
+	border-width: 2px 0 2px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover,
+.thin-scroll::-webkit-scrollbar-thumb:active {
+	border-width: 1px 0 1px;
+	background-color: var(--color-grey-400);
+}
+.dark .thin-scroll::-webkit-scrollbar-thumb {
+	background-color: var(--color-grey-600);
+}
+.dark .thin-scroll::-webkit-scrollbar-thumb:hover,
+.dark .thin-scroll::-webkit-scrollbar-thumb:active {
+	background-color: var(--color-grey-500);
+}
+/* While the strip is dragged with the mouse (Gallery.tsx): a closed hand
+   everywhere in it, over the thumbnails' pointer cursor too, and no text
+   selection. Selection is off only while dragging: off on the strip all the
+   time, Safari left the side arrows stuck in hover after a scrollbar drag. */
+.thin-scroll[data-dragging],
+.thin-scroll[data-dragging] * {
+	cursor: grabbing;
+	user-select: none;
+}
+@supports not selector(::-webkit-scrollbar) {
+	.thin-scroll {
+		scrollbar-width: thin;
+		scrollbar-color: color-mix(in oklch, var(--color-grey-300) 70%, var(--color-grey-400)) transparent;
+	}
+	.dark .thin-scroll {
+		scrollbar-color: var(--color-grey-600) transparent;
+	}
+}
+
 /* T7: no motion at all if the visitor's system asks for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
 	*,

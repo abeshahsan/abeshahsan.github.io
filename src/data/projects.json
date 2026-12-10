@@ -22,7 +22,15 @@
 		"stack": ["Next.js", "TypeScript", "Tailwind", "Zustand", "Pusher", "Upstash Redis"],
 		"github": "https://github.com/abeshahsan/playclassix",
 		"demo": "https://playclassix.vercel.app/",
-		"image": "/images/projects/playclassix.png"
+		"image": "/images/projects/playclassix.png",
+		"gallery": [
+			{ "src": "/images/projects/playclassix/1-home", "caption": "The home page." },
+			{ "src": "/images/projects/playclassix/2-new-game", "caption": "Starting a game of Memory Match: pick Easy, Medium or Hard." },
+			{ "src": "/images/projects/playclassix/3-share-link", "caption": "The host waits for a friend and shares the game link." },
+			{ "src": "/images/projects/playclassix/4-two-screens", "caption": "The same moment on two devices: Abesh on a laptop, a friend on a phone. Each move shows up on the other screen at once." },
+			{ "src": "/images/projects/playclassix/5-turns", "caption": "The turn passes to the other player after a miss; a found pair gives another turn." },
+			{ "src": "/images/projects/playclassix/6-end", "caption": "The end of a game: final scores, and the record against this friend over the session." }
+		]
 	},
 	{
 		"id": "vs-leet",
@@ -83,7 +91,15 @@
 		"stack": ["NumPy", "PyQt6"],
 		"github": "https://github.com/abeshahsan/Photo-Wizard",
 		"demo": null,
-		"image": "/images/projects/photo-wizard.png"
+		"image": "/images/projects/photo-wizard.png",
+		"gallery": [
+			{ "src": "/images/projects/photo-wizard/1-adjust", "caption": "Adjustments: warmth, saturation and contrast raised. Before on the left, after on the right." },
+			{ "src": "/images/projects/photo-wizard/2-adjust-dull", "caption": "A dull photo brightened with the sliders." },
+			{ "src": "/images/projects/photo-wizard/3-blur", "caption": "Blur." },
+			{ "src": "/images/projects/photo-wizard/4-filters", "caption": "Filters: the original photo, Sepia and HighContrast." },
+			{ "src": "/images/projects/photo-wizard/5-own-filter", "caption": "Making a filter: give it a name and values, and it joins the list." },
+			{ "src": "/images/projects/photo-wizard/6-crop", "caption": "Crop, with mirror and rotate." }
+		]
 	},
 	{
 		"id": "tilawah",
