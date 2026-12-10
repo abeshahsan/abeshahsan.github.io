@@ -12,8 +12,16 @@
 //
 // All routes come from src/data/pages.json and src/data/projects.json, the
 // same files the router uses.
+//
+// Each file also gets its page as HTML inside #root, made by the app itself
+// (src/entry-server.tsx, built to dist-ssr/ just before this runs). The page
+// shows, and its pictures start loading, before the app's code has arrived;
+// the app then takes the HTML over (src/main.tsx). If a page can't be made
+// this way, its file keeps an empty #root (the app draws it in the browser, as
+// before) and the build says so.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const site = "https://abeshahsan.github.io";
 const pages = JSON.parse(readFileSync("src/data/pages.json", "utf8"));
@@ -27,6 +35,20 @@ const routes = [
 
 const dist = "dist";
 const html = readFileSync(join(dist, "index.html"), "utf8");
+const { render } = await import(pathToFileURL(join("dist-ssr", "entry-server.js")).href);
+
+const root = '<div id="root"></div>';
+if (!html.includes(root)) throw new Error(`index.html: ${root} not found`);
+function withPage(page, url) {
+	try {
+		// A function, so a "$" in the page text is taken as it is.
+		const body = render(url);
+		return page.replace(root, () => `<div id="root">${body}</div>`);
+	} catch (error) {
+		console.warn(`route page: ${url} not built as HTML (${error.message}); the browser draws it`);
+		return page;
+	}
+}
 
 const canonical = /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/;
 const ogUrl = /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/;
@@ -34,9 +56,9 @@ if (!canonical.test(html) || !ogUrl.test(html)) {
 	throw new Error("index.html: canonical link or og:url not found");
 }
 
-for (const route of routes) {
-	const url = `${site}${route}/`;
-	const page = html
+for (const route of ["/", ...routes]) {
+	const url = `${site}${route === "/" ? "" : route}/`;
+	const page = withPage(html, route === "/" ? "/" : `${route}/`)
 		.replace(canonical, `<link rel="canonical" href="${url}" />`)
 		.replace(ogUrl, `<meta property="og:url" content="${url}" />`);
 	const dir = join(dist, route);
@@ -45,7 +67,8 @@ for (const route of routes) {
 	console.log(`route page: ${route}`);
 }
 
-const notFound = html
+// Any address without a page; the router shows "Page not found" for it.
+const notFound = withPage(html, "/__no-such-page__/")
 	.replace(canonical, `<meta name="robots" content="noindex" />`)
 	.replace(ogUrl, "");
 writeFileSync(join(dist, "404.html"), notFound);

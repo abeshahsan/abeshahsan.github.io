@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { FiFileText, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
@@ -53,9 +53,17 @@ function switchTheme(button: HTMLElement, current: string, toggle: () => void) {
 
 type Props = { menuOpen: boolean; onToggleMenu: () => void };
 
+const noChange = () => () => {};
+
 export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 	const { pathname } = useLocation();
 	const { theme, toggleTheme } = useTheme();
+	// The pages are built as HTML ahead (scripts/write-route-pages.js), without
+	// knowing the visitor's theme. Until the app takes over that HTML, the label
+	// says what the built page says; the icon is picked by CSS (html.dark, set
+	// by index.html before anything shows), so it is right from the start.
+	const started = useSyncExternalStore(noChange, () => true, () => false);
+	const nextLabel = started && theme === "dark" ? "Light theme" : "Dark theme";
 
 	// T4: a thin line under the bar once the page is scrolled, so the bar
 	// separates from the text sliding under it. None at the top of the page.
@@ -167,8 +175,8 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 							setSwapped(true);
 							switchTheme(event.currentTarget, theme, toggleTheme);
 						}}
-						aria-label={theme === "light" ? "Dark theme" : "Light theme"}
-						title={theme === "light" ? "Dark theme" : "Light theme"}
+						aria-label={nextLabel}
+						title={nextLabel}
 						className='-m-2 p-2 text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white'
 					>
 						{/* key: a new icon on each swap, so the turn-in plays again (T5). */}
@@ -176,17 +184,14 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 							key={theme}
 							className={swapped ? "block animate-icon-in" : "block"}
 						>
-							{theme === "light" ? (
-								<FiMoon
-									className='h-5 w-5'
-									aria-hidden='true'
-								/>
-							) : (
-								<FiSun
-									className='h-5 w-5'
-									aria-hidden='true'
-								/>
-							)}
+							<FiMoon
+								className='block h-5 w-5 dark:hidden'
+								aria-hidden='true'
+							/>
+							<FiSun
+								className='hidden h-5 w-5 dark:block'
+								aria-hidden='true'
+							/>
 						</span>
 					</button>
 				</div>

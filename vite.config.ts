@@ -35,7 +35,9 @@ function preloadFont(): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
+// isSsrBuild: the second build, of src/entry-server.tsx, which writes the pages
+// as HTML ahead (package.json "build", scripts/write-route-pages.js).
+export default defineConfig(({ isSsrBuild }) => ({
 	base: '/',
 	// Footer "Last updated": the build time (src/build-info.d.ts).
 	define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString()) },
@@ -43,14 +45,17 @@ export default defineConfig({
 	plugins: [react(), tailwindcss(), images(), preloadFont()],
 	build: {
 		minify: "esbuild",
-		outDir: 'dist',
-		rollupOptions: {
-			output: {
-				manualChunks: {
-					'react-vendor': ['react', 'react-dom'],
+		outDir: isSsrBuild ? "dist-ssr" : "dist",
+		copyPublicDir: !isSsrBuild,
+		rollupOptions: isSsrBuild
+			? {}
+			: {
+					output: {
+						manualChunks: {
+							"react-vendor": ["react", "react-dom"],
+						},
+					},
 				},
-			},
-		},
 		chunkSizeWarningLimit: 600,
 	},
 	resolve: {
@@ -58,5 +63,4 @@ export default defineConfig({
 			"@": path.resolve(__dirname, "./src"),
 		},
 	},
-});
-
+}));

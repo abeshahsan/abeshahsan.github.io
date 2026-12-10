@@ -1,36 +1,7 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "@fontsource-variable/geist";
 import "./index.css";
-import Portfolio from "./Portfolio";
-import { ThemeProvider } from "./context/ThemeProvider";
-import { BrowserRouter } from "react-router-dom";
-import ErrorBoundary from "./components/site/ErrorBoundary";
-
-// Last resort if the site frame itself fails: plain text and plain links (the
-// router may be what broke). Pages that fail are caught in SiteLayout.
-const siteError = (
-	<main className='mx-auto max-w-xl px-6 py-24 text-grey-800 dark:text-grey-200'>
-		<h1 className='text-2xl font-semibold text-grey-900 dark:text-white'>Something went wrong</h1>
-		<p className='mt-6 leading-relaxed'>
-			The site couldn't be shown.{" "}
-			<a
-				href=''
-				className='text-accent-700 underline dark:text-accent-400'
-			>
-				Reload the page
-			</a>{" "}
-			or{" "}
-			<a
-				href='/'
-				className='text-accent-700 underline dark:text-accent-400'
-			>
-				go to the home page
-			</a>
-			.
-		</p>
-	</main>
-);
+import App from "./App";
 
 // Clickable rows (RowHover) on touch screens: the row lights up while a finger
 // is on it, also while that finger scrolls the page, and goes off when it
@@ -95,14 +66,14 @@ document.addEventListener(
 	{ passive: true },
 );
 
-createRoot(document.getElementById("root")!).render(
-	<StrictMode>
-		<ErrorBoundary fallback={siteError}>
-			<BrowserRouter>
-				<ThemeProvider>
-					<Portfolio />
-				</ThemeProvider>
-			</BrowserRouter>
-		</ErrorBoundary>
-	</StrictMode>
-);
+// Built pages arrive with the page already in #root (scripts/write-route-pages.js):
+// the app takes it over instead of drawing it again. In dev, #root is empty.
+// GitHub Pages also serves a page at <page>/index.html. The router doesn't know
+// that address, so it becomes the page's own address first (the HTML served is
+// that page's).
+const { pathname, search, hash } = window.location;
+if (pathname.endsWith("/index.html"))
+	window.history.replaceState(window.history.state, "", pathname.slice(0, -"index.html".length) + search + hash);
+const root = document.getElementById("root")!;
+if (root.hasChildNodes()) hydrateRoot(root, <App />);
+else createRoot(root).render(<App />);

@@ -13,7 +13,9 @@ const link = "hover:text-accent-700 dark:hover:text-accent-400";
 const strong = "font-medium text-grey-900 dark:text-white";
 const profiles = contactLinks.filter((l) => l.label !== "Email");
 // Set when the site is built (vite.config.ts), so it is always right.
-const updated = new Date(__BUILD_DATE__).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+// In UTC, so the page built ahead and the browser show the same month.
+const built = new Date(__BUILD_DATE__);
+const updated = built.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 
 function backToTop() {
 	const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -69,7 +71,7 @@ export default function Footer() {
 				</div>
 				<div className='mt-12 flex flex-wrap items-center justify-between gap-4 text-xs'>
 					<p>
-						© {new Date().getFullYear()} Abesh Ahsan
+						© {built.getUTCFullYear()} Abesh Ahsan
 						<span className='mx-2'>·</span>Last updated {updated}
 					</p>
 					<button
