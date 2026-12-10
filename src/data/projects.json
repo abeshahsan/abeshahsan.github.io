@@ -42,7 +42,15 @@
 		"stack": ["Javascript", "React", "Node.js", "Playwright", "TailwindCSS", "VS Code Extension"],
 		"github": "https://github.com/abeshahsan/VS-Leet",
 		"demo": null,
-		"image": "/images/projects/vs-leet.png"
+		"image": "/images/projects/vs-leet.png",
+		"gallery": [
+			{ "src": "/images/projects/vs-leet/1-list", "caption": "The problem list in the sidebar, with search and filters by difficulty and topic. Problems already solved are marked." },
+			{ "src": "/images/projects/vs-leet/2-problem", "caption": "A problem opens beside its solution file, in the language picked above. Run and Submit sit in the editor's title bar." },
+			{ "src": "/images/projects/vs-leet/3-test-cases", "caption": "The test cases under the problem: the examples to start with, and Add Case for your own." },
+			{ "src": "/images/projects/vs-leet/4-run-failed", "caption": "Run from the editor. The result opens under the first line of the file; for a failed case, it shows the input, the expected answer and the output." },
+			{ "src": "/images/projects/vs-leet/5-run-passed", "caption": "After the fix, all the cases pass." },
+			{ "src": "/images/projects/vs-leet/6-submit-accepted", "caption": "Submit runs all of LeetCode's test cases. The verdict, runtime and memory show in the editor and on the problem page." }
+		]
 	},
 	{
 		"id": "end-to-end-semantic-segmentation",
