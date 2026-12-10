@@ -31,6 +31,10 @@ export default function SiteLayout() {
 	// keep 44rem lines. With or without the end slash: a direct visit or a
 	// refresh comes in as /projects/ (GitHub Pages), a click as /projects.
 	const widePage = pathname.replace(/\/+$/, "") === "/projects";
+	// The fade-in plays on a page change, not on the first page: that one
+	// comes built as HTML and should show at once, not fade in again.
+	const [firstPath, setFirstPath] = useState<string | null>(pathname);
+	if (firstPath !== null && pathname !== firstPath) setFirstPath(null);
 
 	// A new page starts at the top (or at its #section, if the link has one).
 	// Back/forward ("POP", also the first load) is left to the browser, which
@@ -156,7 +160,7 @@ export default function SiteLayout() {
 					    and a page that failed (ErrorBoundary) doesn't stay failed. */}
 					<div
 						key={pathname}
-						className='animate-page-in'
+						className={firstPath === null ? "animate-page-in" : undefined}
 					>
 						<ErrorBoundary fallback={<PageError />}>
 							{/* No "On this page" column any more (2026-12-08); the
