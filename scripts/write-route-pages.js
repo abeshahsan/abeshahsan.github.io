@@ -13,12 +13,12 @@
 // All routes come from src/data/pages.json and src/data/projects.json, the
 // same files the router uses.
 //
-// Each file also gets its page as HTML inside #root, made by the app itself
-// (src/entry-server.tsx, built to dist-ssr/ just before this runs). The page
-// shows, and its pictures start loading, before the app's code has arrived;
-// the app then takes the HTML over (src/main.tsx). If a page can't be made
-// this way, its file keeps an empty #root (the app draws it in the browser, as
-// before) and the build says so.
+// Each file also gets its page as HTML inside #root, and its tab title, made
+// by the app itself (src/entry-server.tsx, built to dist-ssr/ just before
+// this runs). The page shows, and its pictures start loading, before the
+// app's code has arrived; the app then takes the HTML over (src/main.tsx).
+// If a page can't be made this way, its file keeps an empty #root (the app
+// draws it in the browser, as before) and the build says so.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -43,11 +43,18 @@ if (!html.includes(root)) throw new Error(`index.html: ${root} not found`);
 // as HTML shows itself without JavaScript, so the card is left out there
 // (else it would show above the page).
 const noscript = /<noscript>[\s\S]*?<\/noscript>\s*/;
+// The page's own tab title ("Projects · Abesh Ahsan"), as the app sets it.
+const title = /<title>[^<]*<\/title>/;
+if (!title.test(html)) throw new Error("index.html: <title> not found");
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 function withPage(page, url) {
 	try {
-		// A function, so a "$" in the page text is taken as it is.
-		const body = render(url);
-		return page.replace(noscript, "").replace(root, () => `<div id="root">${body}</div>`);
+		// Functions, so a "$" in the page text is taken as it is.
+		const built = render(url);
+		return page
+			.replace(noscript, "")
+			.replace(title, () => `<title>${escape(built.title)}</title>`)
+			.replace(root, () => `<div id="root">${built.html}</div>`);
 	} catch (error) {
 		console.warn(`route page: ${url} not built as HTML (${error.message}); the browser draws it`);
 		return page;
