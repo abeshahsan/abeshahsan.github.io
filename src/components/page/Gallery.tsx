@@ -16,6 +16,21 @@ import { originalOf, webSizes } from "./webSizes";
 export type Shot = { src: string; caption: string };
 
 const MAIN_SIZES = "(min-width: 768px) 610px, 100vw";
+// Phone screenshots (taller than wide; Inner Voices, 2026-12-10): at full
+// width a 1080 x 2400 shot would be about 1560px tall. They keep their shape
+// at a set height instead, centred: 70% of the window, at most 40rem (640px).
+// Their thumbnails are set by height too (96px), not width.
+const TALL_HEIGHT = "h-[min(70vh,40rem)]";
+// The full width behind a tall shot is filled a shade off the page (2026-12-10,
+// you asked; softened the same day): warm ash in light mode, a little lighter
+// than the page in dark mode. The previous/next arrows then sit at the edges
+// of a visible frame, not far out in empty page.
+const TALL_BACKDROP = "rounded-md bg-[#f4f3ef] py-5 dark:bg-[#141416]";
+type Size = { width: number; height: number };
+const isTall = (size: Size) => size.height > size.width;
+// "sizes" for a tall picture shown at a set height: its width at that height.
+const widthAt = (size: Size, height: number) => `${Math.round((height * size.width) / size.height)}px`;
+const mainSizes = (size: Size) => (isTall(size) ? widthAt(size, 640) : MAIN_SIZES);
 const SWIPE_MIN = 40; // px of sideways finger travel that counts as a swipe
 const DRAG_MIN = 5; // px of mouse travel before a press on the strip becomes a drag
 
@@ -86,18 +101,20 @@ export default function Gallery({
 	// file (AVIF or WebP, same width) it will show.
 	useEffect(() => {
 		for (const step of [1, -1]) {
-			const { src, srcSet, avifSet } = shotFiles(shots[(index + step + count) % count].src).main;
+			const main = shotFiles(shots[(index + step + count) % count].src).main;
+			const { src, srcSet, avifSet } = main;
+			const sizes = mainSizes(main);
 			const picture = document.createElement("picture");
 			if (avifSet) {
 				const source = document.createElement("source");
 				source.type = "image/avif";
-				source.sizes = MAIN_SIZES;
+				source.sizes = sizes;
 				source.srcset = avifSet;
 				picture.append(source);
 			}
 			const img = document.createElement("img");
 			picture.append(img);
-			img.sizes = MAIN_SIZES;
+			img.sizes = sizes;
 			if (srcSet) img.srcset = srcSet;
 			img.src = src;
 		}
@@ -143,6 +160,7 @@ export default function Gallery({
 
 	if (count === 0) return null;
 	const shot = shots[index];
+	const main = shotFiles(shot.src).main;
 
 	return (
 		<figure
@@ -160,7 +178,7 @@ export default function Gallery({
 					</button>
 				)}
 				<div
-					className='min-w-0 flex-1'
+					className={`min-w-0 flex-1 ${isTall(main) ? TALL_BACKDROP : ""}`}
 					onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
 					onTouchEnd={(e) => {
 						if (touchX.current === null) return;
@@ -169,10 +187,12 @@ export default function Gallery({
 						if (Math.abs(dx) >= SWIPE_MIN) go(dx < 0 ? 1 : -1);
 					}}>
 					<SizedImg
-						{...shotFiles(shot.src).main}
-						sizes={MAIN_SIZES}
+						{...main}
+						sizes={mainSizes(main)}
 						alt={shot.caption}
-						className='block h-auto w-full rounded-md bg-grey-100 dark:bg-grey-900'
+						className={`block rounded-md bg-grey-100 dark:bg-grey-900 ${
+							isTall(main) ? `mx-auto ${TALL_HEIGHT} w-auto` : "h-auto w-full"
+						}`}
 					/>
 				</div>
 				{count > 1 && (
@@ -205,28 +225,31 @@ export default function Gallery({
 							if (dragged.current) e.stopPropagation();
 						}}
 						className='thin-scroll relative -mx-1 flex gap-2 overflow-x-auto px-1 py-1'>
-						{shots.map((s, i) => (
-							<button
-								key={s.src}
-								type='button'
-								aria-label={`Screenshot ${i + 1}: ${s.caption}`}
-								aria-current={i === index ? "true" : undefined}
-								onClick={() => setIndex(i)}
-								className={`shrink-0 cursor-pointer rounded-md outline-offset-2 ${
-									i === index
-										? "ring-2 ring-accent-600 ring-offset-2 ring-offset-paper dark:ring-accent-400 dark:ring-offset-night"
-										: "opacity-60 hover:opacity-100"
-								}`}>
-								<SizedImg
-									{...shotFiles(s.src).thumb}
-									sizes='88px'
-									alt=''
-									loading='lazy'
-									draggable={false}
-									className='block h-auto w-20 rounded-md sm:w-[5.5rem]'
-								/>
-							</button>
-						))}
+						{shots.map((s, i) => {
+							const thumb = shotFiles(s.src).thumb;
+							return (
+								<button
+									key={s.src}
+									type='button'
+									aria-label={`Screenshot ${i + 1}: ${s.caption}`}
+									aria-current={i === index ? "true" : undefined}
+									onClick={() => setIndex(i)}
+									className={`shrink-0 cursor-pointer rounded-md outline-offset-2 ${
+										i === index
+											? "ring-2 ring-accent-600 ring-offset-2 ring-offset-paper dark:ring-accent-400 dark:ring-offset-night"
+											: "opacity-60 hover:opacity-100"
+									}`}>
+									<SizedImg
+										{...thumb}
+										sizes={isTall(thumb) ? widthAt(thumb, 96) : "88px"}
+										alt=''
+										loading='lazy'
+										draggable={false}
+										className={`block rounded-md ${isTall(thumb) ? "h-24 w-auto" : "h-auto w-20 sm:w-[5.5rem]"}`}
+									/>
+								</button>
+							);
+						})}
 					</div>
 				</div>
 			)}

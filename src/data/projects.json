@@ -9,7 +9,15 @@
 		"stack": ["Flutter", "BLoC", "Realm DB", "GDrive API", "Biometric", "E2E Encryption", "Local Storage"],
 		"github": "https://github.com/abeshahsan/innervoices",
 		"demo": null,
-		"image": "/images/projects/inner-voices.svg"
+		"image": "/images/projects/inner-voices.svg",
+		"gallery": [
+			{ "src": "/images/projects/inner-voices/1-lock", "caption": "The app opens locked: enter the PIN, or use your fingerprint." },
+			{ "src": "/images/projects/inner-voices/2-list", "caption": "The journal: each entry with its title, the start of its text, and when it was last edited." },
+			{ "src": "/images/projects/inner-voices/3-editor", "caption": "An entry open in the editor." },
+			{ "src": "/images/projects/inner-voices/4-sync-pending", "caption": "The menu. An entry changed on the phone isn't in the backup yet, so Sync Backup shows local changes pending." },
+			{ "src": "/images/projects/inner-voices/5-synced", "caption": "After a sync, the backup on Google Drive is up to date." },
+			{ "src": "/images/projects/inner-voices/6-settings", "caption": "Settings: the theme and the PIN." }
+		]
 	},
 	{
 		"id": "playclassix",
