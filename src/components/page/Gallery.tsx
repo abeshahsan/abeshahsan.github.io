@@ -15,7 +15,15 @@ import { originalOf, webSizes } from "./webSizes";
 // come as AVIF too (in a <picture>, see SizedImg); the older files are WebP only.
 export type Shot = { src: string; caption: string };
 
-const MAIN_SIZES = "(min-width: 768px) 610px, 100vw";
+// The main picture's width, exact, so the browser picks the copy made for it
+// (scripts/images.ts, GALLERY_WIDTHS) and doesn't resize it again (that blurred
+// the text, 2026-12-10). Text column 44rem, minus the arrows (2.5rem + 0.5rem
+// gap each side) = 38rem: 608px, 684px from 1600px windows (18px text, see
+// index.css). Narrower windows: the screen minus the page margins (24px each
+// side), minus the arrows from 640px. Media queries are in px (rem there is
+// always 16px).
+const MAIN_SIZES =
+	"(min-width: 1600px) 684px, (min-width: 752px) 608px, (min-width: 640px) calc(100vw - 144px), calc(100vw - 48px)";
 // Phone screenshots (taller than wide; Inner Voices, 2026-12-10): at full
 // width a 1080 x 2400 shot would be about 1560px tall. They keep their shape
 // at a set height instead, centred: 70% of the window, at most 40rem (640px).

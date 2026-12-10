@@ -26,6 +26,16 @@ type Sharp = ReturnType<typeof sharp>;
 const OUT = "_img";
 // 200: gallery thumbnails (88px wide, 2x screens).
 const WIDTHS = [200, 320, 480, 640, 800, 1200, 1600];
+// Gallery shots (a folder per project, Gallery.tsx) get copies at the exact
+// widths the main picture is shown at, so the browser draws them as they are
+// (2026-12-10: a second resize in the browser, 800 -> 760 on a 125% laptop,
+// was what blurred the text, not the format). The picture is 38rem wide: 608
+// CSS px, 684 from 1600 px windows (18 px text); times 1, 1.25, 1.5 and 2
+// (common screen scalings). 200 and 320 for the thumbnails, 480 for narrow
+// windows. Phones (342 CSS px on a 390 px phone) take 684 or 1026 and shrink
+// it a little; at their density that doesn't show.
+const GALLERY_WIDTHS = [200, 320, 480, 608, 684, 760, 855, 912, 1026, 1216, 1368, 1600];
+const GALLERY = /^\/images\/projects\/[^/]+\/[^/]+$/;
 const QUALITY = 75;
 // Measured 2026-12-10 against WebP q75: same or better detail, 10-35% smaller.
 const AVIF_QUALITY = 50;
@@ -84,6 +94,7 @@ async function makeRaster(
 	publicDir: string,
 	file: string,
 	keep: Set<string>,
+	sizes: number[],
 ): Promise<ImageEntry | null> {
 	const input = await readFile(file);
 	const meta = await sharp(input).metadata();
@@ -96,8 +107,8 @@ async function makeRaster(
 
 	const hash = hashOf(input);
 	const rel = slash(path.relative(publicDir, file)).replace(SOURCE, "");
-	const widths = WIDTHS.filter((w) => w < width);
-	if (width <= WIDTHS[WIDTHS.length - 1]) widths.push(width);
+	const widths = sizes.filter((w) => w < width);
+	if (width <= sizes[sizes.length - 1]) widths.push(width);
 
 	const avifHash = createHash("sha1").update(hash).update(AVIF_SETTINGS).digest("hex").slice(0, 8);
 	const files: [string, number][] = [];
@@ -167,10 +178,15 @@ export async function makeImages(publicDir: string): Promise<Record<string, Imag
 		// Same form as the paths in the data files: "/images/x.png".
 		const url = `/${slash(path.relative(publicDir, file))}`;
 		if (AS_IS.has(url) || HAS_SIZES.test(file)) return;
-		const make = SOURCE.test(file) ? makeRaster : VECTOR.test(file) ? makeVector : null;
+		const sizes = GALLERY.test(url) ? GALLERY_WIDTHS : WIDTHS;
+		const make = SOURCE.test(file)
+			? () => makeRaster(publicDir, file, keep, sizes)
+			: VECTOR.test(file)
+				? () => makeVector(publicDir, file, keep)
+				: null;
 		if (!make) return;
 		try {
-			const entry = await make(publicDir, file, keep);
+			const entry = await make();
 			if (entry) made[url] = entry;
 		} catch (error) {
 			console.warn(`[images] ${url} is shown as it is: ${(error as Error).message}`);

@@ -1,5 +1,8 @@
-// Adds pictures to the site as masters: one WebP per picture, at most 1600 px
-// wide, quality 90 (looks the same as the PNG, a fraction of its size). The
+// Adds pictures to the site as masters: one lossless WebP per picture, at most
+// 1600 px wide. Lossless, so the repo keeps the original pixels (the copies are
+// made from it once, with no loss before them); for app screenshots it is
+// smaller than the PNG and than a lossy WebP q90 (VS-Leet: 42 vs 98 vs 100 KB,
+// 2026-12-10). Visitors never load the master, only the copies. The
 // build makes the sizes the site loads (scripts/images.ts), so this is the
 // only step. Replaces the older export that wrote three files per shot
 // (<name>-1600.webp, -800.webp, -thumb.webp); those of the same name are
@@ -15,7 +18,6 @@ import { mkdir, readdir, rm } from "node:fs/promises";
 import path from "node:path";
 
 const MAX_WIDTH = 1600;
-const QUALITY = 90;
 const PICTURE = /\.(png|jpe?g|webp)$/i;
 
 const args = process.argv.slice(2);
@@ -57,7 +59,7 @@ for (const file of inputs) {
 	const info = await sharp(file)
 		.rotate()
 		.resize({ width: MAX_WIDTH, withoutEnlargement: true })
-		.webp({ quality: QUALITY, effort: 6 })
+		.webp({ lossless: true, effort: 6 })
 		.toFile(target);
 	total += info.size;
 	for (const old of ["-1600.webp", "-800.webp", "-thumb.webp"]) {
