@@ -17,7 +17,9 @@ import { FiChevronRight } from "react-icons/fi";
 // (2026-12-10; your call: landing on a row while scrolling should show it).
 // main.tsx sets `data-pressed` on the row (`row-item`) for that; pressing
 // Live/Code doesn't. It fades in 100 ms after the finger lands, so a quick tap
-// that opens the page doesn't flash first. The phone's long-press menu stays.
+// that opens the page doesn't flash first. After a scroll it stays at least
+// 450 ms from when the finger landed, so a fast flick still shows it (main.tsx).
+// The phone's long-press menu stays.
 //
 // A term in the row's text (Term.tsx, class `term`) is its own control: no
 // glow while the pointer is on the word or its card, nor while the card is

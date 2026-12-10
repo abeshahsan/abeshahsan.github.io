@@ -38,15 +38,41 @@ const siteError = (
 // this, because the browser cancels it as soon as a scroll starts. Pressing a
 // separate link or button inside the row (Live, Code) doesn't light the row.
 // The phone's own long-press menu still opens on a hold.
+//
+// A fast flick (finger down, scroll, up in under ~100 ms) used to show
+// nothing: the glow waits 100 ms before fading in (RowHover.tsx), and the
+// finger was gone by then. So when the finger scrolled, the row stays lit
+// until at least HOLD_MS after it landed, then fades out (2026-12-10). A tap
+// without a scroll still goes off at once, so it doesn't flash.
+const HOLD_MS = 450;
 let pressedRow: HTMLElement | null = null;
-function releaseRow() {
+let pressStart = 0;
+let moved = false;
+let holdTimer: number | undefined;
+function clearRow() {
+	window.clearTimeout(holdTimer);
 	pressedRow?.removeAttribute("data-pressed");
 	pressedRow = null;
 }
+function releaseRow() {
+	if (!pressedRow) return;
+	const left = pressStart + HOLD_MS - performance.now();
+	if (!moved || left <= 0) return clearRow();
+	holdTimer = window.setTimeout(clearRow, left);
+}
+document.addEventListener(
+	"touchmove",
+	() => {
+		moved = true;
+	},
+	{ passive: true },
+);
 document.addEventListener(
 	"touchstart",
 	(e) => {
-		releaseRow();
+		clearRow();
+		moved = false;
+		pressStart = performance.now();
 		if (e.touches.length > 1) return; // a second finger: pinch, not a press
 		const target = e.target as Element;
 		const row = target.closest<HTMLElement>(".row-item");
@@ -59,7 +85,15 @@ document.addEventListener(
 	{ passive: true },
 );
 document.addEventListener("touchend", (e) => e.touches.length === 0 && releaseRow(), { passive: true });
-document.addEventListener("touchcancel", releaseRow, { passive: true });
+// The browser cancels the touch when it takes it over (a scroll, its own menu).
+document.addEventListener(
+	"touchcancel",
+	() => {
+		moved = true;
+		releaseRow();
+	},
+	{ passive: true },
+);
 
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
