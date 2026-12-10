@@ -39,11 +39,15 @@ const { render } = await import(pathToFileURL(join("dist-ssr", "entry-server.js"
 
 const root = '<div id="root"></div>';
 if (!html.includes(root)) throw new Error(`index.html: ${root} not found`);
+// The short card in index.html for visitors without JavaScript. A page built
+// as HTML shows itself without JavaScript, so the card is left out there
+// (else it would show above the page).
+const noscript = /<noscript>[\s\S]*?<\/noscript>\s*/;
 function withPage(page, url) {
 	try {
 		// A function, so a "$" in the page text is taken as it is.
 		const body = render(url);
-		return page.replace(root, () => `<div id="root">${body}</div>`);
+		return page.replace(noscript, "").replace(root, () => `<div id="root">${body}</div>`);
 	} catch (error) {
 		console.warn(`route page: ${url} not built as HTML (${error.message}); the browser draws it`);
 		return page;
