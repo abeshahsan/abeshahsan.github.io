@@ -4,7 +4,7 @@ import OnThisPage from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import TextLinks from "../components/page/TextLinks";
 import MetaDot from "../components/page/MetaDot";
-import RowHover, { RowChevron, rowLink, rowList } from "../components/page/RowHover";
+import RowHover, { RowChevron, rowItem, rowLink, rowList } from "../components/page/RowHover";
 import { h2, headingGap, meta, tag, titleGap } from "../components/page/styles";
 import projects from "../data/projects.json";
 import { projectLinks } from "./projectLinks";
@@ -91,7 +91,7 @@ export default function Projects() {
 						<li
 							key={project.id}
 							id={project.id}
-							className='group relative isolate sm:grid sm:grid-cols-[13rem_1fr] sm:grid-rows-[auto_1fr] sm:gap-x-6'
+							className={`${rowItem} sm:grid sm:grid-cols-[13rem_1fr] sm:grid-rows-[auto_1fr] sm:gap-x-6`}
 						>
 							{/* Hover background (RowHover); only rows with a page. */}
 							{hasPage && <RowHover />}

@@ -4,7 +4,7 @@ import OnThisPage, { type TocItem } from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import RichText from "../components/page/RichText";
 import WorkStack from "../components/page/WorkStack";
-import RowHover, { RowChevron, rowLink, rowList } from "../components/page/RowHover";
+import RowHover, { RowChevron, rowItem, rowLink, rowList } from "../components/page/RowHover";
 import { body, h2, meta, sectionList, subheadingGap, titleGap } from "../components/page/styles";
 import experience from "../data/experience.json";
 import pages from "../data/pages.json";
@@ -15,6 +15,8 @@ import pages from "../data/pages.json";
 // The current job lists its project pages (/experience/<slug>, from
 // src/data/pages.json "work").
 // "On this page": each job by company; the current job's projects under it.
+// No timeline line (removed 2026-12-10): the HawarIT entry is long, so the
+// line ran mostly empty and took 28px of width; Education on Home keeps it.
 const jobId = (company: string) => company.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const toc: TocItem[] = experience.flatMap((job) => [
 	{ id: jobId(job.company), label: job.company },
@@ -26,7 +28,7 @@ export default function Experience() {
 		<>
 			<OnThisPage page='Experience' items={toc} />
 			<PageHeading title='Experience' />
-			<ul className={`timeline ${titleGap} ${sectionList}`}>
+			<ul className={`${titleGap} ${sectionList}`}>
 				{experience.map((job) => (
 					<li
 						key={job.company}
@@ -57,8 +59,7 @@ export default function Experience() {
 							// Projects row: the full summary in page-size text. The
 							// pictures are logo tiles until real screenshots exist
 							// ("thumb" in pages.json). The row comes forward while hovered
-							// or focused, so a term card opening downwards isn't covered
-							// by the next row. From sm the picture floats left and the text
+							// or focused (rowItem). From sm the picture floats left and the text
 							// wraps under it (2026-12-10): a long summary beside a small
 							// picture left an empty area under it. flow-root holds the float.
 							<ul className={`mt-10 ${rowList}`}>
@@ -66,7 +67,7 @@ export default function Experience() {
 									<li
 										key={page.slug}
 										id={page.slug}
-										className='group relative isolate hover:z-10 focus-within:z-10 flow-root'
+										className={`${rowItem} flow-root`}
 									>
 										<RowHover />
 										{/* Phones: 24px over the title, so the title sits closer to

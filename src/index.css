@@ -100,8 +100,10 @@ body {
 	background-color: var(--color-night);
 }
 
-/* Timeline (D5, picked 2026-12-03): Experience and Education entries on a thin
-   line, a dot per entry; the first (newest) dot filled with the accent. */
+/* Timeline (D5, picked 2026-12-03): Education entries (Home) on a thin
+   line, a dot per entry; the first (newest) dot filled with the accent.
+   Experience had it too until 2026-12-10 (its long entries left the line
+   mostly empty). */
 .timeline {
 	border-left: 1px solid var(--color-grey-200);
 	padding-left: 1.75rem;

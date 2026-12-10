@@ -32,9 +32,34 @@ const siteError = (
 	</main>
 );
 
-// iOS Safari applies :active (the tap state of clickable rows, RowHover) only
-// when the page has a touch listener. This one does nothing else.
-document.addEventListener("touchstart", () => {}, { passive: true });
+// Clickable rows (RowHover) on touch screens: the row lights up while a finger
+// is on it, also while that finger scrolls the page, and goes off when it
+// lifts (2026-12-10). It marks the row with data-pressed; CSS :active can't do
+// this, because the browser cancels it as soon as a scroll starts. Pressing a
+// separate link or button inside the row (Live, Code) doesn't light the row.
+// The phone's own long-press menu still opens on a hold.
+let pressedRow: HTMLElement | null = null;
+function releaseRow() {
+	pressedRow?.removeAttribute("data-pressed");
+	pressedRow = null;
+}
+document.addEventListener(
+	"touchstart",
+	(e) => {
+		releaseRow();
+		if (e.touches.length > 1) return; // a second finger: pinch, not a press
+		const target = e.target as Element;
+		const row = target.closest<HTMLElement>(".row-item");
+		const control = target.closest("a, button");
+		if (!row?.querySelector(".row-link") || (control && !control.classList.contains("row-link"))) return;
+		if (target.closest(".term")) return; // a term and its card (Term.tsx)
+		pressedRow = row;
+		row.dataset.pressed = "";
+	},
+	{ passive: true },
+);
+document.addEventListener("touchend", (e) => e.touches.length === 0 && releaseRow(), { passive: true });
+document.addEventListener("touchcancel", releaseRow, { passive: true });
 
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>

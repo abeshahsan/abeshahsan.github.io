@@ -1,14 +1,48 @@
 import { Link } from "react-router-dom";
-import { FiChevronRight } from "react-icons/fi";
 import MoreLink from "../components/page/MoreLink";
+import { FiChevronRight } from "react-icons/fi";
+import RowHover, { rowFrame, rowItem, rowLinkBoxed } from "../components/page/RowHover";
 import { body, groupGap, h2, headingGap, meta, sectionGap, subheadingGap } from "../components/page/styles";
+import pages from "../data/pages.json";
+import projects from "../data/projects.json";
 
 // Home sections (picked 2026-12-07, draft/decisions.md): "Highlights" (H3) and
 // the About in groups (G2). The one-line texts and the "Web + ML" tags are
 // placeholders; real lines come at content time.
-// Two groups (Work, Personal projects). Each row is one link: thin border,
-// rounded, tinted on hover, like the "Remote devices" rows you showed.
+// Two groups (Work, Personal projects). Each row opens a page (2026-12-10):
+// a faded border with a chevron on the right, as before; the hover and press
+// glow of the Experience and Projects rows, and the border fades out on hover
+// (RowHover's boxed variant).
 type Row = { title: string; to: string; line: string; side: string };
+
+// Each row's picture, from the data the other pages use (no copy here): a
+// work project's tile (pages.json "thumb"; a centred logo, so centred), a
+// personal project's list picture (projects.json "thumb", else "image"; a
+// screenshot, so its top shows, as on Projects). Found by the row's link.
+const pictureOf = (to: string) => {
+	const id = to.split(/[/#]/).pop();
+	const work = pages.work.find((page) => page.slug === id);
+	if (work && "thumb" in work) return { src: work.thumb, fit: "object-center" };
+	const project = projects.find((p) => p.id === id) as { thumb?: string; image?: string | null } | undefined;
+	return { src: project?.thumb ?? project?.image ?? undefined, fit: "object-top" };
+};
+
+// Small picture (2026-12-10): flush with the box's left edge, as tall as the
+// row (absolute, so the text sets the row's height). 1px less rounding than
+// the box, which sits inside its border.
+function RowPicture({ to }: { to: string }) {
+	const { src, fit } = pictureOf(to);
+	return (
+		<div className='relative w-20 shrink-0 sm:w-28'>
+			<img
+				src={src}
+				alt=''
+				loading='lazy'
+				className={`absolute inset-0 h-full w-full rounded-l-[11px] object-cover ${fit}`}
+			/>
+		</div>
+	);
+}
 
 const highlightGroups: { label: string; more: { label: string; to: string }; rows: Row[] }[] = [
 	{
@@ -74,23 +108,30 @@ export function Highlights() {
 						<h3 className='text-sm font-semibold text-grey-900 dark:text-white'>{group.label}</h3>
 						<ul className={`${subheadingGap} space-y-3`}>
 							{group.rows.map((row) => (
-								<li key={row.title}>
-									<Link
-										to={row.to}
-										className='group flex items-center gap-4 rounded-lg border border-grey-200 px-4 py-3 transition-colors hover:border-accent-200 hover:bg-accent-50 dark:border-grey-800 dark:hover:border-accent-900 dark:hover:bg-accent-950/50'
-									>
-										<div className='min-w-0 flex-1'>
-											<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
-												<span className='font-medium text-grey-900 dark:text-white'>{row.title}</span>
-												<span className={meta}>{row.side}</span>
-											</div>
-											<p className={`mt-1 text-sm ${body} text-grey-600 dark:text-grey-300`}>{row.line}</p>
+								<li
+									key={row.title}
+									className={`${rowItem} ${rowFrame} flex items-stretch`}
+								>
+									<RowHover boxed />
+									<RowPicture to={row.to} />
+									<div className='min-w-0 flex-1 py-3 pl-4'>
+										<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
+											<h4 className='font-medium text-grey-900 dark:text-white'>
+												<Link
+													to={row.to}
+													className={rowLinkBoxed}
+												>
+													{row.title}
+												</Link>
+											</h4>
+											<span className={meta}>{row.side}</span>
 										</div>
-										<FiChevronRight
-											aria-hidden='true'
-											className='shrink-0 text-grey-400 group-hover:text-accent-600 dark:group-hover:text-accent-400'
-										/>
-									</Link>
+										<p className={`mt-1 text-sm ${body} text-grey-600 dark:text-grey-300`}>{row.line}</p>
+									</div>
+									<FiChevronRight
+										aria-hidden='true'
+										className='mx-4 shrink-0 self-center text-grey-400 group-hover:text-accent-600 group-data-pressed:text-accent-600 dark:group-hover:text-accent-400 dark:group-data-pressed:text-accent-400'
+									/>
 								</li>
 							))}
 						</ul>
