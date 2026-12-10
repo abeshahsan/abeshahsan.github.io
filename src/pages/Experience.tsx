@@ -3,6 +3,7 @@ import ExternalMark from "../components/page/ExternalMark";
 import OnThisPage, { type TocItem } from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import RichText from "../components/page/RichText";
+import WorkStack from "../components/page/WorkStack";
 import RowHover, { RowChevron, rowLink, rowList } from "../components/page/RowHover";
 import { body, h2, meta, sectionList, subheadingGap, titleGap } from "../components/page/styles";
 import experience from "../data/experience.json";
@@ -57,13 +58,15 @@ export default function Experience() {
 							// pictures are logo tiles until real screenshots exist
 							// ("thumb" in pages.json). The row comes forward while hovered
 							// or focused, so a term card opening downwards isn't covered
-							// by the next row.
+							// by the next row. From sm the picture floats left and the text
+							// wraps under it (2026-12-10): a long summary beside a small
+							// picture left an empty area under it. flow-root holds the float.
 							<ul className={`mt-10 ${rowList}`}>
 								{pages.work.map((page) => (
 									<li
 										key={page.slug}
 										id={page.slug}
-										className='group relative isolate hover:z-10 focus-within:z-10 sm:grid sm:grid-cols-[14rem_1fr] sm:gap-x-6'
+										className='group relative isolate hover:z-10 focus-within:z-10 flow-root'
 									>
 										<RowHover />
 										{/* Phones: 24px over the title, so the title sits closer to
@@ -73,7 +76,7 @@ export default function Experience() {
 												src={page.thumb}
 												alt=''
 												loading='lazy'
-												className='mb-6 aspect-[16/10] w-full rounded-md object-cover sm:mb-0'
+												className='mb-6 aspect-[16/10] w-full rounded-md object-cover sm:float-left sm:mr-6 sm:mb-3 sm:w-56'
 											/>
 										)}
 										<div className='min-w-0'>
@@ -92,6 +95,11 @@ export default function Experience() {
 											<p className={`${subheadingGap} ${body}`}>
 												<RichText text={page.summary} />
 											</p>
+											<WorkStack
+												fields={"fields" in page ? page.fields : undefined}
+												stack={page.stack}
+												className='mt-3'
+											/>
 										</div>
 									</li>
 								))}
