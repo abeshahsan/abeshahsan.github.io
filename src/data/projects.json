@@ -54,7 +54,13 @@
 		"stack": ["React", "TypeScript", "PyTorch", "Transformers", "Flask", "SegFormer", "Mask2Former", "DeepLabV3"],
 		"github": "https://github.com/abeshahsan/end-to-end-semantic-segmentation",
 		"demo": null,
-		"image": "/images/projects/end-to-end-semantic-segmentation.png"
+		"image": "/images/projects/end-to-end-semantic-segmentation.png",
+		"gallery": [
+			{ "src": "/images/projects/end-to-end-semantic-segmentation/1-upload", "caption": "A street photo picked for upload." },
+			{ "src": "/images/projects/end-to-end-semantic-segmentation/2-mask", "caption": "The photo and its mask side by side. Each colour is one class: here the road, the buildings, the trees and the sky." },
+			{ "src": "/images/projects/end-to-end-semantic-segmentation/3-blend", "caption": "The mask blended over the photo, with a slider for its opacity. Both pictures zoom and pan together." },
+			{ "src": "/images/projects/end-to-end-semantic-segmentation/4-phone", "caption": "On a phone: the same steps in one column." }
+		]
 	},
 	{
 		"id": "semantic-segmentation-from-scratch",
