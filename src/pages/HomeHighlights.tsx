@@ -31,7 +31,9 @@ const pictureOf = (to: string) => {
 // Small picture (2026-12-10): flush with the box's left edge, as tall as the
 // row (absolute, so the text sets the row's height). 1px less rounding than
 // the box, which sits inside its border.
-function RowPicture({ to }: { to: string }) {
+// eager: rows on the first screen start loading with the page, not after
+// the CSS (lazy pictures wait for the layout).
+function RowPicture({ to, eager }: { to: string; eager: boolean }) {
 	const { src, fit } = pictureOf(to);
 	return (
 		<div className='relative w-20 shrink-0 sm:w-28'>
@@ -42,7 +44,7 @@ function RowPicture({ to }: { to: string }) {
 				sizes='(min-width: 40rem) 200px, 160px'
 				max={640}
 				alt=''
-				loading='lazy'
+				loading={eager ? "eager" : "lazy"}
 				className={`absolute inset-0 h-full w-full rounded-l-[11px] object-cover ${fit}`}
 			/>
 		</div>
@@ -108,17 +110,20 @@ export function Highlights() {
 		>
 			<h2 className={h2}>Highlights</h2>
 			<div className={`${headingGap} ${groupGap}`}>
-				{highlightGroups.map((group) => (
+				{highlightGroups.map((group, g) => (
 					<div key={group.label}>
 						<h3 className='text-sm font-semibold text-grey-900 dark:text-white'>{group.label}</h3>
 						<ul className={`${subheadingGap} space-y-3`}>
-							{group.rows.map((row) => (
+							{group.rows.map((row, i) => (
 								<li
 									key={row.title}
 									className={`${rowItem} ${rowFrame} flex items-stretch`}
 								>
 									<RowHover boxed />
-									<RowPicture to={row.to} />
+									<RowPicture
+										to={row.to}
+										eager={g === 0 && i < 2}
+									/>
 									<div className='min-w-0 flex-1 py-3 pl-4'>
 										<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
 											<h4 className='font-medium text-grey-900 dark:text-white'>

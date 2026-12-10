@@ -67,7 +67,7 @@ export default function Experience() {
 							// Highlights rows (2026-12-10); padding at least the glow's reach
 							// (RowHover -inset-3/-4), so a hovered row stays inside it.
 							<ul className={`mt-10 rounded-xl border border-grey-200/70 p-4 sm:p-6 dark:border-grey-800/70 ${rowList}`}>
-								{pages.work.map((page) => (
+								{pages.work.map((page, i) => (
 									<li
 										key={page.slug}
 										id={page.slug}
@@ -82,7 +82,8 @@ export default function Experience() {
 												sizes='(min-width: 40rem) 256px, 100vw'
 												max={640}
 												alt=''
-												loading='lazy'
+												// The first two are on the first screen from tablets up.
+												loading={i < 2 ? "eager" : "lazy"}
 												className='mb-6 aspect-[16/10] w-full rounded-md object-cover sm:float-left sm:mr-6 sm:mb-3 sm:w-56'
 											/>
 										)}
