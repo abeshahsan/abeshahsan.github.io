@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { meta } from "./styles";
+import { originalOf, webSizes } from "./webSizes";
 
 // Screenshots on a project page, like a product page in a shop (2026-12-10):
 // one large picture with previous/next on its sides, a strip of thumbnails
 // under it, the caption under the strip. Left/right arrow keys and a swipe on
 // phones also step through it; it wraps at both ends.
 //
-// Each "src" is a base path; the files are <src>-1600.webp, <src>-800.webp
-// and <src>-thumb.webp, all in the app window's shape (1600 x 934).
+// Each "src" is a base path, without an extension. Either one original,
+// <src>.png (or .jpg, .webp), and the build makes its sizes (scripts/images.ts);
+// or the older hand-made files <src>-1600.webp, <src>-800.webp and
+// <src>-thumb.webp, in the app window's shape (1600 x 934).
 export type Shot = { src: string; caption: string };
 
 const SWIPE_MIN = 40; // px of sideways finger travel that counts as a swipe
@@ -79,8 +82,10 @@ export default function Gallery({
 	useEffect(() => {
 		for (const step of [1, -1]) {
 			const img = new Image();
+			const { src, srcSet } = shotFiles(shots[(index + step + count) % count].src).main;
 			img.sizes = "(min-width: 768px) 610px, 100vw";
-			img.srcset = srcSet(shots[(index + step + count) % count].src);
+			if (srcSet) img.srcset = srcSet;
+			else img.src = src;
 		}
 	}, [index, shots, count]);
 
@@ -150,12 +155,9 @@ export default function Gallery({
 						if (Math.abs(dx) >= SWIPE_MIN) go(dx < 0 ? 1 : -1);
 					}}>
 					<img
-						src={`${shot.src}-1600.webp`}
-						srcSet={srcSet(shot.src)}
+						{...shotFiles(shot.src).main}
 						sizes='(min-width: 768px) 610px, 100vw'
 						alt={shot.caption}
-						width={1600}
-						height={934}
 						className='block h-auto w-full rounded-md bg-grey-100 dark:bg-grey-900'
 					/>
 				</div>
@@ -202,10 +204,9 @@ export default function Gallery({
 										: "opacity-60 hover:opacity-100"
 								}`}>
 								<img
-									src={`${s.src}-thumb.webp`}
+									{...shotFiles(s.src).thumb}
+									sizes='88px'
 									alt=''
-									width={320}
-									height={187}
 									loading='lazy'
 									draggable={false}
 									className='block h-auto w-20 rounded-md sm:w-[5.5rem]'
@@ -230,8 +231,22 @@ export default function Gallery({
 	);
 }
 
-function srcSet(src: string) {
-	return `${src}-800.webp 800w, ${src}-1600.webp 1600w`;
+// A shot's main picture and thumbnail: the web sizes of its original, or
+// the older hand-made files.
+function shotFiles(base: string) {
+	const original = originalOf(base);
+	const main = webSizes(original);
+	const thumb = webSizes(original, 320);
+	if (main && thumb) return { main, thumb };
+	return {
+		main: {
+			src: `${base}-1600.webp`,
+			srcSet: `${base}-800.webp 800w, ${base}-1600.webp 1600w`,
+			width: 1600,
+			height: 934,
+		},
+		thumb: { src: `${base}-thumb.webp`, srcSet: undefined, width: 320, height: 187 },
+	};
 }
 
 // 16 x 48 px chevron, 3.75px line (you, 2026-12-10). On hover it slides 4px

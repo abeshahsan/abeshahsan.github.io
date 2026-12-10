@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Picture from "../page/Picture";
 import { contactLinks, email } from "./links";
 
 // Sidebar: an overview of me that stays on every page (picked 2026-12-03, G):
@@ -34,8 +35,14 @@ export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
 			{/* Profile card. In the phone Menu: small photo with name and title
 			    beside it, so the contact block still fits on the screen. */}
 			<div className={compact ? "flex items-center gap-4" : undefined}>
-				<img
+				<Picture
 					src='/photo.webp'
+					// Every copy (column, phone Menu, Home card) gets the same rule, so a
+					// screen loads one photo file for all of them: the column's size from
+					// lg (where it shows), the small one below. The small copies are lazy:
+					// hidden on wide screens, so a laptop doesn't fetch them.
+					sizes='(min-width: 64rem) 176px, 72px'
+					loading={compact ? "lazy" : undefined}
 					alt='Abesh Ahsan'
 					className={`aspect-[4/5] object-cover ${compact ? "w-16 shrink-0 rounded-lg" : "w-38 rounded-xl"}`}
 				/>

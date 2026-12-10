@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ExternalMark from "../components/page/ExternalMark";
 import OnThisPage, { type TocItem } from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
+import Picture from "../components/page/Picture";
 import RichText from "../components/page/RichText";
 import WorkStack from "../components/page/WorkStack";
 import RowHover, { RowChevron, rowItem, rowLink, rowList } from "../components/page/RowHover";
@@ -76,8 +77,10 @@ export default function Experience() {
 										{/* Phones: 24px over the title, so the title sits closer to
 										    its own text than to the picture (spacing rule). */}
 										{"thumb" in page && (
-											<img
+											<Picture
 												src={page.thumb}
+												sizes='(min-width: 40rem) 256px, 100vw'
+												max={640}
 												alt=''
 												loading='lazy'
 												className='mb-6 aspect-[16/10] w-full rounded-md object-cover sm:float-left sm:mr-6 sm:mb-3 sm:w-56'

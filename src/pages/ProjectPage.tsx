@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import Gallery from "../components/page/Gallery";
 import PageHeading from "../components/page/PageHeading";
+import Picture from "../components/page/Picture";
 import PlainText from "../components/page/PlainText";
 import TextLinks from "../components/page/TextLinks";
 import { meta, titleGap } from "../components/page/styles";
@@ -40,8 +41,10 @@ export default function ProjectPage() {
 					className={titleGap}
 				/>
 			) : project.image && (
-				<img
+				// 95% of the 44rem text column: 669px, 752px on big screens.
+				<Picture
 					src={project.image}
+					sizes='(min-width: 40rem) 752px, 100vw'
 					alt={`${project.title}, screenshot`}
 					className={`${titleGap} w-full rounded-md sm:w-[95%]`}
 				/>

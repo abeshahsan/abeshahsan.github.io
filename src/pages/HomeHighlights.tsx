@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import MoreLink from "../components/page/MoreLink";
+import Picture from "../components/page/Picture";
 import { FiChevronRight } from "react-icons/fi";
 import RowHover, { rowFrame, rowItem, rowLinkBoxed } from "../components/page/RowHover";
 import { body, groupGap, h2, headingGap, meta, sectionGap, subheadingGap } from "../components/page/styles";
@@ -34,8 +35,12 @@ function RowPicture({ to }: { to: string }) {
 	const { src, fit } = pictureOf(to);
 	return (
 		<div className='relative w-20 shrink-0 sm:w-28'>
-			<img
+			{/* Covers a box about 112 x 90 px, so a 16:10 picture is shown up
+			    to about 200px wide. */}
+			<Picture
 				src={src}
+				sizes='(min-width: 40rem) 200px, 160px'
+				max={640}
 				alt=''
 				loading='lazy'
 				className={`absolute inset-0 h-full w-full rounded-l-[11px] object-cover ${fit}`}

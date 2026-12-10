@@ -1,0 +1,256 @@
+// Web sizes of the site's pictures, made from the originals in public/.
+//
+// Every PNG, JPEG or WebP in public/ gets WebP copies at a few widths in
+// public/_img/ (not in git). An SVG with a large photo inside gets a copy with
+// that photo as WebP (same look; the text in it is untouched). The file names
+// carry a hash of the original, so a changed picture gets new names (no stale
+// copies in browser caches) and a removed one has its copies deleted on the
+// next run. Runs on `vite` (dev, and again when a picture is added, changed or
+// removed) and on `vite build`, before public/ is copied to dist/.
+//
+// The list of copies reaches the site as the module "virtual:images"
+// (src/images.d.ts), used by src/components/page/Picture.tsx. A picture with
+// no copies (a GIF, a small SVG, one that failed) is shown as it is.
+//
+// It also warns when a data file (src/data/*.json) names a picture that isn't
+// in public/. Only a warning: the build goes on.
+import sharp from "sharp";
+import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
+import { mkdir, readdir, readFile, rm, rmdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import type { Plugin } from "vite";
+
+const OUT = "_img";
+// 200: gallery thumbnails (88px wide, 2x screens).
+const WIDTHS = [200, 320, 480, 640, 800, 1200, 1600];
+const QUALITY = 75;
+// Part of every hash: change it, or the settings above, to remake all copies.
+const SETTINGS = JSON.stringify({ v: 3, WIDTHS, QUALITY });
+const SOURCE = /\.(png|jpe?g|webp)$/i;
+const VECTOR = /\.svg$/i;
+// Gallery pictures made in their sizes by hand (the older way, Gallery.tsx).
+const HAS_SIZES = /-(800|1600|thumb)\.webp$/i;
+// Used as they are: the link preview picture is fetched by other sites.
+const AS_IS = new Set(["/og-image.jpg"]);
+// A photo inside an SVG smaller than this stays as it is.
+const SVG_PHOTO_MIN = 20_000;
+
+export type ImageEntry = {
+	width: number;
+	height: number;
+	// [url, width], smallest first.
+	files: [string, number][];
+};
+
+const slash = (p: string) => p.split(path.sep).join("/");
+// Encoded, so spaces or commas in a name can't break a srcset.
+const toUrl = (name: string) => encodeURI(`/${name}`).replace(/,/g, "%2C");
+const hashOf = (input: Buffer | string) =>
+	createHash("sha1").update(input).update(SETTINGS).digest("hex").slice(0, 8);
+
+async function walk(dir: string, skip: string): Promise<string[]> {
+	if (!existsSync(dir)) return [];
+	const found: string[] = [];
+	for (const entry of await readdir(dir, { withFileTypes: true })) {
+		const full = path.join(dir, entry.name);
+		if (entry.isDirectory()) {
+			if (full !== skip) found.push(...(await walk(full, skip)));
+		} else found.push(full);
+	}
+	return found;
+}
+
+async function removeEmptyDirs(dir: string): Promise<void> {
+	for (const entry of await readdir(dir, { withFileTypes: true })) {
+		if (!entry.isDirectory()) continue;
+		const full = path.join(dir, entry.name);
+		await removeEmptyDirs(full);
+		if ((await readdir(full)).length === 0) await rmdir(full);
+	}
+}
+
+async function makeRaster(
+	publicDir: string,
+	file: string,
+	keep: Set<string>,
+): Promise<ImageEntry | null> {
+	const input = await readFile(file);
+	const meta = await sharp(input).metadata();
+	// Animated pictures would lose their frames.
+	if (!meta.width || !meta.height || (meta.pages ?? 1) > 1) return null;
+	// Phone photos can be stored sideways with an "orientation" tag.
+	const turned = (meta.orientation ?? 1) >= 5;
+	const width = turned ? meta.height : meta.width;
+	const height = turned ? meta.width : meta.height;
+
+	const hash = hashOf(input);
+	const rel = slash(path.relative(publicDir, file)).replace(SOURCE, "");
+	const widths = WIDTHS.filter((w) => w < width);
+	if (width <= WIDTHS[WIDTHS.length - 1]) widths.push(width);
+
+	const files: [string, number][] = [];
+	for (const w of widths) {
+		const name = `${OUT}/${rel}.${hash}-${w}.webp`;
+		const target = path.join(publicDir, name);
+		keep.add(target);
+		if (!existsSync(target)) {
+			await mkdir(path.dirname(target), { recursive: true });
+			await sharp(input)
+				.rotate()
+				.resize({ width: w })
+				.webp({ quality: QUALITY, effort: 5 })
+				.toFile(target);
+		}
+		files.push([toUrl(name), w]);
+	}
+	return { width, height, files };
+}
+
+// An SVG with a photo inside (base64 PNG/JPEG): a copy with the photo as WebP,
+// no larger than drawn. Text and shapes stay as they are.
+async function makeVector(
+	publicDir: string,
+	file: string,
+	keep: Set<string>,
+): Promise<ImageEntry | null> {
+	const svg = await readFile(file, "utf8");
+	const photo = /data:image\/(?:png|jpeg);base64,([A-Za-z0-9+/=\s]+)/g;
+	const found = [...svg.matchAll(photo)];
+	if (!found.some((m) => m[1].length > SVG_PHOTO_MIN)) return null;
+	const box = svg.match(/viewBox=["']\s*[\d.-]+[\s,]+[\d.-]+[\s,]+([\d.]+)[\s,]+([\d.]+)/);
+	if (!box) return null;
+	const width = Math.round(Number(box[1]));
+	const height = Math.round(Number(box[2]));
+
+	const name = `${OUT}/${slash(path.relative(publicDir, file)).replace(VECTOR, "")}.${hashOf(svg)}.svg`;
+	const target = path.join(publicDir, name);
+	keep.add(target);
+	if (!existsSync(target)) {
+		let out = svg;
+		for (const m of found) {
+			if (m[1].length <= SVG_PHOTO_MIN) continue;
+			// Not more pixels than the width it's drawn at (in the SVG's units;
+			// the SVG is at most about that wide on the page).
+			const tag = svg.slice(svg.lastIndexOf("<image", m.index), m.index);
+			const drawn = Number(tag.match(/\swidth=["']([\d.]+)/)?.[1]) || undefined;
+			const webp = await sharp(Buffer.from(m[1], "base64"))
+				.resize({ width: drawn && Math.round(drawn), withoutEnlargement: true })
+				.webp({ quality: QUALITY, effort: 5 })
+				.toBuffer();
+			out = out.replace(m[0], `data:image/webp;base64,${webp.toString("base64")}`);
+		}
+		await mkdir(path.dirname(target), { recursive: true });
+		await writeFile(target, out);
+	}
+	return { width, height, files: [[toUrl(name), width]] };
+}
+
+export async function makeImages(publicDir: string): Promise<Record<string, ImageEntry>> {
+	const outDir = path.join(publicDir, OUT);
+	const keep = new Set<string>();
+	const made: Record<string, ImageEntry> = {};
+	for (const file of await walk(publicDir, outDir)) {
+		// Same form as the paths in the data files: "/images/x.png".
+		const url = `/${slash(path.relative(publicDir, file))}`;
+		if (AS_IS.has(url) || HAS_SIZES.test(file)) continue;
+		const make = SOURCE.test(file) ? makeRaster : VECTOR.test(file) ? makeVector : null;
+		if (!make) continue;
+		try {
+			const entry = await make(publicDir, file, keep);
+			if (entry) made[url] = entry;
+		} catch (error) {
+			console.warn(`[images] ${url} is shown as it is: ${(error as Error).message}`);
+		}
+	}
+	// Copies of pictures that were removed or changed.
+	for (const file of await walk(outDir, "")) {
+		if (!keep.has(file)) await rm(file);
+	}
+	if (existsSync(outDir)) await removeEmptyDirs(outDir);
+	return made;
+}
+
+// Paths in the data files that point at a missing file. A path without an
+// extension is a gallery shot: <path>.png/.jpg/.webp, or <path>-1600.webp.
+export async function missingPictures(root: string, publicDir: string): Promise<string[]> {
+	const dataDir = path.join(root, "src", "data");
+	if (!existsSync(dataDir)) return [];
+	const missing: string[] = [];
+	const has = (p: string) => existsSync(path.join(publicDir, decodeURI(p)));
+	for (const name of await readdir(dataDir)) {
+		if (!name.endsWith(".json")) continue;
+		const strings: string[] = [];
+		const collect = (v: unknown): void => {
+			if (typeof v === "string") strings.push(v);
+			else if (v && typeof v === "object") Object.values(v).forEach(collect);
+		};
+		try {
+			collect(JSON.parse(await readFile(path.join(dataDir, name), "utf8")));
+		} catch {
+			continue; // a data file being edited; the build itself reports bad JSON
+		}
+		for (const s of strings) {
+			const isFile = /^\/[^\s]*\.(png|jpe?g|webp|gif|svg|avif|pdf)$/i.test(s);
+			const isShot = /^\/images\/[^\s.]+$/.test(s);
+			if (isFile && !has(s)) missing.push(`src/data/${name}: ${s}`);
+			else if (isShot && ![".png", ".jpg", ".jpeg", ".webp", "-1600.webp"].some((e) => has(s + e)))
+				missing.push(`src/data/${name}: ${s}`);
+		}
+	}
+	return missing;
+}
+
+export function images(): Plugin {
+	const id = "virtual:images";
+	const resolved = "\0" + id;
+	let root = "";
+	let publicDir = "";
+	let made: Record<string, ImageEntry> = {};
+	// One run at a time; a change during a run starts one more after it.
+	let running: Promise<void> = Promise.resolve();
+	const run = () =>
+		(running = running.then(async () => {
+			if (!publicDir) return;
+			made = await makeImages(publicDir);
+			for (const line of await missingPictures(root, publicDir))
+				console.warn(`[images] missing picture, ${line}`);
+		}));
+
+	return {
+		name: "site-images",
+		configResolved(config) {
+			root = config.root;
+			// Native separators, to match the paths from readdir and the watcher.
+			publicDir = config.publicDir ? path.resolve(config.publicDir) : "";
+		},
+		async buildStart() {
+			await run();
+		},
+		resolveId(source) {
+			return source === id ? resolved : undefined;
+		},
+		load(module) {
+			return module === resolved ? `export default ${JSON.stringify(made)};` : undefined;
+		},
+		configureServer(server) {
+			const outDir = path.join(publicDir, OUT);
+			let timer: ReturnType<typeof setTimeout> | undefined;
+			const onChange = (file: string) => {
+				const full = path.resolve(file);
+				if (!full.startsWith(publicDir + path.sep) || full.startsWith(outDir + path.sep)) return;
+				if (!SOURCE.test(full) && !VECTOR.test(full)) return;
+				clearTimeout(timer);
+				timer = setTimeout(async () => {
+					await run();
+					const module = server.moduleGraph.getModuleById(resolved);
+					if (module) server.moduleGraph.invalidateModule(module);
+					server.ws.send({ type: "full-reload" });
+				}, 300);
+			};
+			server.watcher.on("add", onChange);
+			server.watcher.on("change", onChange);
+			server.watcher.on("unlink", onChange);
+		},
+	};
+}

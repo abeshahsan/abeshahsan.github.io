@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+# Web sizes of the pictures, made by scripts/images.ts
+public/_img
 *.local
 
 # Editor directories and files

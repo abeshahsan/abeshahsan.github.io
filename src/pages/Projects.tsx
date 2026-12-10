@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import OnThisPage from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
+import Picture from "../components/page/Picture";
 import TextLinks from "../components/page/TextLinks";
 import MetaDot from "../components/page/MetaDot";
 import RowHover, { RowChevron, rowItem, rowLink, rowList } from "../components/page/RowHover";
@@ -53,7 +54,7 @@ export default function Projects() {
 			    index entry; the full text is on the project page. Newest first once
 			    projects have a "year"; until then, the order of projects.json. */}
 			<ul className={`${titleGap} ${rowList}`}>
-				{newestFirst.map((project) => {
+				{newestFirst.map((project, i) => {
 					const hasPage = "page" in project && project.page;
 					const { year, team, line, thumb } = project as Extra;
 					// Meta line parts (see the row below); the type is the badge.
@@ -63,10 +64,14 @@ export default function Projects() {
 						project.stack.slice(0, STACK_IN_LIST).join(", "),
 					].filter(Boolean);
 					const picture = project.image ? (
-						<img
+						// Shown 208px wide (234px on big screens), full width on phones.
+						// The first rows load at once; the rest when scrolled near.
+						<Picture
 							src={thumb ?? project.image}
+							sizes='(min-width: 40rem) 240px, 100vw'
+							max={640}
 							alt=''
-							loading='lazy'
+							loading={i < 3 ? "eager" : "lazy"}
 							className='aspect-[16/10] w-full rounded-md object-cover object-top'
 						/>
 					) : (
