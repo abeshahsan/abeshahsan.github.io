@@ -7,9 +7,13 @@ import { Frac } from "./Term";
 // Standard definitions first; this site's own case only as an example line.
 
 const title = "block font-semibold text-grey-900 dark:text-white";
-const line = "mt-1.5 block";
-const formula = "my-2.5 flex items-center justify-center gap-1.5 text-[0.9375rem] text-grey-900 dark:text-white";
-const small = "text-[0.8125rem] text-grey-500 dark:text-grey-400";
+// Sizes against the card's 13px text (Term.tsx; smaller since 2026-12-10).
+const line = "mt-1 block";
+const formula =
+	"my-1.5 flex items-center justify-center gap-1.5 text-sm whitespace-nowrap text-grey-900 dark:text-white";
+// One formula inside a row of them: kept whole, never broken over lines.
+const formulaPart = "inline-flex items-center gap-1.5";
+const small = "text-xs text-grey-500 dark:text-grey-400";
 const strong = "font-semibold text-grey-900 dark:text-white";
 
 export const terms: Record<string, ReactNode> = {
@@ -27,18 +31,22 @@ export const terms: Record<string, ReactNode> = {
 					bottom='precision + recall'
 				/>
 			</span>
-			<span className={formula}>
-				precision =
-				<Frac
-					top='TP'
-					bottom='TP + FP'
-				/>
-				<span className='w-4' />
-				recall =
-				<Frac
-					top='TP'
-					bottom='TP + FN'
-				/>
+			{/* Two formulas side by side; on narrow phones one under the other. */}
+			<span className={`${formula} flex-wrap gap-x-5 gap-y-1.5`}>
+				<span className={formulaPart}>
+					precision =
+					<Frac
+						top='TP'
+						bottom='TP + FP'
+					/>
+				</span>
+				<span className={formulaPart}>
+					recall =
+					<Frac
+						top='TP'
+						bottom='TP + FN'
+					/>
+				</span>
 			</span>
 			<span className={line}>
 				<span className={strong}>Precision</span>: of all cases the model marked positive, the fraction that are
@@ -52,11 +60,11 @@ export const terms: Record<string, ReactNode> = {
 				TP: true positives (correct detections) · FP: false positives (false alarms) · FN: false negatives
 				(misses)
 			</span>
-			<span className={`${line} mt-2.5`}>
+			<span className={`${line} mt-2`}>
 				Here, a positive is an image with cloud or shadow. A model that marks almost nothing, or almost
 				everything, as positive scores low.
 			</span>
-			<span className={`mt-2.5 block border-t border-grey-200 pt-2 ${small} dark:border-grey-700`}>
+			<span className={`mt-2 block border-t border-grey-200 pt-1.5 ${small} dark:border-grey-700`}>
 				Read more:{" "}
 				<a
 					href='https://en.wikipedia.org/wiki/F-score'
