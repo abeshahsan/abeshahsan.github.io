@@ -15,14 +15,14 @@
 			"thumb": "/images/work/aerocheck-tile.png",
 			"formerly": "ImageQC",
 			"period": "July 2026 – now",
-			"summary": "AEROCheck finds clouds and shadows in aerial survey images. It was assigned to me after its first few versions, to improve the accuracy of its models. Later on, my part grew to cover the whole application: I redesigned its interface, from the layout and theme to how operators work in it, and added new features. Each client project has about 10,000 images, and every step is now faster, from importing the images to exporting the results, and the application stays responsive. On four client projects used for testing, its [F1 score](term:f1) has gone from **0.40 to 0.73**."
+			"summary": "AEROCheck detects clouds and shadows in aerial survey images. I joined the project after its initial versions, focusing on improving the accuracy of its models. Over time, my role expanded to the entire application: redesigning its interface, workflows, and visual theme, while introducing new features. Each client project involves around 10,000 images. I optimized the application to make operations faster, from image import and analysis to result export, while maintaining responsiveness when handling large projects. Across four client projects used for testing, the model's [F1 score](term:f1) improved from **0.40 to 0.73**."
 		},
 		{
 			"slug": "radiometryqc",
 			"title": "RadiometryQC",
 			"thumb": "/images/work/radiometryqc-tile.png",
 			"period": "April – August 2026",
-			"summary": "RadiometryQC checks whether aerial images meet a set of radiometric rules, such as correct exposure, no clipped highlights or shadows, full use of the tonal range, and a continuous histogram. Operators use it to approve or reject each image, or to ask for a re-flight. A project has about 30,000 images, some up to 55,000 pixels wide, and the application stays responsive throughout. I built it from scratch, on my own, and it has been in use since June 2026."
+			"summary": "RadiometryQC evaluates aerial images against a set of radiometric criteria, including correct exposure, unclipped highlights and shadows, full tonal range, and histogram continuity. Projects can contain around 30,000 images, some up to 55,000 pixels wide and 1.5 GB in size. I optimized the application to handle images of this size while keeping it responsive. I built the entire application from scratch, working independently, and the client has been using it in production since June 2026."
 		}
 	]
 }
