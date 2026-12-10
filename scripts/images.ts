@@ -1,7 +1,8 @@
 // Web sizes of the site's pictures, made from the originals in public/.
 //
-// Every PNG, JPEG or WebP in public/ gets WebP copies at a few widths in
-// public/_img/ (not in git). An SVG with a large photo inside gets a copy with
+// Every PNG, JPEG or WebP in public/ gets AVIF and WebP copies at a few widths
+// in public/_img/ (not in git). Browsers that show AVIF take it (about a
+// quarter smaller at the same look); the others take the WebP. An SVG with a large photo inside gets a copy with
 // that photo as WebP (same look; the text in it is untouched). The file names
 // carry a hash of the original, so a changed picture gets new names (no stale
 // copies in browser caches) and a removed one has its copies deleted on the
@@ -21,12 +22,19 @@ import { mkdir, readdir, readFile, rm, rmdir, writeFile } from "node:fs/promises
 import path from "node:path";
 import type { Plugin } from "vite";
 
+type Sharp = ReturnType<typeof sharp>;
 const OUT = "_img";
 // 200: gallery thumbnails (88px wide, 2x screens).
 const WIDTHS = [200, 320, 480, 640, 800, 1200, 1600];
 const QUALITY = 75;
+// Measured 2026-12-10 against WebP q75: same or better detail, 10-35% smaller.
+const AVIF_QUALITY = 50;
+// Pictures made at once (AVIF is slow to make: up to 1 s per copy).
+const AT_ONCE = 6;
 // Part of every hash: change it, or the settings above, to remake all copies.
 const SETTINGS = JSON.stringify({ v: 3, WIDTHS, QUALITY });
+// AVIF copies are named apart; their own settings don't touch the WebP names.
+const AVIF_SETTINGS = JSON.stringify({ AVIF_QUALITY });
 const SOURCE = /\.(png|jpe?g|webp)$/i;
 const VECTOR = /\.svg$/i;
 // Gallery pictures made in their sizes by hand (the older way, Gallery.tsx).
@@ -41,6 +49,8 @@ export type ImageEntry = {
 	height: number;
 	// [url, width], smallest first.
 	files: [string, number][];
+	// The same widths as AVIF; missing for an SVG copy.
+	avif?: [string, number][];
 };
 
 const slash = (p: string) => p.split(path.sep).join("/");
@@ -89,22 +99,24 @@ async function makeRaster(
 	const widths = WIDTHS.filter((w) => w < width);
 	if (width <= WIDTHS[WIDTHS.length - 1]) widths.push(width);
 
+	const avifHash = createHash("sha1").update(hash).update(AVIF_SETTINGS).digest("hex").slice(0, 8);
 	const files: [string, number][] = [];
+	const avif: [string, number][] = [];
 	for (const w of widths) {
-		const name = `${OUT}/${rel}.${hash}-${w}.webp`;
-		const target = path.join(publicDir, name);
-		keep.add(target);
-		if (!existsSync(target)) {
-			await mkdir(path.dirname(target), { recursive: true });
-			await sharp(input)
-				.rotate()
-				.resize({ width: w })
-				.webp({ quality: QUALITY, effort: 5 })
-				.toFile(target);
+		for (const [list, name, encode] of [
+			[files, `${OUT}/${rel}.${hash}-${w}.webp`, (s: Sharp) => s.webp({ quality: QUALITY, effort: 5 })],
+			[avif, `${OUT}/${rel}.${avifHash}-${w}.avif`, (s: Sharp) => s.avif({ quality: AVIF_QUALITY, effort: 4 })],
+		] as const) {
+			const target = path.join(publicDir, name);
+			keep.add(target);
+			if (!existsSync(target)) {
+				await mkdir(path.dirname(target), { recursive: true });
+				await encode(sharp(input).rotate().resize({ width: w })).toFile(target);
+			}
+			list.push([toUrl(name), w]);
 		}
-		files.push([toUrl(name), w]);
 	}
-	return { width, height, files };
+	return { width, height, files, avif };
 }
 
 // An SVG with a photo inside (base64 PNG/JPEG): a copy with the photo as WebP,
@@ -150,25 +162,34 @@ export async function makeImages(publicDir: string): Promise<Record<string, Imag
 	const outDir = path.join(publicDir, OUT);
 	const keep = new Set<string>();
 	const made: Record<string, ImageEntry> = {};
-	for (const file of await walk(publicDir, outDir)) {
+	const queue = await walk(publicDir, outDir);
+	const one = async (file: string) => {
 		// Same form as the paths in the data files: "/images/x.png".
 		const url = `/${slash(path.relative(publicDir, file))}`;
-		if (AS_IS.has(url) || HAS_SIZES.test(file)) continue;
+		if (AS_IS.has(url) || HAS_SIZES.test(file)) return;
 		const make = SOURCE.test(file) ? makeRaster : VECTOR.test(file) ? makeVector : null;
-		if (!make) continue;
+		if (!make) return;
 		try {
 			const entry = await make(publicDir, file, keep);
 			if (entry) made[url] = entry;
 		} catch (error) {
 			console.warn(`[images] ${url} is shown as it is: ${(error as Error).message}`);
 		}
-	}
+	};
+	await Promise.all(
+		Array.from({ length: AT_ONCE }, async () => {
+			for (let file = queue.shift(); file; file = queue.shift()) await one(file);
+		}),
+	);
+	// Same order on every run (the module's content shouldn't depend on timing).
+	const sorted: Record<string, ImageEntry> = {};
+	for (const url of Object.keys(made).sort()) sorted[url] = made[url];
 	// Copies of pictures that were removed or changed.
 	for (const file of await walk(outDir, "")) {
 		if (!keep.has(file)) await rm(file);
 	}
 	if (existsSync(outDir)) await removeEmptyDirs(outDir);
-	return made;
+	return sorted;
 }
 
 // Paths in the data files that point at a missing file. A path without an

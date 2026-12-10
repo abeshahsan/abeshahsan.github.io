@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { meta } from "./styles";
+import { SizedImg } from "./Picture";
 import { originalOf, webSizes } from "./webSizes";
 
 // Screenshots on a project page, like a product page in a shop (2026-12-10):
@@ -10,9 +11,11 @@ import { originalOf, webSizes } from "./webSizes";
 // Each "src" is a base path, without an extension. Either one original,
 // <src>.png (or .jpg, .webp), and the build makes its sizes (scripts/images.ts);
 // or the older hand-made files <src>-1600.webp, <src>-800.webp and
-// <src>-thumb.webp, in the app window's shape (1600 x 934).
+// <src>-thumb.webp, in the app window's shape (1600 x 934). The build's sizes
+// come as AVIF too (in a <picture>, see SizedImg); the older files are WebP only.
 export type Shot = { src: string; caption: string };
 
+const MAIN_SIZES = "(min-width: 768px) 610px, 100vw";
 const SWIPE_MIN = 40; // px of sideways finger travel that counts as a swipe
 const DRAG_MIN = 5; // px of mouse travel before a press on the strip becomes a drag
 
@@ -78,14 +81,25 @@ export default function Gallery({
 			box.scrollTo({ left: left + thumb.offsetWidth + peek - box.clientWidth, behavior: "smooth" });
 	}, [index]);
 
-	// Fetch the neighbours ahead, so stepping doesn't wait on the network.
+	// Fetch the neighbours ahead, so stepping doesn't wait on the network. The
+	// same <picture> as on the page, off the page: the browser picks the same
+	// file (AVIF or WebP, same width) it will show.
 	useEffect(() => {
 		for (const step of [1, -1]) {
-			const img = new Image();
-			const { src, srcSet } = shotFiles(shots[(index + step + count) % count].src).main;
-			img.sizes = "(min-width: 768px) 610px, 100vw";
+			const { src, srcSet, avifSet } = shotFiles(shots[(index + step + count) % count].src).main;
+			const picture = document.createElement("picture");
+			if (avifSet) {
+				const source = document.createElement("source");
+				source.type = "image/avif";
+				source.sizes = MAIN_SIZES;
+				source.srcset = avifSet;
+				picture.append(source);
+			}
+			const img = document.createElement("img");
+			picture.append(img);
+			img.sizes = MAIN_SIZES;
 			if (srcSet) img.srcset = srcSet;
-			else img.src = src;
+			img.src = src;
 		}
 	}, [index, shots, count]);
 
@@ -154,9 +168,9 @@ export default function Gallery({
 						touchX.current = null;
 						if (Math.abs(dx) >= SWIPE_MIN) go(dx < 0 ? 1 : -1);
 					}}>
-					<img
+					<SizedImg
 						{...shotFiles(shot.src).main}
-						sizes='(min-width: 768px) 610px, 100vw'
+						sizes={MAIN_SIZES}
 						alt={shot.caption}
 						className='block h-auto w-full rounded-md bg-grey-100 dark:bg-grey-900'
 					/>
@@ -203,7 +217,7 @@ export default function Gallery({
 										? "ring-2 ring-accent-600 ring-offset-2 ring-offset-paper dark:ring-accent-400 dark:ring-offset-night"
 										: "opacity-60 hover:opacity-100"
 								}`}>
-								<img
+								<SizedImg
 									{...shotFiles(s.src).thumb}
 									sizes='88px'
 									alt=''
@@ -242,10 +256,11 @@ function shotFiles(base: string) {
 		main: {
 			src: `${base}-1600.webp`,
 			srcSet: `${base}-800.webp 800w, ${base}-1600.webp 1600w`,
+			avifSet: undefined,
 			width: 1600,
 			height: 934,
 		},
-		thumb: { src: `${base}-thumb.webp`, srcSet: undefined, width: 320, height: 187 },
+		thumb: { src: `${base}-thumb.webp`, srcSet: undefined, avifSet: undefined, width: 320, height: 187 },
 	};
 }
 

@@ -6,12 +6,18 @@ import images from "virtual:images";
 export function webSizes(src: string | undefined, max = Infinity) {
 	const entry = src ? images[src] : undefined;
 	if (!entry) return null;
-	const fit = entry.files.filter(([, w]) => w <= max);
-	const files = fit.length > 0 ? fit : entry.files.slice(0, 1);
+	const pick = (list: [string, number][]) => {
+		const fit = list.filter(([, w]) => w <= max);
+		return fit.length > 0 ? fit : list.slice(0, 1);
+	};
+	const files = pick(entry.files);
+	const set = (list: [string, number][]) => list.map(([url, w]) => `${url} ${w}w`).join(", ");
 	return {
 		src: files[files.length - 1][0],
 		// One file (an SVG copy, a small picture): nothing to pick from.
-		srcSet: files.length > 1 ? files.map(([url, w]) => `${url} ${w}w`).join(", ") : undefined,
+		srcSet: files.length > 1 ? set(files) : undefined,
+		// The same widths as AVIF, for a <source> (Picture.tsx).
+		avifSet: entry.avif ? set(pick(entry.avif)) : undefined,
 		width: entry.width,
 		height: entry.height,
 	};

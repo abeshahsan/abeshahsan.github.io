@@ -2,7 +2,7 @@
 declare module "virtual:images" {
 	const images: Record<
 		string,
-		{ width: number; height: number; files: [string, number][] }
+		{ width: number; height: number; files: [string, number][]; avif?: [string, number][] }
 	>;
 	export default images;
 }
