@@ -30,7 +30,7 @@
 		"stack": ["Next.js", "TypeScript", "Tailwind", "Zustand", "Pusher", "Upstash Redis"],
 		"github": "https://github.com/abeshahsan/playclassix",
 		"demo": "https://playclassix.vercel.app/",
-		"image": "/images/projects/playclassix.png",
+		"image": "/images/projects/playclassix-thumb.webp",
 		"gallery": [
 			{ "src": "/images/projects/playclassix/1-home", "caption": "The home page." },
 			{ "src": "/images/projects/playclassix/2-new-game", "caption": "Starting a game of Memory Match: pick Easy, Medium or Hard." },
@@ -70,7 +70,7 @@
 		"stack": ["React", "TypeScript", "PyTorch", "Transformers", "Flask", "SegFormer", "Mask2Former", "DeepLabV3"],
 		"github": "https://github.com/abeshahsan/end-to-end-semantic-segmentation",
 		"demo": null,
-		"image": "/images/projects/end-to-end-semantic-segmentation.png",
+		"image": "/images/projects/end-to-end-semantic-segmentation-thumb.webp",
 		"gallery": [
 			{ "src": "/images/projects/end-to-end-semantic-segmentation/1-upload", "caption": "A street photo picked for upload." },
 			{ "src": "/images/projects/end-to-end-semantic-segmentation/2-mask", "caption": "The photo and its mask side by side. Each colour is one class: here the road, the cars, the buildings, the trees and the sky." },
@@ -117,7 +117,7 @@
 		"stack": ["NumPy", "PyQt6"],
 		"github": "https://github.com/abeshahsan/Photo-Wizard",
 		"demo": null,
-		"image": "/images/projects/photo-wizard.png",
+		"image": "/images/projects/photo-wizard-thumb.webp",
 		"gallery": [
 			{ "src": "/images/projects/photo-wizard/1-adjust", "caption": "Adjustments: warmth, saturation and contrast raised. Before on the left, after on the right." },
 			{ "src": "/images/projects/photo-wizard/2-adjust-dull", "caption": "A dull photo brightened with the sliders." },
