@@ -28,8 +28,9 @@ export default function SiteLayout() {
 	const navigationType = useNavigationType();
 	const lastEntry = useRef<{ key: string; path: string } | null>(null);
 	// Wide screens: the Projects list may use the page's full width; text pages
-	// keep 44rem lines.
-	const widePage = pathname === "/projects";
+	// keep 44rem lines. With or without the end slash: a direct visit or a
+	// refresh comes in as /projects/ (GitHub Pages), a click as /projects.
+	const widePage = pathname.replace(/\/+$/, "") === "/projects";
 
 	// A new page starts at the top (or at its #section, if the link has one).
 	// Back/forward ("POP", also the first load) is left to the browser, which
