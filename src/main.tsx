@@ -32,6 +32,10 @@ const siteError = (
 	</main>
 );
 
+// iOS Safari applies :active (the tap state of clickable rows, RowHover) only
+// when the page has a touch listener. This one does nothing else.
+document.addEventListener("touchstart", () => {}, { passive: true });
+
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
 		<ErrorBoundary fallback={siteError}>

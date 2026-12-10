@@ -4,7 +4,7 @@ import OnThisPage from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import TextLinks from "../components/page/TextLinks";
 import MetaDot from "../components/page/MetaDot";
-import RowHover, { rowLink, rowList } from "../components/page/RowHover";
+import RowHover, { RowChevron, rowLink, rowList } from "../components/page/RowHover";
 import { h2, headingGap, meta, tag, titleGap } from "../components/page/styles";
 import projects from "../data/projects.json";
 import { projectLinks } from "./projectLinks";
@@ -107,6 +107,7 @@ export default function Projects() {
 												className={rowLink}
 											>
 												{project.title}
+												<RowChevron />
 											</Link>
 										) : (
 											project.title

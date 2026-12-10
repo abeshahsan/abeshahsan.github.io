@@ -3,7 +3,7 @@ import ExternalMark from "../components/page/ExternalMark";
 import OnThisPage, { type TocItem } from "../components/page/OnThisPage";
 import PageHeading from "../components/page/PageHeading";
 import RichText from "../components/page/RichText";
-import RowHover, { rowLink, rowList } from "../components/page/RowHover";
+import RowHover, { RowChevron, rowLink, rowList } from "../components/page/RowHover";
 import { body, h2, meta, sectionList, subheadingGap, titleGap } from "../components/page/styles";
 import experience from "../data/experience.json";
 import pages from "../data/pages.json";
@@ -84,6 +84,7 @@ export default function Experience() {
 														className={rowLink}
 													>
 														{page.title}
+														<RowChevron />
 													</Link>
 												</h3>
 												<span className={meta}>{page.period}</span>
