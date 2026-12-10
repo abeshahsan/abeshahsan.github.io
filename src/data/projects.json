@@ -81,7 +81,11 @@
 		"github": "https://github.com/abeshahsan/semantic-segmentation-from-scratch",
 		"demo": null,
 		"image": "/images/projects/semantic-segmentation-from-scratch.png",
-		"thumb": "/images/projects/semantic-segmentation-from-scratch-thumb.png"
+		"thumb": "/images/projects/semantic-segmentation-from-scratch-thumb.png",
+		"gallery": [
+			{ "src": "/images/projects/semantic-segmentation-from-scratch/1-photo-labels-prediction", "caption": "The U-Net on a Cityscapes street: the photo, the correct labels, and the model's prediction. Each colour is one class: road, pavement, people, cars, buildings, trees, sky." },
+			{ "src": "/images/projects/semantic-segmentation-from-scratch/2-predictions", "caption": "Two more streets, the U-Net's prediction beside the correct labels." }
+		]
 	},
 	{
 		"id": "sign-tutor-ai",
