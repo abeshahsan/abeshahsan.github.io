@@ -4,7 +4,6 @@ import SiteLayout from "./components/site/SiteLayout";
 import Home from "./pages/Home";
 import Experience from "./pages/Experience";
 import Projects from "./pages/Projects";
-import Thesis from "./pages/Thesis";
 import Certifications from "./pages/Certifications";
 import Skills from "./pages/Skills";
 import Contact from "./pages/Contact";
@@ -21,7 +20,6 @@ const sectionPages: Record<string, React.ReactNode> = {
 	"/": <Home />,
 	"/experience": <Experience />,
 	"/projects": <Projects />,
-	"/thesis": <Thesis />,
 	"/certifications": <Certifications />,
 	"/skills": <Skills />,
 	"/contact": <Contact />,

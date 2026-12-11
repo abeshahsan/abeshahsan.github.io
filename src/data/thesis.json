@@ -1,19 +1,50 @@
 {
-	"title": "Weakly Supervised Semantic Segmentation Using Transformer-Based Feature Extraction",
-	"kind": "Undergraduate thesis, Islamic University of Technology (IUT)",
-	"period": "January 2024 – October 2025",
-	"summary": "Segmentation masks from image-level labels only, without pixel masks for training. A Swin Transformer gives sharper class activation maps; mean IoU 50%.",
+	"title": "Optimizing CAM Refinement with Swin-based Feature Affinity for Weakly Supervised Semantic Segmentation",
+	"kind": "Undergraduate thesis",
+	"school": "Islamic University of Technology",
+	"period": "2024 – 2025",
 	"text": [
-		"Enhancing fine-grained object understanding in weakly supervised semantic segmentation, where just image-level labels are available rather than expensive pixel-level masks, was the main emphasis of my undergraduate thesis. The primary goal was to develop more accurate and detailed Class Activation Maps (CAMs), which serve as the foundation for segmentation pipelines with minimal supervision.",
-		"I employed UniCL alongside a Swin Transformer, opting for this combination over commonly used encoders such as CLIP or ViT, to enhance the capture of local features. The windowed self-attention mechanism of the Swin Transformer enabled better local feature representation and greater spatial consistency."
+		"Semantic segmentation labels every pixel of a photo with what it shows: a horse, a person, the background. Training a model for it usually needs a mask drawn by hand for every image, which is slow and costly. This thesis trains one from image tags alone, such as \"horse\" or \"person\", with no masks.",
+		"The model, UniCL-AffSeg, uses UniCL, a model trained on images and their text together, with a Swin Transformer as the image encoder. From the tags it first makes a heatmap of where each object is. These heatmaps are rough: they light up the most telling part of an object, such as a face, and miss the rest. A refinement step measures which pixels look alike, using features from several layers of the encoder and from the decoder, keeps only the layers that agree, and spreads each heatmap over the whole object with sharper edges. The refined maps become the labels the model learns from, all in one stage of training.",
+		"On the PASCAL VOC 2012 benchmark, it does well on large, distinct objects such as buses, horses and cats, and less well on people, chairs and other small or thin things."
 	],
-	"stepsIntro": "I experimented with multiple stages of the WSSS pipeline, including:",
-	"steps": [
-		"CAM generation using transformer-based features",
-		"Refinement and smoothing through affinity-based consistency",
-		"Utilizing intermediate encoder features to improve boundary precision and reduce noise",
-		"Iterative mask enhancement to recover fine-grained details in complex regions"
+	"pictures": [
+		{
+			"src": "/images/thesis/photo.jpg",
+			"alt": "A man riding a horse on grassland"
+		},
+		{
+			"src": "/images/thesis/heatmap.jpg",
+			"alt": "The heatmap for the horse over the photo"
+		},
+		{
+			"src": "/images/thesis/mask.png",
+			"alt": "The final mask: the horse and the rider in two colours"
+		}
 	],
-	"result": "My method generated segmentation masks with more uniform region coverage, and enhanced preservation of fine details compared to conventional techniques. The final model achieved a mean IoU of 50%, which, while below the SOTA benchmark (mean IoU of 74%), demonstrated significant improvements in local detail sharpness, object boundary accuracy, and spatial coherence across many categories.",
-	"links": [{ "label": "Code", "href": "https://github.com/abeshahsan/UniCL-AffSeg" }]
+	"caption": "From left: the photo, the heatmap for the horse, and the final mask, with the horse and the rider labelled apart.",
+	"old": {
+		"title": "Weakly Supervised Semantic Segmentation Using Transformer-Based Feature Extraction",
+		"kind": "Undergraduate thesis, Islamic University of Technology (IUT)",
+		"period": "January 2024 – October 2025",
+		"summary": "Segmentation masks from image-level labels only, without pixel masks for training. A Swin Transformer gives sharper class activation maps; mean IoU 50%.",
+		"text": [
+			"Enhancing fine-grained object understanding in weakly supervised semantic segmentation, where just image-level labels are available rather than expensive pixel-level masks, was the main emphasis of my undergraduate thesis. The primary goal was to develop more accurate and detailed Class Activation Maps (CAMs), which serve as the foundation for segmentation pipelines with minimal supervision.",
+			"I employed UniCL alongside a Swin Transformer, opting for this combination over commonly used encoders such as CLIP or ViT, to enhance the capture of local features. The windowed self-attention mechanism of the Swin Transformer enabled better local feature representation and greater spatial consistency."
+		],
+		"stepsIntro": "I experimented with multiple stages of the WSSS pipeline, including:",
+		"steps": [
+			"CAM generation using transformer-based features",
+			"Refinement and smoothing through affinity-based consistency",
+			"Utilizing intermediate encoder features to improve boundary precision and reduce noise",
+			"Iterative mask enhancement to recover fine-grained details in complex regions"
+		],
+		"result": "My method generated segmentation masks with more uniform region coverage, and enhanced preservation of fine details compared to conventional techniques. The final model achieved a mean IoU of 50%, which, while below the SOTA benchmark (mean IoU of 74%), demonstrated significant improvements in local detail sharpness, object boundary accuracy, and spatial coherence across many categories.",
+		"links": [
+			{
+				"label": "Code",
+				"href": "https://github.com/abeshahsan/UniCL-AffSeg"
+			}
+		]
+	}
 }

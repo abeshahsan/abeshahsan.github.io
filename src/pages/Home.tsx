@@ -8,7 +8,7 @@ import { GroupedAbout, Highlights } from "./HomeHighlights";
 // Home page, at /. Holds what the old About and Education tabs held.
 // Text: src/data/home.json "about" ("aboutOld" is the old site's text,
 // kept but not shown). The Thesis section was taken off Home on 2026-12-07
-// (it moves to Projects later); /thesis and thesis.json stay. The BSc
+// and moved to the top of Projects on 2026-12-11 (/thesis is gone). The BSc
 // entry's "thesis" field is kept but not shown.
 const toc = [
 	{ id: "about", label: "About" },
