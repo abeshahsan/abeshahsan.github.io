@@ -40,8 +40,11 @@ export default function Sidebar({ variant = "column" }: { variant?: Variant }) {
 					// Every copy (column, phone Menu, Home card) gets the same rule, so a
 					// screen loads one photo file for all of them: the column's size from
 					// lg (where it shows), the small one below. The small copies are lazy:
-					// hidden on wide screens, so a laptop doesn't fetch them.
-					sizes='(min-width: 64rem) 176px, 72px'
+					// hidden on wide screens, so a laptop doesn't fetch them. Exact widths
+					// (w-38 = 152px, 171px from 1600px windows; w-16 = 64px), so the
+					// browser draws the copy made for it (PHOTO_WIDTHS, scripts/images.ts)
+					// without resizing it again (2026-12-11).
+					sizes='(min-width: 1600px) 171px, (min-width: 64rem) 152px, 64px'
 					loading={compact ? "lazy" : undefined}
 					alt='Abesh Ahsan'
 					className={`aspect-[4/5] object-cover ${compact ? "w-16 shrink-0 rounded-lg" : "w-38 rounded-xl"}`}

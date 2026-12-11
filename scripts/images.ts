@@ -36,6 +36,11 @@ const WIDTHS = [200, 320, 480, 640, 800, 1200, 1600];
 // it a little; at their density that doesn't show.
 const GALLERY_WIDTHS = [200, 320, 480, 608, 684, 760, 855, 912, 1026, 1216, 1368, 1600];
 const GALLERY = /^\/images\/projects\/[^/]+\/[^/]+$/;
+// The profile photo (Sidebar.tsx), the same way: 152 CSS px in the column
+// (171 from 1600 px windows), 64 in the phone Menu and Home card; times 1,
+// 1.25, 1.5 and 2 (and 3 for phones).
+const PHOTO_WIDTHS = [64, 80, 96, 128, 152, 171, 190, 192, 214, 228, 257, 304, 342];
+const EXACT_WIDTHS: Record<string, number[]> = { "/photo.webp": PHOTO_WIDTHS };
 const QUALITY = 75;
 // Measured 2026-12-10 against WebP q75: same or better detail, 10-35% smaller.
 const AVIF_QUALITY = 50;
@@ -178,7 +183,7 @@ export async function makeImages(publicDir: string): Promise<Record<string, Imag
 		// Same form as the paths in the data files: "/images/x.png".
 		const url = `/${slash(path.relative(publicDir, file))}`;
 		if (AS_IS.has(url) || HAS_SIZES.test(file)) return;
-		const sizes = GALLERY.test(url) ? GALLERY_WIDTHS : WIDTHS;
+		const sizes = EXACT_WIDTHS[url] ?? (GALLERY.test(url) ? GALLERY_WIDTHS : WIDTHS);
 		const make = SOURCE.test(file)
 			? () => makeRaster(publicDir, file, keep, sizes)
 			: VECTOR.test(file)
