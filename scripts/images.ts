@@ -41,6 +41,12 @@ const GALLERY = /^\/images\/projects\/[^/]+\/[^/]+$/;
 // 1.25, 1.5 and 2 (and 3 for phones).
 const PHOTO_WIDTHS = [64, 80, 96, 128, 152, 171, 190, 192, 214, 228, 257, 304, 342];
 const EXACT_WIDTHS: Record<string, number[]> = { "/photo.webp": PHOTO_WIDTHS };
+// Every other picture also gets the exact widths of the list slots (2026-12-11),
+// times 1, 1.25, 1.5 and 2: Projects list 13rem (208px, 234px from 1600 px
+// windows), Experience rows 14rem (224px, 252px). Kept apart from WIDTHS so
+// the copies already made keep their names.
+const ROW_WIDTHS = [208, 260, 312, 416, 234, 293, 351, 468, 224, 280, 336, 448, 252, 315, 378, 504];
+const OTHER_WIDTHS = [...new Set([...WIDTHS, ...ROW_WIDTHS])].sort((a, b) => a - b);
 const QUALITY = 75;
 // Measured 2026-12-10 against WebP q75: same or better detail, 10-35% smaller.
 const AVIF_QUALITY = 50;
@@ -182,8 +188,11 @@ export async function makeImages(publicDir: string): Promise<Record<string, Imag
 	const one = async (file: string) => {
 		// Same form as the paths in the data files: "/images/x.png".
 		const url = `/${slash(path.relative(publicDir, file))}`;
-		if (AS_IS.has(url) || HAS_SIZES.test(file)) return;
-		const sizes = EXACT_WIDTHS[url] ?? (GALLERY.test(url) ? GALLERY_WIDTHS : WIDTHS);
+		const inGallery = GALLERY.test(url);
+		// Only the old gallery files are skipped; a list picture may be named
+		// "-thumb.webp" too (2026-12-11: four were sent at full size).
+		if (AS_IS.has(url) || (inGallery && HAS_SIZES.test(file))) return;
+		const sizes = EXACT_WIDTHS[url] ?? (inGallery ? GALLERY_WIDTHS : OTHER_WIDTHS);
 		const make = SOURCE.test(file)
 			? () => makeRaster(publicDir, file, keep, sizes)
 			: VECTOR.test(file)

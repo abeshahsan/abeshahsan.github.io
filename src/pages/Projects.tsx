@@ -68,7 +68,8 @@ export default function Projects() {
 						// The first rows load at once; the rest when scrolled near.
 						<Picture
 							src={thumb ?? project.image}
-							sizes='(min-width: 40rem) 240px, 100vw'
+							// Exact (ROW_WIDTHS, scripts/images.ts), so it isn't resized again.
+							sizes='(min-width: 1600px) 234px, (min-width: 40rem) 208px, calc(100vw - 48px)'
 							max={640}
 							alt=''
 							loading={i < 3 ? "eager" : "lazy"}

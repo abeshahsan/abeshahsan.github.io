@@ -79,7 +79,9 @@ export default function Experience() {
 										{"thumb" in page && (
 											<Picture
 												src={page.thumb}
-												sizes='(min-width: 40rem) 256px, 100vw'
+												// Exact: sm:w-56 = 224px, 252px from 1600 px windows
+												// (ROW_WIDTHS, scripts/images.ts).
+												sizes='(min-width: 1600px) 252px, (min-width: 40rem) 224px, calc(100vw - 48px)'
 												max={640}
 												alt=''
 												// The first two are on the first screen from tablets up.
