@@ -136,7 +136,7 @@ export default function SiteLayout() {
 					aria-label='Pages'
 					className='pt-2'
 				>
-					<ul className='space-y-3 text-lg'>
+					<ul className='text-lg'>
 						{pageList.map((section) => {
 							const active = isActive(section, pathname);
 							return (
@@ -146,8 +146,8 @@ export default function SiteLayout() {
 										aria-current={active ? "page" : undefined}
 										className={
 											active
-												? "text-grey-900 underline decoration-accent-600 decoration-2 underline-offset-4 dark:text-white dark:decoration-accent-400"
-												: "text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white"
+												? "block py-2 text-grey-900 underline decoration-accent-600 decoration-2 underline-offset-4 dark:text-white dark:decoration-accent-400"
+												: "block py-2 text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white"
 										}
 									>
 										{section.title}
