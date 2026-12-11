@@ -78,7 +78,7 @@ const highlightGroups: { label: string; more: { label: string; to: string }; row
 		rows: [
 			{
 				title: "End-to-End Semantic Segmentation",
-				to: "/projects#end-to-end-semantic-segmentation",
+				to: "/projects/end-to-end-semantic-segmentation",
 				line: "A web app around three segmentation models: upload an image, get the masks back.",
 				side: "Web + ML",
 			},
@@ -96,7 +96,7 @@ const highlightGroups: { label: string; more: { label: string; to: string }; row
 			},
 			{
 				title: "Inner Voices",
-				to: "/projects#inner-voices",
+				to: "/projects/inner-voices",
 				line: "A private journal app: offline first, with encrypted backups to Google Drive.",
 				side: "Mobile",
 			},

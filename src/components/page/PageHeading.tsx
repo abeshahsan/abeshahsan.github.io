@@ -3,7 +3,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { backPath, samePage } from "../site/backPath";
-import { accentLink } from "./styles";
+import { accentLink, tapArea } from "./styles";
 
 type Props = {
 	title: string;
@@ -24,7 +24,8 @@ const plainClick = (event: MouseEvent) =>
 
 // Clickable parts of the trail in the link colour (2026-12-08, you asked);
 // the current page stays grey.
-const trailLink = accentLink;
+// tapArea: 44 px tall to tap (2026-12-11); the bar is 48 px, so it fits.
+const trailLink = `${accentLink} ${tapArea}`;
 
 // Heading at the top of every page. Also sets the browser tab title.
 export default function PageHeading({ title, shortTitle, parent, tabTitle, id }: Props) {
@@ -77,7 +78,9 @@ export default function PageHeading({ title, shortTitle, parent, tabTitle, id }:
 					<Link
 						to={parent.path}
 						onClick={goBack}
-						className='inline-flex items-center gap-1.5 rounded-md bg-accent-50 px-3 py-1.5 font-medium text-accent-700 transition-colors hover:bg-accent-100 dark:bg-accent-950/50 dark:text-accent-400 dark:hover:bg-accent-950'
+						// z-[1]: on narrow phones the trail wraps under Back and
+						// their tap areas meet; Back's own box stays Back's.
+						className={`${tapArea} z-[1] inline-flex items-center gap-1.5 rounded-md bg-accent-50 px-3 py-1.5 font-medium text-accent-700 transition-colors hover:bg-accent-100 dark:bg-accent-950/50 dark:text-accent-400 dark:hover:bg-accent-950`}
 					>
 						<FiArrowLeft aria-hidden='true' />
 						Back

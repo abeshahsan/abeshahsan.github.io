@@ -4,7 +4,7 @@ import { FiFileText, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme";
 import { isActive, pageList } from "./isActive";
-import { pill } from "../page/styles";
+import { pill, tapArea } from "../page/styles";
 import { cvHref } from "./links";
 
 // Top bar on every page: the main navigation. Every page (src/data/pages.json)
@@ -17,8 +17,8 @@ import { cvHref } from "./links";
 
 // Monogram, links home (D4, picked 2026-12-03). Also on phones, instead of
 // the full name (2026-12-03).
-const monogram =
-	"inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-700 text-xs font-semibold tracking-wide text-white dark:bg-accent-400 dark:text-night";
+// tapArea: 44 px to tap, same look (2026-12-11).
+const monogram = `${tapArea} inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-700 text-xs font-semibold tracking-wide text-white dark:bg-accent-400 dark:text-night`;
 
 // Theme switch with a circle reveal: the new theme spreads from the button
 // over the page (View Transitions API, ~450 ms). Without the API, or with
@@ -105,7 +105,7 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 						// Icon only (your pick, 2026-12-03); the name is for screen readers.
 						aria-label='Menu'
 						title={menuOpen ? "Close menu" : "Menu"}
-						className='-m-1 flex items-center p-1 text-grey-900 dark:text-white'
+						className={`${tapArea} -m-1 flex items-center p-1 text-grey-900 dark:text-white`}
 					>
 						{menuOpen ? (
 							<FiX
@@ -159,7 +159,7 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 					{/* CV as a pill with a document icon, like the project links. */}
 					<a
 						href={cvHref}
-						className={`${pill} gap-1.5`}
+						className={`${pill} ${tapArea} gap-1.5`}
 					>
 						<FiFileText
 							className='h-3.5 w-3.5'
@@ -177,7 +177,7 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 						}}
 						aria-label={nextLabel}
 						title={nextLabel}
-						className='-m-2 p-2 text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white'
+						className={`${tapArea} -m-2 p-2 text-grey-500 hover:text-grey-900 dark:text-grey-400 dark:hover:text-white`}
 					>
 						{/* key: a new icon on each swap, so the turn-in plays again (T5). */}
 						<span

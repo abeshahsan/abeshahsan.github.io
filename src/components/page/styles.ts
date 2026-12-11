@@ -38,3 +38,9 @@ export const tag =
 // Link pill (Live, Code, CV): accent tint, always visible (picked 2026-12-03).
 export const pill =
 	"inline-flex items-center rounded-full bg-accent-100 px-3 py-1 text-sm font-medium text-accent-800 hover:bg-accent-200 dark:bg-accent-950 dark:text-accent-300 dark:hover:bg-accent-900";
+// Tap area (2026-12-11, navigation notes item 13): an invisible box at least
+// 44 x 44 px, centred on a small control, so a finger hits it easily. The
+// control looks the same. Needs room around it (no neighbour within the
+// extra); not for links inside running text.
+export const tapArea =
+	"relative after:absolute after:top-1/2 after:left-1/2 after:h-[max(100%,44px)] after:w-[max(100%,44px)] after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']";

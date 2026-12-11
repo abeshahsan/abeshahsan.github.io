@@ -72,6 +72,26 @@ export default function SiteLayout() {
 		return () => window.removeEventListener("keydown", onKey);
 	}, [menuOpen]);
 
+	// The page behind the open phone menu doesn't scroll (2026-12-11, navigation
+	// notes): scrolling in the menu used to move the page under it. If the
+	// window grows past the phone size (768px) with the menu open, the menu is
+	// gone (md:hidden), so it closes and the page scrolls again.
+	useEffect(() => {
+		if (!menuOpen) return undefined;
+		const root = document.documentElement;
+		root.style.overflow = "hidden";
+		const wide = window.matchMedia("(min-width: 48rem)");
+		const onWide = () => {
+			if (wide.matches) setMenuOpen(false);
+		};
+		onWide();
+		wide.addEventListener("change", onWide);
+		return () => {
+			root.style.overflow = "";
+			wide.removeEventListener("change", onWide);
+		};
+	}, [menuOpen]);
+
 	return (
 		<div className='flex min-h-screen flex-col bg-paper text-grey-800 dark:bg-night dark:text-grey-200'>
 			{/* Skip link (fix-plan step 5, label picked 2026-12-03): the first Tab
@@ -103,7 +123,7 @@ export default function SiteLayout() {
 			<div
 				id='site-menu'
 				inert={!menuOpen}
-				className={`fixed inset-x-0 top-16 bottom-0 z-10 overflow-y-auto bg-paper px-6 transition-[opacity,translate,visibility] duration-200 ease-out md:hidden dark:bg-night ${
+				className={`fixed inset-x-0 top-16 bottom-0 z-10 overflow-y-auto overscroll-contain bg-paper px-6 transition-[opacity,translate,visibility] duration-200 ease-out md:hidden dark:bg-night ${
 					menuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
 				}`}
 				onClick={(event) => {
