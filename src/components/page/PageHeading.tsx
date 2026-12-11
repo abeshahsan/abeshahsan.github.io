@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { FiArrowLeft } from "react-icons/fi";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { usePageTitle } from "../../hooks/usePageTitle";
@@ -31,6 +31,7 @@ export default function PageHeading({ title, shortTitle, parent, tabTitle, id }:
 	usePageTitle(tabTitle ?? shortTitle ?? title);
 	const navigate = useNavigate();
 	const { key } = useLocation();
+	const [stuck, setStuck] = useState(false);
 
 	// Sub-pages (2026-12-08, you asked): "Back" does what the browser's back
 	// button does, so the page before opens where you left it. With no page of
@@ -52,9 +53,24 @@ export default function PageHeading({ title, shortTitle, parent, tabTitle, id }:
 	};
 
 	return (
-		<header id={id}>
+		<>
+			{/* Sticky under the navbar (2026-12-10, you asked), so Back and the
+			    trail stay in reach on long pages. Outside <header>: a sticky box
+			    only sticks inside its parent, and the header ends after the h1.
+			    The paper background hides the page scrolling under it, and runs
+			    16px past the column on each side so a row's hover glow doesn't
+			    show beside it. The line under it shows once it sticks (sentinel
+			    above it). z-[5]: under the navbar and the phone menu (z-10),
+			    over rows (z-[1]). -mt-[9px] (8px plus the sentinel's 1px) and the 8px padding keep the page top
+			    and the 8px gap to the h1 as before (-mb-px: its line). */}
+			{parent && <StuckSentinel onChange={setStuck} />}
 			{parent && (
-				<div className='mb-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-grey-500 dark:text-grey-400'>
+				<div
+					data-crumb-bar
+					className={`sticky top-16 z-[5] -mx-4 -mt-[9px] -mb-px flex flex-wrap items-center gap-x-4 gap-y-2 border-b bg-paper px-4 py-2 text-sm text-grey-500 transition-colors duration-200 dark:bg-night dark:text-grey-400 ${
+						stuck ? "border-grey-200 dark:border-grey-800" : "border-transparent"
+					}`}
+				>
 					{/* A button-like area (2026-12-08, you asked): soft accent tint,
 					    32 px tall, darker tint on hover. rounded-md, not a pill:
 					    pills are for outside links (Live, Code). */}
@@ -90,7 +106,31 @@ export default function PageHeading({ title, shortTitle, parent, tabTitle, id }:
 					</nav>
 				</div>
 			)}
-			<h1 className='text-3xl font-semibold tracking-tight text-grey-900 dark:text-white'>{title}</h1>
-		</header>
+			<header id={id}>
+				<h1 className='text-3xl font-semibold tracking-tight text-grey-900 dark:text-white'>{title}</h1>
+			</header>
+		</>
+	);
+}
+
+// A 1px mark at the bar's normal place (8px under its top): once it
+// passes 72px (navbar 64 + 8), the bar has stuck.
+function StuckSentinel({ onChange }: { onChange: (stuck: boolean) => void }) {
+	const ref = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		const el = ref.current;
+		if (!el) return undefined;
+		const observer = new IntersectionObserver(([entry]) => onChange(!entry.isIntersecting), {
+			rootMargin: "-72px 0px 0px 0px",
+		});
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, [onChange]);
+	return (
+		<div
+			ref={ref}
+			aria-hidden='true'
+			className='h-px'
+		/>
 	);
 }

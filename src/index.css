@@ -82,6 +82,11 @@ html {
 	scroll-padding-top: 4rem;
 }
 
+/* Sub-pages: also below the sticky breadcrumb bar (32px Back + 2 x 8px). */
+html:has([data-crumb-bar]) {
+	scroll-padding-top: 7rem;
+}
+
 /* Big screens (trial 2026-12-08, draft/decisions.md "Width and text size on
    big screens"): text 16 -> 18 px from 1600 px wide. The frame is in rem, so
    columns and gaps grow with it. Media queries use the browser default, so
