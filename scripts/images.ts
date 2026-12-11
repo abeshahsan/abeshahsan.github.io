@@ -48,8 +48,10 @@ const EXACT_WIDTHS: Record<string, number[]> = { "/photo.webp": PHOTO_WIDTHS };
 const ROW_WIDTHS = [208, 260, 312, 416, 234, 293, 351, 468, 224, 280, 336, 448, 252, 315, 378, 504];
 const OTHER_WIDTHS = [...new Set([...WIDTHS, ...ROW_WIDTHS])].sort((a, b) => a - b);
 const QUALITY = 75;
-// Measured 2026-12-10 against WebP q75: same or better detail, 10-35% smaller.
-const AVIF_QUALITY = 50;
+// 2026-12-11: q50 (picked 2026-12-10 as "same as WebP q75") flattened the
+// texture in photos (profile photo, Photo Wizard, End-to-End). q75 is close
+// to the original; a gallery shot is 17-51 KB instead of 10-24.
+const AVIF_QUALITY = 75;
 // Pictures made at once (AVIF is slow to make: up to 1 s per copy).
 const AT_ONCE = 6;
 // Part of every hash: change it, or the settings above, to remake all copies.
