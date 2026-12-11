@@ -12,13 +12,35 @@ import { cvHref } from "./links";
 // The Sidebar holds the overview of me, not pages (picked 2026-12-03, E2).
 // Tablets (md, 768px, to lg): same row with tighter spacing, no sidebar
 // column under it (option c, 2026-12-03). Phones (below md): the row doesn't
-// fit: Menu button and monogram on the left instead; the Menu opens the page list
+// fit: Menu button, monogram and name on the left instead; the Menu opens the page list
 // and the overview (see SiteLayout).
 
-// Monogram, links home (D4, picked 2026-12-03). Also on phones, instead of
-// the full name (2026-12-03).
-// tapArea: 44 px to tap, same look (2026-12-11).
-const monogram = `${tapArea} inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-700 text-xs font-semibold tracking-wide text-white dark:bg-accent-400 dark:text-night`;
+// Monogram with the name beside it, one link home (D4, picked 2026-12-03;
+// the name added 2026-12-11, you: "it will my name beside the monogram").
+// The mark itself is a placeholder until the logo is redesigned.
+// tapArea: 44 px to tap (2026-12-11).
+const monogram =
+	"inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-700 text-xs font-semibold tracking-wide text-white dark:bg-accent-400 dark:text-night";
+
+function HomeMark() {
+	return (
+		<Link
+			to='/'
+			// Hidden while the skip link (SiteLayout) shows over it.
+			className={`${tapArea} inline-flex items-center gap-2.5 text-sm font-semibold whitespace-nowrap text-grey-900 group-has-[[data-skip]:focus]/site:invisible dark:text-white`}
+		>
+			<span
+				aria-hidden='true'
+				className={monogram}
+			>
+				AA
+			</span>
+			{/* Below 360px (iPhone SE 1st gen) the row doesn't fit: mark only;
+			    the name stays for screen readers (it names the link). */}
+			<span className='sr-only min-[360px]:not-sr-only'>Abesh Ahsan</span>
+		</Link>
+	);
+}
 
 // Theme switch with a circle reveal: the new theme spreads from the button
 // over the page (View Transitions API, ~450 ms). Without the API, or with
@@ -87,14 +109,8 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 			{/* Same columns as the page below: empty cell over the sidebar. */}
 			<div className='mx-auto flex h-16 max-w-5xl items-center gap-x-6 px-6 lg:grid lg:grid-cols-[13rem_1fr_auto] lg:gap-x-16 xl:max-w-[72rem] xl:grid-cols-[15rem_minmax(0,1fr)_auto] xl:gap-x-20 xl:px-8'>
 				<span className='hidden md:block'>
-					{/* Monogram over the sidebar column, links home (D4, picked 2026-12-03). */}
-					<Link
-						to='/'
-						aria-label='Abesh Ahsan, home'
-						className={monogram}
-					>
-						AA
-					</Link>
+					{/* Monogram and name over the sidebar column, link home. */}
+					<HomeMark />
 				</span>
 				<div className='flex items-center gap-x-5 text-sm md:hidden'>
 					<button
@@ -119,13 +135,7 @@ export default function Navbar({ menuOpen, onToggleMenu }: Props) {
 							/>
 						)}
 					</button>
-					<Link
-						to='/'
-						aria-label='Abesh Ahsan, home'
-						className={monogram}
-					>
-						AA
-					</Link>
+					<HomeMark />
 				</div>
 				<nav
 					aria-label='Pages'

@@ -93,15 +93,17 @@ export default function SiteLayout() {
 	}, [menuOpen]);
 
 	return (
-		<div className='flex min-h-screen flex-col bg-paper text-grey-800 dark:bg-night dark:text-grey-200'>
+		<div className='group/site flex min-h-screen flex-col bg-paper text-grey-800 dark:bg-night dark:text-grey-200'>
 			{/* Skip link (fix-plan step 5, label picked 2026-12-03): the first Tab
 			    stop on every page, hidden until focused; jumps past the navbar and
 			    sidebar to the page itself. Shows in the navbar row, over the
-			    monogram (same columns as the navbar), and covers it fully. */}
+			    monogram (same columns as the navbar); the monogram and name hide
+			    while it has focus (Navbar HomeMark), so nothing peeks out. */}
 			<div className='pointer-events-none fixed inset-x-0 top-0 z-20'>
 				<div className='mx-auto flex h-16 max-w-5xl items-center px-6 xl:max-w-[72rem] xl:px-8'>
 					<a
 						href='#content'
+						data-skip
 						// Move focus without adding #content to the address.
 						onClick={(event) => {
 							event.preventDefault();
