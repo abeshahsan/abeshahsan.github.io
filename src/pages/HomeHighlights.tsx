@@ -36,12 +36,14 @@ const pictureOf = (to: string) => {
 function RowPicture({ to, eager }: { to: string; eager: boolean }) {
 	const { src, fit } = pictureOf(to);
 	return (
-		<div className='relative w-20 shrink-0 sm:w-28'>
+		// 96px wide, 112px from 375px (2026-12-10): on phones the chevron sits
+		// after the title, and its column went to the picture.
+		<div className='relative w-24 shrink-0 min-[375px]:w-28'>
 			{/* Covers a box about 112 x 90 px, so a 16:10 picture is shown up
 			    to about 200px wide. */}
 			<Picture
 				src={src}
-				sizes='(min-width: 40rem) 200px, 160px'
+				sizes='200px'
 				max={640}
 				alt=''
 				loading={eager ? "eager" : "lazy"}
@@ -124,7 +126,7 @@ export function Highlights() {
 										to={row.to}
 										eager={g === 0 && i < 2}
 									/>
-									<div className='min-w-0 flex-1 py-3 pl-4'>
+									<div className='min-w-0 flex-1 py-3 pr-4 pl-4 sm:pr-0'>
 										<div className='flex flex-wrap items-baseline justify-between gap-x-4'>
 											<h4 className='font-medium text-grey-900 dark:text-white'>
 												<Link
@@ -132,6 +134,16 @@ export function Highlights() {
 													className={rowLinkBoxed}
 												>
 													{row.title}
+													{/* Phones: the chevron after the title (as on
+													    Experience and Projects); from 640px it sits
+													    at the right edge. */}
+													<span
+														aria-hidden='true'
+														className='sm:hidden'
+													>
+														{" "}
+														<FiChevronRight className='inline h-[0.9em] w-[0.9em] align-[-0.1em] text-grey-400 group-data-pressed:text-accent-600 dark:text-grey-500 dark:group-data-pressed:text-accent-400' />
+													</span>
 												</Link>
 											</h4>
 											<span className={meta}>{row.side}</span>
@@ -140,7 +152,7 @@ export function Highlights() {
 									</div>
 									<FiChevronRight
 										aria-hidden='true'
-										className='mx-4 shrink-0 self-center text-grey-400 group-hover:text-accent-600 group-data-pressed:text-accent-600 dark:group-hover:text-accent-400 dark:group-data-pressed:text-accent-400'
+										className='mx-4 hidden shrink-0 self-center text-grey-400 sm:block group-hover:text-accent-600 group-data-pressed:text-accent-600 dark:group-hover:text-accent-400 dark:group-data-pressed:text-accent-400'
 									/>
 								</li>
 							))}
