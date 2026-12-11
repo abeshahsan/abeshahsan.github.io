@@ -81,10 +81,10 @@ const highlightGroups: { label: string; more: { label: string; to: string }; row
 				side: "Web + ML",
 			},
 			{
-				title: "Sign Tutor AI",
-				to: "/projects#sign-tutor-ai",
-				line: "Desktop app for practising sign language, with a hand-sign detector our team trained.",
-				side: "Desktop + ML",
+				title: "VS-Leet",
+				to: "/projects/vs-leet",
+				line: "A VS Code extension for LeetCode: browse problems, run the test cases and submit from the editor.",
+				side: "Desktop",
 			},
 			{
 				title: "PlayClassix",

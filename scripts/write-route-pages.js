@@ -30,7 +30,7 @@ const projects = JSON.parse(readFileSync("src/data/projects.json", "utf8"));
 const routes = [
 	...pages.sections.map((p) => p.path).filter((p) => p !== "/"),
 	...pages.work.map((p) => `/experience/${p.slug}`),
-	...projects.filter((p) => p.page).map((p) => `/projects/${p.id}`),
+	...projects.filter((p) => p.page && !p.hidden).map((p) => `/projects/${p.id}`),
 ];
 
 const dist = "dist";

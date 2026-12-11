@@ -97,6 +97,7 @@
 	},
 	{
 		"id": "sign-tutor-ai",
+		"hidden": true,
 		"line": "A desktop app that teaches six everyday signs: hello, yes, no, please, thank you and I love you. It shows how to make a sign, you make it in front of the webcam, and a YOLOv5 model checks if you got it right, with a score as you go.",
 		"page": true,
 		"title": "Sign Tutor AI: Gamified Sign Language Learner",

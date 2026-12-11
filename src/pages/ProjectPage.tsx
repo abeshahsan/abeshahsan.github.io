@@ -10,10 +10,12 @@ import NotFound from "./NotFound";
 import { projectLinks } from "./projectLinks";
 
 // Personal project pages, /projects/<id>. Only projects with "page": true in
-// src/data/projects.json get one.
+// src/data/projects.json get one, and none while "hidden": true.
 export default function ProjectPage() {
 	const { slug } = useParams();
-	const project = projects.find((p) => p.id === slug && "page" in p && p.page);
+	const project = projects.find(
+		(p) => p.id === slug && "page" in p && p.page && !("hidden" in p && p.hidden),
+	);
 	if (!project) return <NotFound />;
 
 	return (
