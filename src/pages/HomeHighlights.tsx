@@ -79,7 +79,7 @@ const highlightGroups: { label: string; more: { label: string; to: string }; row
 			{
 				title: "Paint the Scene",
 				to: "/projects/end-to-end-semantic-segmentation",
-				line: "A web app around three segmentation models: upload an image, get the masks back.",
+				line: "A web app that labels every pixel of a photo: upload a picture, get a colour mask back.",
 				side: "Web + ML",
 			},
 			{
