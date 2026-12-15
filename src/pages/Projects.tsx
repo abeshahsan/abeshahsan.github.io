@@ -6,15 +6,17 @@ import Picture from "../components/page/Picture";
 import TextLinks from "../components/page/TextLinks";
 import MetaDot from "../components/page/MetaDot";
 import RowHover, { RowChevron, rowItem, rowLink, rowList } from "../components/page/RowHover";
-import { body, h2, headingGap, meta, sectionGap, subheadingGap, tag, titleGap } from "../components/page/styles";
+import MoreLink from "../components/page/MoreLink";
+import { body, h2, headingGap, meta, partGap, subheadingGap, tag, thesisPanel, titleGap } from "../components/page/styles";
 import projects from "../data/projects.json";
 import thesis from "../data/thesis.json";
 import { projectLinks } from "./projectLinks";
 
-// Projects page (2026-12-11, A in draft/thesis.md): the thesis on top, in its
-// own section with the whole text (no page of its own; /thesis is gone), then
-// every personal project, one row each.
-// Thesis text: src/data/thesis.json ("old" keeps the earlier text, not shown).
+// Projects page: the thesis on top, in its own section (2026-12-11), with a
+// short paragraph and a link to its page /projects/thesis (2026-12-15; the
+// old /thesis is gone), then every personal project, one row each.
+// Thesis text: src/data/thesis.json ("summary" here, "text" on its page; "old"
+// keeps the earlier text, not shown).
 // List: src/data/projects.json. Projects with "page": true also get their own
 // page at /projects/<id>.
 
@@ -60,14 +62,22 @@ export default function Projects() {
 			<OnThisPage page='Projects' items={toc} />
 			<PageHeading title='Projects' />
 			{/* The thesis: its own section, not a row, so it doesn't blend in with
-			    the projects. Full text here; the three pictures (photo, heatmap,
-			    mask) side by side under it, on phones too. */}
+			    the projects. A short paragraph and the three pictures (photo,
+			    heatmap, mask) side by side, smaller than on its page (CSS only,
+			    the same files); the whole text is on /projects/thesis. */}
 			<section
 				id='thesis'
 				className={titleGap}
 			>
 				<h2 className={h2}>Thesis</h2>
-				<h3 className={`${headingGap} ${h3}`}>{thesis.title}</h3>
+				<h3 className={`${headingGap} ${h3}`}>
+					<Link
+						to='/projects/thesis'
+						className='hover:text-accent-700 dark:hover:text-accent-400'
+					>
+						{thesis.title}
+					</Link>
+				</h3>
 				<p className={`mt-1 ${meta}`}>
 					{thesis.kind}
 					<MetaDot />
@@ -75,13 +85,11 @@ export default function Projects() {
 					<MetaDot />
 					{thesis.period}
 				</p>
-				<div className={`${subheadingGap} space-y-4 ${body}`}>
-					{thesis.text.map((paragraph) => (
-						<p key={paragraph.slice(0, 40)}>{paragraph}</p>
-					))}
-				</div>
-				<figure className='mt-6'>
-					<div className='grid grid-cols-3 gap-2 sm:gap-3'>
+				<p className={`${subheadingGap} ${body}`}>{thesis.summary}</p>
+				{/* 28rem wide at most: about 140px a picture; on phones the full width.
+				    On a soft panel (thesisPanel), so the black mask stands off the dark page. */}
+				<figure className='mt-6 max-w-md'>
+					<div className={`grid grid-cols-3 gap-2 sm:gap-3 ${thesisPanel}`}>
 						{thesis.pictures.map((picture) => (
 							<Picture
 								key={picture.src}
@@ -94,10 +102,17 @@ export default function Projects() {
 					</div>
 					<figcaption className={`mt-3 ${meta}`}>{thesis.caption}</figcaption>
 				</figure>
+				<MoreLink
+					to='/projects/thesis'
+					className='mt-3'
+				>
+					Read more
+				</MoreLink>
 			</section>
+			{/* More space than between projects: a part of a different kind. */}
 			<section
 				id='personal-projects'
-				className={sectionGap}
+				className={partGap}
 			>
 				<h2 className={h2}>Personal projects</h2>
 				{/* Every row has the same shape (draft/projects-list.md, A1 + B1 + C1 preview):

@@ -30,6 +30,13 @@ export const groupGap = "space-y-6";
 export const titleGap = "mt-8";
 export const sectionGap = "mt-12";
 export const sectionList = "space-y-12";
+// Between sections of a different kind, one step more (64px): the thesis
+// above the personal projects on Projects (2026-12-15, "a space from the others").
+export const partGap = "mt-16";
+// The soft panel behind the three thesis pictures (Projects and the thesis
+// page): the grey of the empty picture tiles, so the black mask doesn't merge
+// into the dark page (2026-12-15).
+export const thesisPanel = "rounded-lg bg-grey-100 p-2 sm:p-3 dark:bg-grey-800/60";
 export const accentLink = "text-accent-700 hover:underline dark:text-accent-400";
 // Badge (project type on Projects, 2026-12-08): a label, not a link, so no
 // accent and no hover; page background with a soft border.

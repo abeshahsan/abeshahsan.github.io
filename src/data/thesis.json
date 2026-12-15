@@ -3,6 +3,7 @@
 	"kind": "Undergraduate thesis",
 	"school": "Islamic University of Technology",
 	"period": "2024 – 2025",
+	"summary": "Semantic segmentation labels every pixel of a photo with what it shows. Training a model for it usually needs a mask drawn by hand for every image, which is slow and costly. This thesis trains one from image tags alone, with no masks.",
 	"text": [
 		"Semantic segmentation labels every pixel of a photo with what it shows: a horse, a person, the background. Training a model for it usually needs a mask drawn by hand for every image, which is slow and costly. This thesis trains one from image tags alone, such as \"horse\" or \"person\", with no masks.",
 		"The model, UniCL-AffSeg, uses UniCL, a model trained on images and their text together, with a Swin Transformer as the image encoder. From the tags it first makes a heatmap of where each object is. These heatmaps are rough: they light up the most telling part of an object, such as a face, and miss the rest. A refinement step measures which pixels look alike, using features from several layers of the encoder and from the decoder, keeps only the layers that agree, and spreads each heatmap over the whole object with sharper edges. The refined maps become the labels the model learns from, all in one stage of training.",

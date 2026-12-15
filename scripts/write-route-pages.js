@@ -10,8 +10,8 @@
 // /experience/, so the addresses end with a slash. 404.html gets no address
 // and asks search engines not to list it.
 //
-// All routes come from src/data/pages.json and src/data/projects.json, the
-// same files the router uses.
+// The routes come from src/data/pages.json and src/data/projects.json, the
+// same files the router uses, plus the thesis page.
 //
 // Each file also gets its page as HTML inside #root, and its tab title, made
 // by the app itself (src/entry-server.tsx, built to dist-ssr/ just before
@@ -31,6 +31,8 @@ const routes = [
 	...pages.sections.map((p) => p.path).filter((p) => p !== "/"),
 	...pages.work.map((p) => `/experience/${p.slug}`),
 	...projects.filter((p) => p.page && !p.hidden).map((p) => `/projects/${p.id}`),
+	// The thesis page (src/pages/ThesisPage.tsx, route in src/Routing.tsx).
+	"/projects/thesis",
 ];
 
 const dist = "dist";

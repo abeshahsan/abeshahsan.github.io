@@ -9,6 +9,7 @@ import Skills from "./pages/Skills";
 import Contact from "./pages/Contact";
 import WorkPage from "./pages/WorkPage";
 import ProjectPage from "./pages/ProjectPage";
+import ThesisPage from "./pages/ThesisPage";
 import NotFound from "./pages/NotFound";
 
 // Pages are listed in src/data/pages.json ("sections": navbar and phone menu;
@@ -44,6 +45,12 @@ export default function Routing() {
 					caseSensitive
 					path='/experience/:slug'
 					element={<WorkPage />}
+				/>
+				{/* The thesis page; a fixed path wins over /projects/:slug. */}
+				<Route
+					caseSensitive
+					path='/projects/thesis'
+					element={<ThesisPage />}
 				/>
 				<Route
 					caseSensitive

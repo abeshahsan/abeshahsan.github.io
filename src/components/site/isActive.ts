@@ -4,7 +4,7 @@ export type Section = (typeof pages.sections)[number];
 
 // Pages shown in the navbar and the phone menu. Pages with a "parent"
 // are reached from their parent page instead (none now: /thesis under Home
-// was the only one; the thesis moved into Projects on 2026-12-11).
+// was the only one; the thesis is at /projects/thesis since 2026-12-15).
 export const pageList = pages.sections.filter((section) => !("parent" in section));
 
 // Current page, or its parent: /projects/playclassix marks Projects,
