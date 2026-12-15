@@ -77,7 +77,7 @@ const highlightGroups: { label: string; more: { label: string; to: string }; row
 		more: { label: "View project archive", to: "/projects" },
 		rows: [
 			{
-				title: "End-to-End Semantic Segmentation",
+				title: "Paint the Scene",
 				to: "/projects/end-to-end-semantic-segmentation",
 				line: "A web app around three segmentation models: upload an image, get the masks back.",
 				side: "Web + ML",
