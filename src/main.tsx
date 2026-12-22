@@ -1,5 +1,5 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
-import "@fontsource-variable/geist";
+import "@fontsource-variable/inter";
 import "./index.css";
 import App from "./App";
 

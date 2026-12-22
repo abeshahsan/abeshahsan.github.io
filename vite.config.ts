@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import { images } from "./scripts/images";
 
-// The page text's font (Geist, Latin letters) is otherwise found only after
+// The page text's font (Inter, Latin letters) is otherwise found only after
 // the CSS has loaded; this asks for it with the page, so the text doesn't
 // change font late on slow connections. Build only: in dev the file has no
 // fixed name.
@@ -16,10 +16,10 @@ function preloadFont(): Plugin {
 			order: "post",
 			handler(_html, ctx) {
 				const file = Object.keys(ctx.bundle ?? {}).find((name) =>
-					/geist-latin-wght-normal-[^/]*.woff2$/.test(name),
+					/inter-latin-wght-normal-[^/]*.woff2$/.test(name),
 				);
 				if (!file) {
-					console.warn("[preload-font] Geist latin file not found; no preload");
+					console.warn("[preload-font] Inter latin file not found; no preload");
 					return [];
 				}
 				return [

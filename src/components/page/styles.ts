@@ -5,7 +5,7 @@
 //   Current page: dark text with an accent underline (navbar, phone menu);
 //     current section in On this page: accent tint.
 // Headings: clearly bigger than the 16-18 px body text, slightly tight letter
-// spacing (Geist reads sharper so; 2026-12-08, against the flat look).
+// spacing (reads sharper so; 2026-12-08, against the flat look).
 export const h2 = "text-xl font-semibold tracking-tight text-grey-900 dark:text-white";
 // The leading part of a meta line (project type on Projects): stronger than
 // the grey meta text, not the accent (that is only for what you can click).

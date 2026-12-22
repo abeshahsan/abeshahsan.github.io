@@ -42,9 +42,9 @@
 	   shows against paper (grey-100 alone barely did; 2026-12-10). */
 	--color-band: oklch(94.5% 0.003 286.3);
 
-	/* Typeface: Geist (picked 2026-12-03 in the design lab), self-hosted from
-	   @fontsource-variable/geist (imported in main.tsx). */
-	--font-sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+	/* Typeface: Inter (2026-12-22, same as the CV; Geist before), self-hosted from
+	   @fontsource-variable/inter (imported in main.tsx). */
+	--font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
 	/* T5: the theme icon turns in when it swaps (class animate-icon-in). */
 	--animate-icon-in: icon-in 250ms ease-out;
