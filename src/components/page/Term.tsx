@@ -10,7 +10,7 @@ import { FiX } from "react-icons/fi";
 // sit inside a <p>. Card texts: terms.tsx.
 //
 // Inside a clickable row (RowHover), the row doesn't answer to the term: no
-// glow while the pointer is on the word or the card (`term` class, see
+// tint while the pointer is on the word or the card (`term` class, see
 // RowHover), no press on touch (main.tsx), and the click that closes the
 // card doesn't also open the row's page.
 export default function Term({ children, card }: { children: ReactNode; card: ReactNode }) {

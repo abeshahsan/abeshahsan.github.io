@@ -11,7 +11,7 @@ import App from "./App";
 // The phone's own long-press menu still opens on a hold.
 //
 // A fast flick (finger down, scroll, up in under ~100 ms) used to show
-// nothing: the glow waits 100 ms before fading in (RowHover.tsx), and the
+// nothing: the tint waits 100 ms before fading in (RowHover.tsx), and the
 // finger was gone by then. So when the finger scrolled, the row stays lit
 // until at least HOLD_MS after it landed, then fades out (2026-12-10). A tap
 // without a scroll still goes off at once, so it doesn't flash.

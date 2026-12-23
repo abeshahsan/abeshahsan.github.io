@@ -9,8 +9,8 @@ import { FiChevronRight } from "react-icons/fi";
 //
 // RowHover is the row's hover background: past the row's edges (the same box
 // as the link's focus ring), behind the content (-z-10 inside the row's own
-// layer). No border: a soft glow in the accent (radial gradient) from the
-// top-left corner, by the picture, fading into the fill.
+// layer). A flat accent tint, no border: the same one as MoreLink's hover
+// (2026-12-23; before, a radial glow, the only gradient on the site).
 //
 // Touch screens have no hover, so the same background shows while a finger
 // is on the row, also while that finger scrolls the page, until it lifts
@@ -22,7 +22,7 @@ import { FiChevronRight } from "react-icons/fi";
 // The phone's long-press menu stays.
 //
 // A term in the row's text (Term.tsx, class `term`) is its own control: no
-// glow while the pointer is on the word or its card, nor while the card is
+// tint while the pointer is on the word or its card, nor while the card is
 // open (a click in the row then only closes the card). An open card also
 // brings its row forward, as hover and focus do (2026-12-10).
 
@@ -48,20 +48,20 @@ export const rowList = "space-y-[3.1875rem]";
 // (Experience, Projects) stay open, without boxes (your call, 2026-12-10).
 // The border is the row's own (each page gives the row its padding), so it
 // stays inside the text column. On hover or press the border fades out and
-// the same glow as the other rows fills the box, over the border's 1px
+// the same tint as the other rows fills the box, over the border's 1px
 // (RowHover boxed: -inset-px).
 export const rowLinkBoxed = `${rowLinkBase} after:-inset-px`;
 export const rowFrame =
 	"rounded-xl border border-grey-200/70 transition-colors duration-200 hover:border-transparent data-pressed:border-transparent data-pressed:duration-75 data-pressed:delay-100 dark:border-grey-800/70 dark:hover:border-transparent";
 
-const glow =
-	"rounded-xl bg-[radial-gradient(ellipse_at_top_left,color-mix(in_oklab,var(--color-accent-300)_55%,transparent),transparent_65%),linear-gradient(#efede8,#efede8)] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-data-pressed:opacity-100 group-data-pressed:duration-75 group-data-pressed:delay-100 group-has-[.term:hover]:opacity-0! group-has-[.term[data-open]]:opacity-0! dark:bg-[radial-gradient(ellipse_at_top_left,color-mix(in_oklab,var(--color-accent-500)_30%,transparent),transparent_65%),linear-gradient(#222226,#222226)]";
+const tint =
+	"rounded-xl bg-accent-50 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-data-pressed:opacity-100 group-data-pressed:duration-75 group-data-pressed:delay-100 group-has-[.term:hover]:opacity-0! group-has-[.term[data-open]]:opacity-0! dark:bg-accent-950/50";
 
 export default function RowHover({ boxed = false }: { boxed?: boolean }) {
 	return (
 		<div
 			aria-hidden='true'
-			className={`absolute -z-10 ${boxed ? "-inset-px" : "-inset-3 sm:-inset-4"} ${glow}`}
+			className={`absolute -z-10 ${boxed ? "-inset-px" : "-inset-3 sm:-inset-4"} ${tint}`}
 		/>
 	);
 }

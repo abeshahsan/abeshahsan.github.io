@@ -12,7 +12,7 @@ import projects from "../data/projects.json";
 // placeholders; real lines come at content time.
 // Two groups (Work, Personal projects). Each row opens a page (2026-12-10):
 // a faded border with a chevron on the right, as before; the hover and press
-// glow of the Experience and Projects rows, and the border fades out on hover
+// tint of the Experience and Projects rows, and the border fades out on hover
 // (RowHover's boxed variant).
 type Row = { title: string; to: string; line: string; side: string };
 

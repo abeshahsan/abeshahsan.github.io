@@ -59,7 +59,7 @@ export default function PageHeading({ title, shortTitle, parent, tabTitle, id }:
 			    trail stay in reach on long pages. Outside <header>: a sticky box
 			    only sticks inside its parent, and the header ends after the h1.
 			    The paper background hides the page scrolling under it, and runs
-			    16px past the column on each side so a row's hover glow doesn't
+			    16px past the column on each side so a row's hover tint doesn't
 			    show beside it. The line under it shows once it sticks (sentinel
 			    above it). z-[5]: under the navbar and the phone menu (z-10),
 			    over rows (z-[1]). -mt-[9px] (8px plus the sentinel's 1px) and the 8px padding keep the page top
