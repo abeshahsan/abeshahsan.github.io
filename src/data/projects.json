@@ -75,17 +75,33 @@
 		"title": "Paint the Scene: Semantic Segmentation of Photos",
 		"shortTitle": "Paint the Scene",
 		"category": "ML",
-		"description": "Paint the Scene is a web app for semantic segmentation: it labels every pixel of a photo with what it shows, such as person, car, tree, wall, bed or sky, indoors or outdoors.\n\nYou upload a photo and get back a colour mask, with one colour for each kind of thing. The result page shows the photo and the mask side by side, or the mask laid over the photo, with a slider for how strongly it shows. The mask, the blended picture and a JSON file with the details of the result can be downloaded. The pages work on a phone as well.\n\nThe model is SegFormer, a ready-made model trained on the ADE20K dataset of 150 kinds of everyday objects and scenes. It runs on a FastAPI server with PyTorch, and the front end is written in React and TypeScript. The server also serves the front end, so the whole app runs as one program.",
+		"description": "Paint the Scene is a web app for semantic segmentation: it labels every pixel of a photo with what it shows, such as person, car, tree, wall, bed or sky, indoors or outdoors.\n\nYou upload a photo, pick one of three models and get back a colour mask, with one colour for each kind of thing. The mask is laid over the photo, with a slider for how strongly it shows, and the original can be shown next to it. A list names everything found in the photo and how much of it each takes up; select one, in the list or in the picture, to colour only that. The photo with its mask, the mask alone and the list can be downloaded. The pages work on a phone as well.\n\nThe three models go from fast to accurate: SegFormer, DeepLabV3+ and Mask2Former. They use published weights trained on the ADE20K dataset of 150 kinds of everyday objects and scenes, and score 42.2%, 45.8% and 56.0% mIoU on its 2000 validation photos. DeepLabV3+ is written in the project itself; the other two come from Hugging Face Transformers. They run on a FastAPI server with PyTorch, and the front end is written in React and TypeScript. The server also serves the front end, so the whole app runs as one program.",
 		"descriptionOld": "Crafting a user-friendly web app for instant semantic segmentation: Upload an image, pick a model tier (Fastest: SegFormer; Moderate: DeepLabV3; Most Accurate: Mask2Former), and get masks back—powered by Hugging Face Transformers in a PyTorch backend.\n\nCurrent setup:\n- Frontend: React/TypeScript UI for uploads and tier selection.\n- Backend: API endpoints for inference, with batching and GPU support.\n- Extras: Training notebooks for custom fine-tuning.\n\nLocal run: npm start + python app.py. Sub-5s inference on moderate; deploying to Vercel next for AR/design prototypes.\n\nLearnings:\n- Full-stack ML deployment (React + PyTorch).\n- Model trade-offs: speed vs. precision.\n- Iterative prototyping to production.",
-		"stack": ["React", "TypeScript", "PyTorch", "Transformers", "FastAPI", "SegFormer"],
+		"stack": ["React", "TypeScript", "PyTorch", "Transformers", "FastAPI", "SegFormer", "DeepLabV3+", "Mask2Former"],
 		"github": "https://github.com/abeshahsan/paint-the-scene",
 		"demo": null,
 		"image": "/images/projects/paint-the-scene-thumb.webp",
 		"gallery": [
-			{ "src": "/images/projects/paint-the-scene/1-upload", "caption": "A street photo picked for upload." },
-			{ "src": "/images/projects/paint-the-scene/2-mask", "caption": "The photo and its mask side by side. Each colour is one class: here the road, the cars, the buildings, the trees and the sky." },
-			{ "src": "/images/projects/paint-the-scene/3-blend", "caption": "The mask blended over the photo, with a slider for its opacity. Both pictures zoom and pan together." },
-			{ "src": "/images/projects/paint-the-scene/4-phone", "caption": "On a phone: the same steps in one column." }
+			{
+				"src": "/images/projects/paint-the-scene/1-photo",
+				"caption": "A street photo, with the Accurate model chosen."
+			},
+			{
+				"src": "/images/projects/paint-the-scene/2-result",
+				"caption": "The result: the mask over the photo, with a slider for how strongly it shows. The list names everything found and how much of the photo it takes up."
+			},
+			{
+				"src": "/images/projects/paint-the-scene/3-side-by-side",
+				"caption": "The original next to the result. Both zoom and move together."
+			},
+			{
+				"src": "/images/projects/paint-the-scene/4-one-class",
+				"caption": "Only the cars, selected in the list. A click on a car in the picture does the same."
+			},
+			{
+				"src": "/images/projects/paint-the-scene/5-phone",
+				"caption": "On a phone: the same steps in one column."
+			}
 		]
 	},
 	{
