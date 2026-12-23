@@ -22,24 +22,29 @@
 	},
 	{
 		"id": "playclassix",
-		"line": "Classic games to play with a friend in the browser. One player starts a game of Memory Match and shares the link, the other joins, and both see every move as it happens. No sign-up, and it keeps your wins and losses against each friend.",
+		"line": "Classic games to play in the browser: Chess, Four in a Row, Tic Tac Toe and Memory Match with a friend, Guess the Word and Guess the Drawing on your own. To play together, one player starts a game and sends the link, and both see every move as it happens. No sign-up.",
 		"page": true,
 		"title": "PlayClassix — Classic Online Games for Everyone",
 		"shortTitle": "PlayClassix",
 		"category": "Web",
-		"description": "PlayClassix is a website for playing classic games with a friend, each on their own device. The game on it is Memory Match.\n\nOne player picks a board size (Easy, Medium or Hard), starts a game and sends the link to a friend. When the friend opens it, the game begins. The two take turns turning over two cards at a time: a matching pair scores a point and gives another turn, and a miss passes the turn. Both screens show every move as it happens.\n\nThere is no sign-up. On the first visit you pick a name, and the site remembers you in that browser. It keeps your wins, losses and draws against each friend and shows them at the end of every game.\n\nIt is built with Next.js and TypeScript and runs on Vercel. Moves travel between the two players through Pusher, a hosted service for real-time messages, and the games and the records are stored in Redis on Upstash.",
+		"description": "PlayClassix is a website for playing classic games in the browser. Four of them are for two players, each on their own device: Chess, Four in a Row, Tic Tac Toe and Memory Match. The other two, Guess the Word and Guess the Drawing, are for playing alone.\n\nTo play with a friend, you start a game and send them the link. When they open it, the game begins, and both screens show every move as it happens. If one player loses the connection, the game catches up when they are back. After a game, the two can play again, and the score carries on.\n\nIn Guess the Word, you have six tries to find a five-letter word, and each try shows which letters are right. In Guess the Drawing, a sketch draws itself line by line, and the sooner you name it, the more points you get.\n\nThere is no sign-up. On the first visit you pick a name, and the site remembers you in that browser.\n\nIt is built with Next.js and TypeScript and runs on Vercel. Moves travel between the two players through Pusher, a hosted service for real-time messages, and the games are stored in Redis on Upstash. The rules are checked on the server, so a player can't make a move that isn't allowed or look up the hidden cards and words.",
 		"descriptionOld": "Modern browser-based gaming platform featuring an expanding suite of mini-games (Memory Match, Wordle, 8 Ball Billiards, Snake, Chess). Offers anonymous no-login entry, real-time multiplayer via WebSockets, session-persistent user IDs and usernames, responsive cross-device design, optimized low-latency performance with serverless Redis storage, and smooth instant-play gameplay for casual, high-engagement sessions.",
-		"stack": ["Next.js", "TypeScript", "Tailwind", "Zustand", "Pusher", "Upstash Redis"],
+		"stack": ["Next.js", "TypeScript", "Tailwind", "Pusher", "Upstash Redis"],
 		"github": "https://github.com/abeshahsan/playclassix",
 		"demo": "https://playclassix.vercel.app/",
 		"image": "/images/projects/playclassix-thumb.webp",
 		"gallery": [
-			{ "src": "/images/projects/playclassix/1-home", "caption": "The home page." },
-			{ "src": "/images/projects/playclassix/2-new-game", "caption": "Starting a game of Memory Match: pick Easy, Medium or Hard." },
-			{ "src": "/images/projects/playclassix/3-share-link", "caption": "The host waits for a friend and shares the game link." },
-			{ "src": "/images/projects/playclassix/4-two-screens", "caption": "The same moment on two devices: Abesh on a laptop, a friend on a phone. Each move shows up on the other screen at once." },
-			{ "src": "/images/projects/playclassix/5-turns", "caption": "The turn passes to the other player after a miss; a found pair gives another turn." },
-			{ "src": "/images/projects/playclassix/6-end", "caption": "The end of a game: final scores, and the record against this friend over the session." }
+			{ "src": "/images/projects/playclassix/01-home", "caption": "The home page." },
+			{ "src": "/images/projects/playclassix/02-library", "caption": "The game library, with all the games in the list on the left." },
+			{ "src": "/images/projects/playclassix/03-invite", "caption": "A game for two starts with a link to send. It begins when your friend opens it." },
+			{ "src": "/images/projects/playclassix/04-two-screens", "caption": "The same moment of a chess game on two devices, each player seeing the board from their own side. Each move shows up on the other screen at once." },
+			{ "src": "/images/projects/playclassix/05-chess", "caption": "Chess: picking a piece shows where it can go. The captured pieces and the moves so far are listed beside the board." },
+			{ "src": "/images/projects/playclassix/06-four-in-a-row", "caption": "Four in a Row: the winning line is marked, and Rematch starts another round with the same friend." },
+			{ "src": "/images/projects/playclassix/07-tic-tac-toe", "caption": "Tic Tac Toe: a win across the diagonal, added to the score." },
+			{ "src": "/images/projects/playclassix/08-memory-match", "caption": "Memory Match: a found pair scores a point and gives another turn; a miss passes the turn." },
+			{ "src": "/images/projects/playclassix/09-memory-match-end", "caption": "The end of a Memory Match game: here a draw, with the record between the two players." },
+			{ "src": "/images/projects/playclassix/10-guess-the-word", "caption": "Guess the Word, for one player: six tries to find a five-letter word. The colours show which letters are right." },
+			{ "src": "/images/projects/playclassix/11-guess-the-drawing", "caption": "Guess the Drawing, for one player: a sketch draws itself, and you name it before the time runs out." }
 		]
 	},
 	{
