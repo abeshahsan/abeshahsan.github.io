@@ -37,6 +37,14 @@ export const partGap = "mt-16";
 // page): the grey of the empty picture tiles, so the black mask doesn't merge
 // into the dark page (2026-12-15).
 export const thesisPanel = "rounded-lg bg-grey-100 p-2 sm:p-3 dark:bg-grey-800/60";
+// Picture edge (2026-12-23): a faint line just inside a picture's edge, so a
+// dark screenshot doesn't merge into the dark page, or a white one into the
+// light page. See-through, so it hardly shows on other pictures. An outline,
+// not a border: it takes no room, so the picture keeps its exact width (a
+// resized one gets blurry, see Gallery.tsx). Picture.tsx puts it on every
+// picture; pages don't add it themselves.
+export const pictureEdge =
+	"outline-1 -outline-offset-1 outline-black/12 dark:outline-white/18";
 export const accentLink = "text-accent-700 hover:underline dark:text-accent-400";
 // Badge (project type on Projects, 2026-12-08): a label, not a link, so no
 // accent and no hover; page background with a soft border.
