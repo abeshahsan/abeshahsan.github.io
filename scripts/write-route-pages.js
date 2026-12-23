@@ -80,6 +80,29 @@ for (const route of ["/", ...routes]) {
 	console.log(`route page: ${route}`);
 }
 
+// Pages that moved: the old address sends the visitor on to the new one.
+const moved = { "/projects/end-to-end-semantic-segmentation": "/projects/paint-the-scene" };
+for (const [from, to] of Object.entries(moved)) {
+	const url = `${site}${to}/`;
+	const dir = join(dist, from);
+	mkdirSync(dir, { recursive: true });
+	writeFileSync(
+		join(dir, "index.html"),
+		`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Page moved</title>
+<link rel="canonical" href="${url}" />
+<meta http-equiv="refresh" content="0; url=${to}/" />
+</head>
+<body><p>This page has moved to <a href="${to}/">${url}</a>.</p></body>
+</html>
+`,
+	);
+	console.log(`moved page: ${from} to ${to}`);
+}
+
 // Any address without a page; the router shows "Page not found" for it.
 const notFound = withPage(html, "/__no-such-page__/")
 	.replace(canonical, `<meta name="robots" content="noindex" />`)

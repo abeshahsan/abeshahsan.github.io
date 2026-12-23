@@ -64,7 +64,7 @@
 		]
 	},
 	{
-		"id": "end-to-end-semantic-segmentation",
+		"id": "paint-the-scene",
 		"line": "A web app that labels every pixel of a photo by what it shows, out of 150 kinds of everyday things: people, cars, trees, walls, furniture, the sky and more. The result is a colour mask, shown next to the photo or blended over it.",
 		"page": true,
 		"title": "Paint the Scene: Semantic Segmentation of Photos",
@@ -73,14 +73,14 @@
 		"description": "Paint the Scene is a web app for semantic segmentation: it labels every pixel of a photo with what it shows, such as person, car, tree, wall, bed or sky, indoors or outdoors.\n\nYou upload a photo and get back a colour mask, with one colour for each kind of thing. The result page shows the photo and the mask side by side, or the mask laid over the photo, with a slider for how strongly it shows. The mask, the blended picture and a JSON file with the details of the result can be downloaded. The pages work on a phone as well.\n\nThe model is SegFormer, a ready-made model trained on the ADE20K dataset of 150 kinds of everyday objects and scenes. It runs on a FastAPI server with PyTorch, and the front end is written in React and TypeScript. The server also serves the front end, so the whole app runs as one program.",
 		"descriptionOld": "Crafting a user-friendly web app for instant semantic segmentation: Upload an image, pick a model tier (Fastest: SegFormer; Moderate: DeepLabV3; Most Accurate: Mask2Former), and get masks back—powered by Hugging Face Transformers in a PyTorch backend.\n\nCurrent setup:\n- Frontend: React/TypeScript UI for uploads and tier selection.\n- Backend: API endpoints for inference, with batching and GPU support.\n- Extras: Training notebooks for custom fine-tuning.\n\nLocal run: npm start + python app.py. Sub-5s inference on moderate; deploying to Vercel next for AR/design prototypes.\n\nLearnings:\n- Full-stack ML deployment (React + PyTorch).\n- Model trade-offs: speed vs. precision.\n- Iterative prototyping to production.",
 		"stack": ["React", "TypeScript", "PyTorch", "Transformers", "FastAPI", "SegFormer"],
-		"github": "https://github.com/abeshahsan/end-to-end-semantic-segmentation",
+		"github": "https://github.com/abeshahsan/paint-the-scene",
 		"demo": null,
-		"image": "/images/projects/end-to-end-semantic-segmentation-thumb.webp",
+		"image": "/images/projects/paint-the-scene-thumb.webp",
 		"gallery": [
-			{ "src": "/images/projects/end-to-end-semantic-segmentation/1-upload", "caption": "A street photo picked for upload." },
-			{ "src": "/images/projects/end-to-end-semantic-segmentation/2-mask", "caption": "The photo and its mask side by side. Each colour is one class: here the road, the cars, the buildings, the trees and the sky." },
-			{ "src": "/images/projects/end-to-end-semantic-segmentation/3-blend", "caption": "The mask blended over the photo, with a slider for its opacity. Both pictures zoom and pan together." },
-			{ "src": "/images/projects/end-to-end-semantic-segmentation/4-phone", "caption": "On a phone: the same steps in one column." }
+			{ "src": "/images/projects/paint-the-scene/1-upload", "caption": "A street photo picked for upload." },
+			{ "src": "/images/projects/paint-the-scene/2-mask", "caption": "The photo and its mask side by side. Each colour is one class: here the road, the cars, the buildings, the trees and the sky." },
+			{ "src": "/images/projects/paint-the-scene/3-blend", "caption": "The mask blended over the photo, with a slider for its opacity. Both pictures zoom and pan together." },
+			{ "src": "/images/projects/paint-the-scene/4-phone", "caption": "On a phone: the same steps in one column." }
 		]
 	},
 	{
