@@ -15,9 +15,10 @@ const link = "hover:text-accent-700 dark:hover:text-accent-400";
 const strong = "font-medium text-grey-900 dark:text-white";
 const profiles = contactLinks.filter((l) => l.label !== "Email");
 // Set when the site is built (vite.config.ts), so it is always right.
-// In UTC, so the page built ahead and the browser show the same month.
+// In a fixed time zone (Dhaka), so the page built ahead and the browser show
+// the same day. Same format as the date on the CV.
 const built = new Date(__BUILD_DATE__);
-const updated = built.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+const updated = built.toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dhaka" });
 
 function backToTop() {
 	const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
